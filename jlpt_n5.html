@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N5 Practice Hub — แบบฝึกหัดเตรียมสอบวัดระดับภาษาญี่ปุ่น</title>
+  <!-- Google Fonts: Noto Sans Thai & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', '"Noto Sans Thai"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and custom scrollbar */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans Thai', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .jp-text {
+      font-family: 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
+    }
+    /* Subtle audio wave animation when speaking */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .speaking-pulse {
+      animation: pulse-ring 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-indigo-500 transition">
+          N5
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">JLPT N5 Practice</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">คลังข้อสอบใหม่ 44 ข้อ • อิงคู่มือฉบับสมบูรณ์</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Cheat Sheet Button -->
+        <button onclick="openCheatSheet()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800/60 transition">
+          <span>📖</span>
+          <span class="hidden sm:inline">โพยสรุป N5</span>
+          <span class="sm:hidden">โพย</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="สลับโหมดสี" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-6 pb-16">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Overall Progress Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-2">
+              🎯 เป้าหมายผ่าน JLPT N5: 80 / 180 คะแนน
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">ความคืบหน้าการฝึกของคุณ</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              ตอบถูกสะสมแล้ว <span id="dash-mastered-count" class="font-bold text-indigo-600 dark:text-indigo-400">0</span> จาก 44 ข้อ
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openCheatSheet()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm transition">
+              📖 เปิดโพยสรุป N5 ด่วน
+            </button>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+            <span>ความแม่นยำรวม</span>
+            <span id="dash-mastered-pct">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="dash-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selection Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">เลือกโหมดฝึกทำข้อสอบ (6 โหมด)</h3>
+          <button onclick="showResetConfirm()" class="text-xs text-slate-400 hover:text-rose-500 transition">รีเซ็ตสถิติ</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Mode 1: Mock Exam -->
+          <button onclick="startMode('mock')" class="sm:col-span-2 text-left rounded-2xl p-5 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-md hover:shadow-lg hover:brightness-105 transition group relative overflow-hidden">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-2">
+                  ⏱️ จับเวลา 20 นาที • เทียบเกณฑ์ผ่าน 80/180
+                </div>
+                <h4 class="text-lg sm:text-xl font-bold">1. สอบจำลอง JLPT N5 (Mock Exam 20 ข้อ)</h4>
+                <p class="text-sm text-indigo-100 mt-1">สุ่มข้อสอบจากครบทั้ง 5 หมวด พร้อมประเมินผลสอบผ่าน/ไม่ผ่าน และวิเคราะห์จุดอ่อนรายหมวด</p>
+              </div>
+              <div class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm group-hover:translate-x-0.5 transition">
+                เริ่มสอบจำลอง →
+              </div>
+            </div>
+          </button>
+
+          <!-- Mode 2: Grammar & Particles -->
+          <button onclick="startMode('grammar')" class="text-left rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                🧩
+              </div>
+              <span id="badge-grammar" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/10 ข้อ</span>
+            </div>
+            <h4 class="font-bold text-base mt-3 text-slate-900 dark:text-white group-hover:text-indigo-500 transition">2. ไวยากรณ์ & คำช่วย (10 ข้อ)</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">หมวด 1–2: ผันรูปอดีตปฏิเสธ, คำช่วย で/を/が/までに, ข้อห้าม, เปรียบเทียบ</p>
+          </button>
+
+          <!-- Mode 3: Numbers, Time, Counters -->
+          <button onclick="startMode('numbers')" class="text-left rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                🕒
+              </div>
+              <span id="badge-numbers" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/8 ข้อ</span>
+            </div>
+            <h4 class="font-bold text-base mt-3 text-slate-900 dark:text-white group-hover:text-indigo-500 transition">3. ตัวเลข เวลา & ลักษณนาม (8 ข้อ)</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">หมวด 3: เสียงเปลี่ยนหลักร้อย-พัน, ชั่วโมง-นาที, วันที่-เดือน, อายุ-คน-สิ่งของ</p>
+          </button>
+
+          <!-- Mode 4: Kanji -->
+          <button onclick="startMode('kanji')" class="text-left rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl font-jp font-bold">
+                漢
+              </div>
+              <span id="badge-kanji" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/10 ข้อ</span>
+            </div>
+            <h4 class="font-bold text-base mt-3 text-slate-900 dark:text-white group-hover:text-indigo-500 transition">4. คันจิพื้นฐาน N5 (10 ข้อ)</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">หมวด 4: อ่านคันจิออกสอบบ่อย 地下鉄, 外国, 会社員, 天気, 銀行, 図書館 ฯลฯ</p>
+          </button>
+
+          <!-- Mode 5: Vocab & Katakana -->
+          <button onclick="startMode('vocab')" class="text-left rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                💬
+              </div>
+              <span id="badge-vocab" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/10 ข้อ</span>
+            </div>
+            <h4 class="font-bold text-base mt-3 text-slate-900 dark:text-white group-hover:text-indigo-500 transition">5. คำศัพท์ & คาตาคานะ (10 ข้อ)</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">หมวด 5: 5W1H, ครอบครัว, กริยาคู่ตรงข้าม, การแต่งตัว, คุณศัพท์, คาตาคานะ</p>
+          </button>
+
+          <!-- Mode 6: Listening -->
+          <button onclick="startMode('listening')" class="sm:col-span-2 text-left rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500 shadow-sm transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl">
+                  🎧
+                </div>
+                <div>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-teal-500 transition">6. จำลองพาร์ทฟัง (Listening 6 ข้อ)</h4>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">ซ่อนสคริปต์ก่อนตอบ กดฟังเสียงญี่ปุ่น (ปรับช้า 0.75x / ปกติ 1.0x ได้) พร้อมดูสคริปต์เฉลยหลังตอบ</p>
+                </div>
+              </div>
+              <span id="badge-listening" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/6 ข้อ</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ INTERFACE ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <button onclick="goHome()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+            ← หน้าหลัก
+          </button>
+          <div>
+            <div id="quiz-mode-title" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">โหมดฝึกหัด</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white">
+              ข้อที่ <span id="quiz-current-num">1</span> / <span id="quiz-total-num">10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Timer (Shown in Mock Exam) -->
+          <div id="quiz-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs font-bold">
+            ⏱️ <span id="quiz-timer-text">20:00</span>
+          </div>
+
+          <!-- Keep Reading On Switch -->
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-600 dark:text-slate-300">
+            <input type="checkbox" id="keepReadingToggle" onchange="toggleKeepReading()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>เปิดคำอ่านค้างไว้</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- Category Pill & Audio Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="quiz-cat-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300">
+            หมวดหมู่
+          </span>
+
+          <div class="flex items-center gap-2">
+            <!-- Speed Toggle -->
+            <button id="speedToggleBtn" onclick="toggleAudioSpeed()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition" title="สลับความเร็วเสียง">
+              ความเร็ว: 1.0x
+            </button>
+            <!-- Play Audio Button -->
+            <button id="playAudioBtn" onclick="playCurrentAudio()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition">
+              <span>🔊</span>
+              <span>ฟังเสียงญี่ปุ่น</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Listening Mode Special Audio Banner -->
+        <div id="listening-banner" class="hidden rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 p-4 text-center space-y-3">
+          <p class="text-xs sm:text-sm font-medium text-teal-800 dark:text-teal-200">
+            🎧 กดปุ่มด้านล่างเพื่อฟังบทสนทนา/คำถามภาษาญี่ปุ่น (ซ่อนสคริปต์ไว้ก่อนตอบ)
+          </p>
+          <button onclick="playCurrentAudio()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow transition">
+            <span>🔊</span>
+            <span>กดฟังเสียงข้อสอบ</span>
+          </button>
+        </div>
+
+        <!-- Question Text -->
+        <div class="space-y-3">
+          <div id="quiz-question-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white jp-text whitespace-pre-line">
+            <!-- Question goes here -->
+          </div>
+
+          <!-- Reading Helper Button & Box -->
+          <div id="reading-helper-container" class="pt-1">
+            <button id="toggleReadingBtn" onclick="toggleReadingBox()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              <span>💡</span>
+              <span id="toggleReadingLabel">ดูคำอ่าน (ฮิรางานะ / โรมาจิ)</span>
+            </button>
+            <div id="quiz-reading-box" class="hidden mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 jp-text">
+              <!-- Reading goes here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Options List -->
+        <div id="quiz-options" class="grid grid-cols-1 gap-3 pt-2">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Explanation Box (Shown after answering) -->
+        <div id="quiz-explanation-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div id="exp-status" class="font-bold text-base"></div>
+            <button id="showScriptBtn" onclick="toggleListeningScript()" class="hidden text-xs font-semibold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:opacity-90">
+              📄 ดูสคริปต์บทสนทนา
+            </button>
+          </div>
+          <!-- Listening Script Reveal -->
+          <div id="listening-script-box" class="hidden p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-sm jp-text whitespace-pre-line"></div>
+          <!-- Explanation Content -->
+          <div id="exp-content" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line"></div>
+
+          <div class="pt-2 flex justify-end">
+            <button id="nextQuestionBtn" onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-sm transition">
+              ข้อถัดไป →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUMMARY & WEAKNESS ANALYSIS ==================== -->
+    <section id="view-summary" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm text-center space-y-4">
+        <div id="sum-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"></div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">สรุปผลการทำแบบฝึกหัด</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl mx-auto pt-2">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">คะแนนที่ได้</div>
+            <div id="sum-score-raw" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">0 / 0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">ความแม่นยำ</div>
+            <div id="sum-accuracy" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">0%</div>
+          </div>
+          <div id="sum-jlpt-box" class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300">เทียบคะแนน JLPT</div>
+            <div id="sum-jlpt-score" class="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">0 / 180</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+          <button id="retryWrongBtn" onclick="retryWrongAnswers()" class="hidden w-full sm:w-auto px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-sm transition">
+            🔁 ทวนเฉพาะข้อที่ตอบผิด (<span id="wrong-count-label">0</span> ข้อ)
+          </button>
+          <button onclick="goHome()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-sm transition">
+            กลับหน้าหลัก
+          </button>
+        </div>
+      </div>
+
+      <!-- Weakness Analysis Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">📊 วิเคราะห์คะแนนแยกตามหมวดหมู่</h3>
+        <div id="sum-weakness-callout" class="p-4 rounded-xl text-sm"></div>
+        <div id="sum-category-bars" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: CHEAT SHEET ==================== -->
+  <div id="cheatsheet-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">📖 โพยสรุป JLPT N5 ด่วน (Cheat Sheet)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">อิงจากคู่มือสรุปเตรียมสอบ JLPT N5 ฉบับสมบูรณ์</p>
+        </div>
+        <button onclick="closeCheatSheet()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex overflow-x-auto gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800">
+        <button onclick="switchCheatTab('particles')" id="ctab-particles" class="cheat-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">คำช่วย 11 ตัว</button>
+        <button onclick="switchCheatTab('conjugation')" id="ctab-conjugation" class="cheat-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ตารางผัน 4 ช่อง</button>
+        <button onclick="switchCheatTab('numbers')" id="ctab-numbers" class="cheat-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">เวลา & เสียงเปลี่ยน</button>
+        <button onclick="switchCheatTab('opposites')" id="ctab-opposites" class="cheat-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">คู่กริยา & คุณศัพท์</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto text-sm space-y-4">
+        <!-- Tab 1: Particles -->
+        <div id="cpanel-particles" class="cheat-panel">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  <th class="p-2.5 rounded-tl-lg">คำช่วย</th>
+                  <th class="p-2.5">หน้าที่หลัก</th>
+                  <th class="p-2.5 rounded-tr-lg">ตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">は (wa)</td><td class="p-2.5">ชี้หัวข้อ / ประธาน</td><td class="p-2.5 jp-text">コーヒーは いくらですか</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">が (ga)</td><td class="p-2.5">ชี้ประธาน / คู่กับ ชอบ, มี, ทำได้</td><td class="p-2.5 jp-text">えいがが すきです</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">を (o)</td><td class="p-2.5">กรรมตรง / ออกจากจุดเดิม</td><td class="p-2.5 jp-text">みずを のみます / いえを でます</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">に (ni)</td><td class="p-2.5">เวลาเป๊ะๆ / จุดหมาย / ขึ้นรถ</td><td class="p-2.5 jp-text">8じに / タクシーに のります</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">で (de)</td><td class="p-2.5">สถานที่ทำกิจกรรม / ยานพาหนะ</td><td class="p-2.5 jp-text">としょかんで / バスで いきます</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">へ (e)</td><td class="p-2.5">ทิศทาง (ไป มา กลับ)</td><td class="p-2.5 jp-text">にほんへ いきます</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">の (no)</td><td class="p-2.5">ความเป็นเจ้าของ / ขยายนาม</td><td class="p-2.5 jp-text">にほんごの じしょ</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">と (to)</td><td class="p-2.5">และ / ทำร่วมกับใคร</td><td class="p-2.5 jp-text">ともだちと あそびます</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">も (mo)</td><td class="p-2.5">ก็...ด้วยเช่นกัน</td><td class="p-2.5 jp-text">わたしも がくせいです</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">から / まで</td><td class="p-2.5">ตั้งแต่... / จนถึง...</td><td class="p-2.5 jp-text">9じから 5じまで</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-600 dark:text-indigo-400">までに</td><td class="p-2.5">ภายในเวลา... (ห้ามเกิน)</td><td class="p-2.5 jp-text">3じまでに かえります</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Conjugation -->
+        <div id="cpanel-conjugation" class="cheat-panel hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800">
+                  <th class="p-2.5">ประเภท</th>
+                  <th class="p-2.5">ปัจจุบัน (+)</th>
+                  <th class="p-2.5">ปัจจุบัน (-)</th>
+                  <th class="p-2.5">อดีต (+)</th>
+                  <th class="p-2.5">อดีต (-)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 jp-text">
+                <tr>
+                  <td class="p-2.5 font-bold">กริยา</td>
+                  <td class="p-2.5">～ます</td>
+                  <td class="p-2.5">～ません</td>
+                  <td class="p-2.5">～ました</td>
+                  <td class="p-2.5">～ませんでした</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">い-adj<br><span class="text-xs font-normal text-slate-400">おおきい</span></td>
+                  <td class="p-2.5">おおきい です</td>
+                  <td class="p-2.5">おおきく ないです</td>
+                  <td class="p-2.5">おおきかった です</td>
+                  <td class="p-2.5 text-rose-500 font-bold">おおきく なかったです</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">な-adj<br><span class="text-xs font-normal text-slate-400">しずか</span></td>
+                  <td class="p-2.5">しずか です</td>
+                  <td class="p-2.5">しずか じゃありません</td>
+                  <td class="p-2.5">しずか でした</td>
+                  <td class="p-2.5 text-rose-500 font-bold">しずか じゃありませんでした</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Numbers & Time -->
+        <div id="cpanel-numbers" class="cheat-panel hidden space-y-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">ตัวเลขหลักร้อย-พันที่เสียงเปลี่ยน</h4>
+            <p class="jp-text">300 = <b>さんびゃく</b> • 600 = <b>ろっぴゃく</b> • 800 = <b>はっぴゃく</b></p>
+            <p class="jp-text mt-1">3,000 = <b>さんぜん</b> • 8,000 = <b>はっせん</b></p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">ชั่วโมง (時) & นาที (分) & เดือน (月) ที่เสียงเปลี่ยน</h4>
+            <p class="jp-text">ชั่วโมง: 4 โมง = <b>よじ</b> • 7 โมง = <b>しちじ</b> • 9 โมง = <b>くじ</b></p>
+            <p class="jp-text mt-1">นาที (ぷん): 1 (いっぷん), 3 (さんぷん), 4 (よんぷん), 6 (ろっぷん), 8 (はっぷん), 10 (じゅっぷん)</p>
+            <p class="jp-text mt-1">เดือน: เม.ย. = <b>しがつ</b> • ก.ค. = <b>しちがつ</b> • ก.ย. = <b>くがつ</b></p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">ลักษณนามออกสอบบ่อย</h4>
+            <p class="jp-text">คน: 1 คน = <b>ひとり</b> • 2 คน = <b>ふたり</b> • 4 คน = <b>よにん</b></p>
+            <p class="jp-text mt-1">อายุ: 1 ปี = いっさい • 20 ปี = <b>はたち</b></p>
+            <p class="jp-text mt-1">แท่ง (本): 1 = いっぽん • 3 = <b>さんぼん</b> | แก้ว (杯): 1 = <b>いっぱい</b> • 3 = さんばい</p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Opposites -->
+        <div id="cpanel-opposites" class="cheat-panel hidden grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1.5 jp-text">
+            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">คู่กริยาตรงข้าม</h4>
+            <p>のります (ขึ้นรถ) ↔ <b>おります</b> (ลงรถ)</p>
+            <p>あけます (เปิดประตู) ↔ <b>しめます</b> (ปิดประตู)</p>
+            <p>つけます (เปิดไฟ) ↔ <b>けします</b> (ปิดไฟ)</p>
+            <p>かします (ให้ยืม) ↔ <b>かります</b> (ขอยืม)</p>
+            <p>きます (ใส่เสื้อ) / <b>はきます</b> (ใส่กางเกง-รองเท้า)</p>
+            <p>かぶります (ใส่หมวก) / かけます (ใส่แว่น)</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1.5 jp-text">
+            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">คู่คุณศัพท์ตรงข้าม</h4>
+            <p>ひろい (กว้าง) ↔ <b>せまい</b> (แคบ)</p>
+            <p>いそがしい (ยุ่ง) ↔ <b>ひま</b> (ว่าง)</p>
+            <p>むずかしい (ยาก) ↔ <b>かんたん</b> (ง่าย)</p>
+            <p>うるさい (หนวกหู) ↔ <b>しずか</b> (เงียบ)</p>
+            <p>おもい (หนัก) ↔ <b>かるい</b> (เบา)</p>
+            <p>ちかい (ใกล้) ↔ <b>とおい</b> (ไกล)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET CONFIRMATION (No confirm()) ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6 shadow-xl space-y-4 text-center">
+      <div class="text-3xl">⚠️</div>
+      <h3 class="font-bold text-lg text-slate-900 dark:text-white">รีเซ็ตสถิติทั้งหมด?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">ความคืบหน้าข้อที่ตอบถูกสะสมทั้ง 44 ข้อจะถูกล้างเป็น 0</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="hideResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-sm transition">ยกเลิก</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition">รีเซ็ตเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK (44 NEW QUESTIONS BASED ON THE JLPT N5 STUDY GUIDE)
+    // =========================================================================
+    const CATEGORY_META = {
+      grammar: { name: 'ไวยากรณ์ & คำช่วย', total: 10, color: 'bg-blue-500' },
+      numbers: { name: 'ตัวเลข เวลา & ลักษณนาม', total: 8, color: 'bg-amber-500' },
+      kanji: { name: 'คันจิพื้นฐาน N5', total: 10, color: 'bg-rose-500' },
+      vocab: { name: 'คำศัพท์ & คาตาคานะ', total: 10, color: 'bg-emerald-500' },
+      listening: { name: 'จำลองพาร์ทฟัง', total: 6, color: 'bg-teal-500' },
+    };
+
+    const QUESTIONS = [
+      // -------------------- GRAMMAR & PARTICLES (10) --------------------
+      {
+        id: 'g1',
+        category: 'grammar',
+        question: 'きのう みた いぬは あまり (　　　　) です。\nข้อใดผันรูปปฏิเสธอดีตของคำว่า「おおきい」(ใหญ่) ได้ถูกต้อง?',
+        reading: 'きのう みた いぬは あまり (　　) です。\n(Kinou mita inu wa amari ... desu.)',
+        audioText: 'きのう みた いぬは あまり おおきくなかったです。',
+        options: ['おおきい じゃありませんでした', 'おおきく なかった', 'おおきく ないでした', 'おおきかった じゃない'],
+        answer: 1,
+        explanation: 'แปล: "สุนัขที่เห็นเมื่อวานไม่ได้ตัวใหญ่มากนัก"\n• กฎการผันคุณศัพท์ い (i-adj) เป็นปฏิเสธอดีต: ตัด い ออกแล้วเติม くなかったです (おおきい → おおきくなかったです)\n• จุดหลอก: ห้ามใช้ じゃありませんでした กับคุณศัพท์ い (อันนั้นใช้กับคำนามและคุณศัพท์ な)'
+      },
+      {
+        id: 'g2',
+        category: 'grammar',
+        question: 'きのうの よる、この みせは あまり (　　　　)。\nข้อใดผันรูปปฏิเสธอดีตของคำว่า「しずか」(เงียบ) ได้ถูกต้อง?',
+        reading: 'きのうの よる、この みせは あまり (　　)。\n(Kinou no yoru, kono mise wa amari ...)',
+        audioText: 'きのうの よる、この みせは あまり しずかじゃありませんでした。',
+        options: ['しずかく なかったです', 'しずか じゃありません', 'しずか じゃありませんでした', 'しずか でしたない'],
+        answer: 2,
+        explanation: 'แปล: "เมื่อคืนนี้ ร้านนี้ไม่ได้เงียบมากนัก"\n• しずか เป็นคุณศัพท์ な (na-adj) รูปปฏิเสธอดีตคือ じゃありませんでした\n• จุดหลอก: ข้อ 2 (じゃありません) เป็นปัจจุบัน แต่โจทย์มีคำว่า きのうのよる (เมื่อคืน) จึงต้องใช้อดีต'
+      },
+      {
+        id: 'g3',
+        category: 'grammar',
+        question: 'まいにち バス (　　) がっこうへ いきます。\nควรเติมคำช่วยใดลงในช่องว่าง?',
+        reading: 'まいにち バス (　　) がっこうへ いきます。\n(Mainichi basu ... gakkou e ikimasu.)',
+        audioText: 'まいにち バスで がっこうへ いきます。',
+        options: ['に', 'で', 'を', 'へ'],
+        answer: 1,
+        explanation: 'แปล: "ไปโรงเรียนด้วยรถบัสทุกวัน"\n• คำช่วย で ใช้ชี้ "ยานพาหนะ" หรือ "เครื่องมือ" (バスで = ด้วยรถบัส)\n• จุดหลอก: ถ้าใช้กริยา のります (ขึ้นรถ) จะใช้ に แต่ถ้าใช้ いきます (ไปโดย...) ต้องใช้ で เสมอ'
+      },
+      {
+        id: 'g4',
+        category: 'grammar',
+        question: 'まいあさ 7じに いえ (　　) でます。\nควรเติมคำช่วยใดลงในช่องว่าง?',
+        reading: 'まいあさ しちじに いえ (　　) でます。\n(Maiasa shichiji ni ie ... demasu.)',
+        audioText: 'まいあさ しちじに いえを でます。',
+        options: ['を', 'に', 'で', 'が'],
+        answer: 0,
+        explanation: 'แปล: "ออกจากบ้านตอน 7 โมงทุกเช้า"\n• กริยาที่แสดงการออกจากจุดเดิม เช่น いえを でます (ออกจากบ้าน) หรือ でんしゃを おります (ลงจากรถไฟ) ใช้คำช่วย を\n• ทริกจำ: เข้าห้อง ใช้ に (へやに はいります) / ออกจากบ้าน ใช้ を (いえを でます)'
+      },
+      {
+        id: 'g5',
+        category: 'grammar',
+        question: 'わたしは にほんの おんがく (　　) すきです。\nควรเติมคำช่วยใดลงในช่องว่าง?',
+        reading: 'わたしは にほんの おんがく (　　) すきです。\n(Watashi wa nihon no ongaku ... suki desu.)',
+        audioText: 'わたしは にほんの おんがくが すきです。',
+        options: ['を', 'に', 'が', 'で'],
+        answer: 2,
+        explanation: 'แปล: "ฉันชอบเพลงญี่ปุ่น"\n• คำว่า すき (ชอบ), きらい (ไม่ชอบ), じょうず (เก่ง), へた (ไม่เก่ง), あります (มี) ต้องใช้คู่กับคำช่วย が เสมอ'
+      },
+      {
+        id: 'g6',
+        category: 'grammar',
+        question: 'きょうは 3じ (　　) うちへ かえります。(ต้องกลับถึงบ้านให้ทันภายในบ่าย 3 โมง)\nควรเติมคำช่วยใดลงในช่องว่าง?',
+        reading: 'きょうは さんじ (　　) うちへ かえります。\n(Kyou wa sanji ... uchi e kaerimasu.)',
+        audioText: 'きょうは さんじまでに うちへ かえります。',
+        options: ['まで', 'までに', 'から', 'より'],
+        answer: 1,
+        explanation: 'แปล: "วันนี้จะกลับบ้านภายในบ่าย 3 โมง"\n• までに แปลว่า "ภายในเวลา... (ห้ามเกินกำหนดนี้)" ใช้กับการกระทำที่จบในครั้งเดียว เช่น กลับบ้าน ส่งงาน\n• จุดหลอก: まで เฉยๆ แปลว่า "ทำต่อเนื่องไปจนถึง..." เช่น 3じまで べんきょうします (เรียนต่อเนื่องถึงบ่าย 3)'
+      },
+      {
+        id: 'g7',
+        category: 'grammar',
+        question: 'ここは びじゅつかんです。しゃしんを とって (　　　　)。\nควรเติมข้อใดเพื่อบอกว่า "ห้ามถ่ายรูปที่นี่"?',
+        reading: 'ここは びじゅつかんです。しゃしんを とって (　　)。\n(Koko wa bijutsukan desu. Shashin o totte ...)',
+        audioText: 'ここは びじゅつかんです。しゃしんを とっては いけません。',
+        options: ['もいいです', 'ください', 'は いけません', 'います'],
+        answer: 2,
+        explanation: 'แปล: "ที่นี่คือหอศิลป์ ห้ามถ่ายรูปครับ"\n• ไวยากรณ์ข้อห้าม: V-て + は いけません (ห้ามทำ...)\n• ตัวเลือกอื่น: もいいです (ทำได้), ください (กรุณาทำ), います (กำลังทำ)'
+      },
+      {
+        id: 'g8',
+        category: 'grammar',
+        question: 'そとを みてください。いま あめが (　　　　)。\nควรเติมข้อใดเพื่อบอกว่า "ตอนนี้ฝนกำลังตกอยู่"?',
+        reading: 'そとを みてください。いま あめが (　　)。\n(Soto o mite kudasai. Ima ame ga ...)',
+        audioText: 'そとを みてください。いま あめが ふっています。',
+        options: ['ふります', 'ふりました', 'ふっています', 'ふりたいです'],
+        answer: 2,
+        explanation: 'แปล: "ลองดูข้างนอกสิ ตอนนี้ฝนกำลังตกอยู่"\n• เห็นคำว่า いま (ตอนนี้) ให้เลือกไวยากรณ์ V-ています (กำลังทำอยู่) → ふっています'
+      },
+      {
+        id: 'g9',
+        category: 'grammar',
+        question: 'バス (　　) でんしゃの ほうが はやいです。\nควรเติมคำใดในประโยคเปรียบเทียบ "รถไฟเร็วกว่าบัส"?',
+        reading: 'バス (　　) でんしゃの ほうが はやいです。\n(Basu ... densha no hou ga hayai desu.)',
+        audioText: 'バスより でんしゃの ほうが はやいです。',
+        options: ['から', 'まで', 'より', 'ほど'],
+        answer: 2,
+        explanation: 'แปล: "รถไฟเร็วกว่าบัส"\n• สูตรเปรียบเทียบ N5: [A] より [B] のほうが [คุณศัพท์] = B ...กว่า A\n• จำง่ายๆ ว่า のほうが มักมาคู่กับ より เสมอ'
+      },
+      {
+        id: 'g10',
+        category: 'grammar',
+        question: 'くだものの なかで リンゴが (　　　　) すきです。\nควรเติมคำใดเพื่อบอกว่า "ในบรรดาผลไม้ ชอบแอปเปิลที่สุด"?',
+        reading: 'くだものの なかで リンゴが (　　) すきです。\n(Kudamono no naka de ringo ga ... suki desu.)',
+        audioText: 'くだものの なかで リンゴが いちばん すきです。',
+        options: ['とても', 'いちばん', 'すこし', 'あまり'],
+        answer: 1,
+        explanation: 'แปล: "ในบรรดาผลไม้ ชอบแอปเปิลที่สุด"\n• สูตรขั้นสุด N5: ～の中で ～が いちばん ～ = ในบรรดา... ...ที่สุด'
+      },
+
+      // -------------------- NUMBERS, TIME, DATE, COUNTERS (8) --------------------
+      {
+        id: 'n1',
+        category: 'numbers',
+        question: 'この パンは「600円」です。\nคำว่า「600」อ่านเป็นฮิรางานะว่าอย่างไร?',
+        reading: 'この パンは 600えん です。\n(Kono pan wa ... en desu.)',
+        audioText: 'この パンは ろっぴゃくえんです。',
+        options: ['ろくひゃく', 'ろっぴゃく', 'ろくびゃく', 'ろっびゃく'],
+        answer: 1,
+        explanation: 'แปล: "ขนมปังชิ้นนี้ราคา 600 เยน"\n• ตัวเลขหลักร้อยที่เสียงเปลี่ยนมี 3 ตัวที่ออกสอบบ่อย: 300 (さんびゃく), 600 (ろっぴゃく), 800 (はっぴゃく)'
+      },
+      {
+        id: 'n2',
+        category: 'numbers',
+        question: 'でんしゃの きっぷは「三千円」です。\nคำว่า「三千円」(3,000 เยน) อ่านว่าอย่างไร?',
+        reading: 'でんしゃの きっぷは 三千円 です。\n(Densha no kippu wa ... desu.)',
+        audioText: 'でんしゃの きっぷは さんぜんえんです。',
+        options: ['さんせんえん', 'さんぜんえん', 'さっせんえん', 'さんせえん'],
+        answer: 1,
+        explanation: 'แปล: "ตั๋วรถไฟราคา 3,000 เยน"\n• หลักพันที่เสียงเปลี่ยนมี 2 ตัว: 3,000 (さんぜん) และ 8,000 (はっせん) ระวังเติมเต็นเต็นตรง ぜん ด้วยครับ'
+      },
+      {
+        id: 'n3',
+        category: 'numbers',
+        question: 'かいぎは ごご「四時」からです。\nคำว่า「四時」(4 โมง) อ่านว่าอย่างไร?',
+        reading: 'かいぎは ごご 四時 からです。\n(Kaigi wa gogo ... kara desu.)',
+        audioText: 'かいぎは ごご よじからです。',
+        options: ['よんじ', 'しじ', 'よじ', 'よっじ'],
+        answer: 2,
+        explanation: 'แปล: "การประชุมเริ่มตั้งแต่บ่าย 4 โมง"\n• ชั่วโมงที่เสียงเปลี่ยนมี 3 ตัว: 4 โมง = よじ (ไม่อ่าน โยงจิ), 7 โมง = しちじ, 9 โมง = くじ'
+      },
+      {
+        id: 'n4',
+        category: 'numbers',
+        question: 'えきまで あるいて「六分」かかります。\nคำว่า「六分」(6 นาที) อ่านว่าอย่างไร?',
+        reading: 'えきまで あるいて 六分 かかります。\n(Eki made aruite ... kakarimasu.)',
+        audioText: 'えきまで あるいて ろっぷん かかります。',
+        options: ['ろくふん', 'ろくぷん', 'ろっぷん', 'ろっふん'],
+        answer: 2,
+        explanation: 'แปล: "เดินไปถึงสถานีใช้เวลา 6 นาที"\n• นาทีที่ลงท้ายด้วย ぷん (pun): 1 (いっぷん), 3 (さんぷん), 4 (よんぷん), 6 (ろっぷん), 8 (はっぷん), 10 (じゅっぷん)'
+      },
+      {
+        id: 'n5',
+        category: 'numbers',
+        question: 'テストは らいげつの「八日」です。\nคำว่า「八日」(วันที่ 8) อ่านว่าอย่างไร?',
+        reading: 'テストは らいげつの 八日 です。\n(Tesuto wa raigetsu no ... desu.)',
+        audioText: 'テストは らいげつの ようかです。',
+        options: ['よっか', 'ようか', 'はちにち', 'やっか'],
+        answer: 1,
+        explanation: 'แปล: "การสอบคือวันที่ 8 เดือนหน้า"\n• ระวังสับสนระหว่าง วันที่ 4 = よっか (yokka เสียงสั้นมี っ) กับ วันที่ 8 = ようか (youka เสียงยาว)'
+      },
+      {
+        id: 'n6',
+        category: 'numbers',
+        question: 'にほんの がっこうは「四月」に はじまります。\nคำว่า「四月」(เดือนเมษายน) อ่านว่าอย่างไร?',
+        reading: 'にほんの がっこうは 四月 に はじまります。\n(Nihon no gakkou wa ... ni hajimarimasu.)',
+        audioText: 'にほんの がっこうは しがつに はじまります。',
+        options: ['よんがつ', 'よがつ', 'しがつ', 'しいがつ'],
+        answer: 2,
+        explanation: 'แปล: "โรงเรียนญี่ปุ่นเปิดเทอมในเดือนเมษายน"\n• เดือนที่เสียงเปลี่ยนมี 3 เดือน: เดือน 4 = しがつ, เดือน 7 = しちがつ, เดือน 9 = くがつ'
+      },
+      {
+        id: 'n7',
+        category: 'numbers',
+        question: 'おとうとは ことし「20歳」になります。\nคำว่า「20歳」(อายุ 20 ปี) อ่านว่าอย่างไร?',
+        reading: 'おとうとは ことし 20歳 に なります。\n(Otouto wa kotoshi ... ni narimasu.)',
+        audioText: 'おとうとは ことし はたちに なります。',
+        options: ['にじゅっさい', 'はたち', 'ふたり', 'はつか'],
+        answer: 1,
+        explanation: 'แปล: "น้องชายจะอายุครบ 20 ปีในปีนี้"\n• อายุ 20 ปีมีคำอ่านเฉพาะคือ はたち (hatachi)\n• จุดหลอก: ふたり = 2 คน / はつか = วันที่ 20'
+      },
+      {
+        id: 'n8',
+        category: 'numbers',
+        question: 'すみません、コーヒーを「1杯」ください。\nคำว่า「1杯」(1 แก้ว) อ่านว่าอย่างไร?',
+        reading: 'すみません、コーヒーを 1杯 ください。\n(Sumimasen, koohii o ... kudasai.)',
+        audioText: 'すみません、コーヒーを いっぱい ください。',
+        options: ['いちはい', 'いっばい', 'いっぱい', 'いちぱい'],
+        answer: 2,
+        explanation: 'แปล: "ขอโทษนะครับ ขอกาแฟ 1 แก้วครับ"\n• ลักษณนามแก้ว (杯 はい): 1 แก้ว = いっぱい, 3 แก้ว = さんばい, 6 แก้ว = ろっぱい, 10 แก้ว = じゅっぱい'
+      },
+
+      // -------------------- KANJI N5 (10) --------------------
+      {
+        id: 'k1',
+        category: 'kanji',
+        question: 'まいにち「地下鉄」で かいしゃへ いきます。\nคันจิ「地下鉄」(รถไฟใต้ดิน) อ่านว่าอย่างไร?',
+        reading: 'まいにち 地下鉄 で かいしゃへ いきます。\n(Mainichi ... de kaisha e ikimasu.)',
+        audioText: 'まいにち ちかてつで かいしゃへ いきます。',
+        options: ['ちかてつ', 'したてつ', 'ちかでん', 'じかてつ'],
+        answer: 0,
+        explanation: 'แปล: "ไปบริษัทด้วยรถไฟใต้ดินทุกวัน"\n• 地下鉄 = ちかてつ (chikatetsu) จำตัว 下 (ข้างใต้) + 鉄 (เหล็ก/รางรถไฟ)'
+      },
+      {
+        id: 'k2',
+        category: 'kanji',
+        question: 'らいねん「外国」へ りょこうに いきます。\nคันจิ「外国」(ต่างประเทศ) อ่านว่าอย่างไร?',
+        reading: 'らいねん 外国 へ りょこうに いきます。\n(Rainen ... e ryokou ni ikimasu.)',
+        audioText: 'らいねん がいこくへ りょこうに いきます。',
+        options: ['そとくに', 'がいこく', 'かいこく', 'がいごく'],
+        answer: 1,
+        explanation: 'แปล: "ปีหน้าจะไปเที่ยวต่างประเทศ"\n• 外 (นอก = そと / がい) + 国 (ประเทศ = くに / こく) เมื่อผสมคำกันอ่านว่า がいこく (gaikoku)'
+      },
+      {
+        id: 'k3',
+        category: 'kanji',
+        question: 'ゆうびんきょくは みちの「左側」に あります。\nคันจิ「左側」(ฝั่งซ้าย) อ่านว่าอย่างไร?',
+        reading: 'ゆうびんきょくは みちの 左側 に あります。\n(Yuubinkyoku wa michi no ... ni arimasu.)',
+        audioText: 'ゆうびんきょくは みちの ひだりがわに あります。',
+        options: ['みぎがわ', 'ひだりがわ', 'きたがわ', 'にしがわ'],
+        answer: 1,
+        explanation: 'แปล: "ไปรษณีย์อยู่ทางฝั่งซ้ายของถนน"\n• 左 (ひだり = ซ้าย) จำว่ามีตัว エ (เอะ) ข้างล่าง ส่วน 右 (みぎ = ขวา) มีตัว 口 (ปาก) ข้างล่าง'
+      },
+      {
+        id: 'k4',
+        category: 'kanji',
+        question: 'あには「会社員」です。\nคันจิ「会社員」(พนักงานบริษัท) อ่านว่าอย่างไร?',
+        reading: 'あには 会社員 です。\n(Ani wa ... desu.)',
+        audioText: 'あには かいしゃいんです。',
+        options: ['かいしゃいん', 'かいじゃいん', 'がいしゃいん', 'しゃかいいん'],
+        answer: 0,
+        explanation: 'แปล: "พี่ชายเป็นพนักงานบริษัท"\n• 会社 (かいしゃ = บริษัท) + 員 (いん = พนักงาน) = かいしゃいん (kaishain)'
+      },
+      {
+        id: 'k5',
+        category: 'kanji',
+        question: 'えきの まえの「喫茶店」で やすみました。\nคันจิ「喫茶店」(ร้านกาแฟ) อ่านว่าอย่างไร?',
+        reading: 'えきの まえの 喫茶店 で やすみました。\n(Eki no mae no ... de yasumimashita.)',
+        audioText: 'えきの まえの きっさてんで やすみました。',
+        options: ['きさてん', 'きっさてん', 'きっさみせ', 'ちゃさてん'],
+        answer: 1,
+        explanation: 'แปล: "พักผ่อนที่ร้านกาแฟหน้าสถานี"\n• 喫茶店 = きっさてん (kissaten) ระวังต้องมีตัว っ เล็กด้วยครับ'
+      },
+      {
+        id: 'k6',
+        category: 'kanji',
+        question: 'きょうは いい「天気」ですね。\nคันจิ「天気」(อากาศ) อ่านว่าอย่างไร?',
+        reading: 'きょうは いい 天気 ですね。\n(Kyou wa ii ... desu ne.)',
+        audioText: 'きょうは いい てんきですね。',
+        options: ['でんき', 'てんぎ', 'てんき', 'でんぎ'],
+        answer: 2,
+        explanation: 'แปล: "วันนี้อากาศดีนะครับ"\n• ระวังตัวหลอกยอดฮิต: 天気 (てんき = อากาศ ไม่มีเต็นเต็น) vs 電気 (でんき = ไฟฟ้า มีเต็นเต็น)'
+      },
+      {
+        id: 'k7',
+        category: 'kanji',
+        question: 'これから「銀行」へ おかねを おろしに いきます。\nคันจิ「銀行」(ธนาคาร) อ่านว่าอย่างไร?',
+        reading: 'これから 銀行 へ おかねを おろしに いきます。\n(Korekara ... e okane o oroshi ni ikimasu.)',
+        audioText: 'これから ぎんこうへ おかねを おろしに いきます。',
+        options: ['きんこう', 'ぎんこう', 'ぎんごう', 'きんごう'],
+        answer: 1,
+        explanation: 'แปล: "หลังจากนี้จะไปกดเงินที่ธนาคาร"\n• 銀行 = ぎんこう (ginkou) พยางค์แรกมีเต็นเต็น (ぎ) พยางค์หลังไม่มี (こ)'
+      },
+      {
+        id: 'k8',
+        category: 'kanji',
+        question: 'ちちは まいあさ「新聞」を よみます。\nคันจิ「新聞」(หนังสือพิมพ์) อ่านว่าอย่างไร?',
+        reading: 'ちちは まいあさ 新聞 を よみます。\n(Chichi wa maiasa ... o yomimasu.)',
+        audioText: 'ちちは まいあさ しんぶんを よみます。',
+        options: ['しんふん', 'しんぶん', 'じんぶん', 'しんもん'],
+        answer: 1,
+        explanation: 'แปล: "พ่ออ่านหนังสือพิมพ์ทุกเช้า"\n• 新 (ใหม่) + 聞 (ฟัง/ข่าว) = 新聞 (しんぶん = shinbun หนังสือพิมพ์)'
+      },
+      {
+        id: 'k9',
+        category: 'kanji',
+        question: '「図書館」で ほんを かりました。\nคันจิ「図書館」(ห้องสมุด) อ่านว่าอย่างไร?',
+        reading: '図書館 で ほんを かりました。\n(... de hon o karimashita.)',
+        audioText: 'としょかんで ほんを かりました。',
+        options: ['としょうかん', 'としょかん', 'ずしょかん', 'どしょかん'],
+        answer: 1,
+        explanation: 'แปล: "ยืมหนังสือที่ห้องสมุดมา"\n• 図書館 = としょかん (toshokan) ระวังตัวหลอกเสียงยาว としょうかん (ผิด)'
+      },
+      {
+        id: 'k10',
+        category: 'kanji',
+        question: 'えきの「出口」で ともだちを まちます。\nคันจิ「出口」(ทางออก) อ่านว่าอย่างไร?',
+        reading: 'えきの 出口 で ともだちを まちます。\n(Eki no ... de tomodachi o machimasu.)',
+        audioText: 'えきの でぐちで ともだちを まちます。',
+        options: ['いりぐち', 'でくち', 'でぐち', 'だぐち'],
+        answer: 2,
+        explanation: 'แปล: "รอเพื่อนที่ทางออกของสถานี"\n• 出口 = でぐち (deguchi ทางออก) คู่กับ 入り口 = いりぐち (iriguchi ทางเข้า) สังเกตว่าตัว 口 จะเปลี่ยนเป็น ぐち'
+      },
+
+      // -------------------- VOCAB & KATAKANA (10) --------------------
+      {
+        id: 'v1',
+        category: 'vocab',
+        question: 'あちらの かたは (　　　) ですか。\nข้อใดคือรูปสุภาพของคำว่า「だれ」(ใคร)?',
+        reading: 'あちらの かたは (　　) ですか。\n(Achira no kata wa ... desu ka.)',
+        audioText: 'あちらの かたは どなたですか。',
+        options: ['どちら', 'どなた', 'どれ', 'どんな'],
+        answer: 1,
+        explanation: 'แปล: "ท่านที่อยู่ทางโน้นคือใครครับ/คะ?"\n• どなた (donata) เป็นรูปสุภาพของ だれ (ใคร)\n• ตัวเลือกอื่น: どちら (ทางไหน/อันไหน), どれ (อันไหน), どんな (แบบไหน)'
+      },
+      {
+        id: 'v2',
+        category: 'vocab',
+        question: 'わたしの (　　　) は ぎんこうで はたらいています。\nเมื่อเล่าถึง "แม่ของตัวเอง" ให้คนอื่นฟัง ต้องใช้คำใด?',
+        reading: 'わたしの (　　) は ぎんこうで はたらいています。\n(Watashi no ... wa ginkou de hataraite imasu.)',
+        audioText: 'わたしの ははは ぎんこうで はたらいています。',
+        options: ['おかあさん', 'はは', 'ちち', 'あね'],
+        answer: 1,
+        explanation: 'แปล: "แม่ของฉันทำงานอยู่ที่ธนาคาร"\n• เล่าถึงครอบครัวตัวเองให้คนอื่นฟังใช้คำถ่อมตัว: พ่อ = ちち, แม่ = はは, พี่ชาย = あに, พี่สาว = あね\n• ส่วน おかあさん ใช้เรียกแม่ของคนอื่น (หรือเรียกแม่ตัวเองต่อหน้า)'
+      },
+      {
+        id: 'v3',
+        category: 'vocab',
+        question: 'へやを でるとき、でんきを (　　　　) ください。\nควรเติมคำใดเพื่อบอกว่า "กรุณาปิดไฟตอนออกจากห้อง"?',
+        reading: 'へやを でるとき、でんきを (　　) ください。\n(Heya o deru toki, denki o ... kudasai.)',
+        audioText: 'へやを でるとき、でんきを けして ください。',
+        options: ['しめて', 'けして', 'あけて', 'つけて'],
+        answer: 1,
+        explanation: 'แปล: "ตอนออกจากห้อง กรุณาปิดไฟด้วยครับ"\n• ปิดเครื่องใช้ไฟฟ้า/ไฟ/แอร์ ใช้ けします (けして)\n• จุดหลอก: しめます (しめて) ใช้ปิดประตู/หน้าต่าง ไม่ใช้กับไฟฟ้า'
+      },
+      {
+        id: 'v4',
+        category: 'vocab',
+        question: 'あたらしい くつを (　　　　) でかけました。\nกริยา "สวมใส่" ที่ใช้กับ รองเท้า (くつ) และ กางเกง (ズボン) คือข้อใด?',
+        reading: 'あたらしい くつを (　　) でかけました。\n(Atarashii kutsu o ... dekakemashita.)',
+        audioText: 'あたらしい くつを はいて でかけました。',
+        options: ['きて', 'かぶって', 'はいて', 'かけて'],
+        answer: 2,
+        explanation: 'แปล: "ใส่รองเท้าคู่ใหม่ออกไปข้างนอก"\n• แยกกริยาการสวมใส่ N5:\n  - きます (きて) = ใส่เสื้อ\n  - はきます (はいて) = ใส่กางเกง, กระโปรง, รองเท้า\n  - かぶります = ใส่หมวก\n  - かけます = ใส่แว่นตา'
+      },
+      {
+        id: 'v5',
+        category: 'vocab',
+        question: 'ともだちに にほんごの ほんを (　　　　)。\nถ้าต้องการบอกว่า "ขอยืมหนังสือภาษาญี่ปุ่นจากเพื่อน" ต้องใช้กริยาใด?',
+        reading: 'ともだちに にほんごの ほんを (　　)。\n(Tomodachi ni nihongo no hon o ...)',
+        audioText: 'ともだちに にほんごの ほんを かりました。',
+        options: ['かしました', 'かりました', 'あげました', 'うりました'],
+        answer: 1,
+        explanation: 'แปล: "ขอยืมหนังสือภาษาญี่ปุ่นจากเพื่อนมา"\n• かります (かりました) = ขอยืม / かします (かしました) = ให้ยืม'
+      },
+      {
+        id: 'v6',
+        category: 'vocab',
+        question: 'つぎの えきで でんしゃを (　　　　)。\nถ้าต้องการบอกว่า "ลงจากรถไฟที่สถานีหน้า" ต้องใช้คำใด?',
+        reading: 'つぎの えきで でんしゃを (　　)。\n(Tsugi no eki de densha o ...)',
+        audioText: 'つぎの えきで でんしゃを おります。',
+        options: ['のります', 'おります', 'はいります', 'つきます'],
+        answer: 1,
+        explanation: 'แปล: "จะลงจากรถไฟที่สถานีหน้า"\n• おります = ลงจากรถ (ใช้คู่กับ を) ส่วน のります = ขึ้นรถ (ใช้คู่กับ に)'
+      },
+      {
+        id: 'v7',
+        category: 'vocab',
+        question: 'わたしの へやは ひろくないです。とても (　　　) です。\nคำคุณศัพท์ที่ตรงข้ามกับ「ひろい」(กว้าง) คือข้อใด?',
+        reading: 'わたしの へやは ひろくないです。とても (　　) です。\n(Watashi no heya wa hirokunai desu. Totemo ... desu.)',
+        audioText: 'わたしの へやは ひろくないです。とても せまいです。',
+        options: ['せまい', 'とおい', 'かるい', 'おそい'],
+        answer: 0,
+        explanation: 'แปล: "ห้องของฉันไม่กว้าง แคบมาก"\n• ひろい (กว้าง) ↔ せまい (แคบ)\n• ตัวเลือกอื่น: とおい (ไกล), かるい (เบา), おそい (ช้า/สาย)'
+      },
+      {
+        id: 'v8',
+        category: 'vocab',
+        question: 'きょうは しごとが ありませんから、(　　　) です。\nคำคุณศัพท์ที่ตรงข้ามกับ「いそがしい」(ยุ่ง) คือข้อใด?',
+        reading: 'きょうは しごとが ありませんから、(　　) です。\n(Kyou wa shigoto ga arimasen kara, ... desu.)',
+        audioText: 'きょうは しごとが ありませんから、ひまです。',
+        options: ['べんり', 'ひま', 'ゆうめい', 'にぎやか'],
+        answer: 1,
+        explanation: 'แปล: "วันนี้ไม่มีงาน ดังนั้นจึงว่าง"\n• いそがしい (ยุ่ง) ↔ ひま (ว่าง — เป็นคุณศัพท์ な)'
+      },
+      {
+        id: 'v9',
+        category: 'vocab',
+        question: 'この もんだいは むずかしくないです。(　　　) です。\nคำคุณศัพท์ที่ตรงข้ามกับ「むずかしい」(ยาก) คือข้อใด?',
+        reading: 'この もんだいは むずかしくないです。(　　) です。\n(Kono mondai wa muzukashikunai desu. ... desu.)',
+        audioText: 'この もんだいは むずかしくないです。かんたんです。',
+        options: ['かんたん', 'たいへん', 'しずか', 'きれい'],
+        answer: 0,
+        explanation: 'แปล: "โจทย์ข้อนี้ไม่ยาก ง่ายครับ"\n• むずかしい (ยาก) ↔ かんたん (ง่าย — เป็นคุณศัพท์ な)'
+      },
+      {
+        id: 'v10',
+        category: 'vocab',
+        question: 'まいしゅう コンビニで「あるばいと」を しています。\nคำว่า「あるばいと」(งานพาร์ตไทม์) เขียนเป็นคาตาคานะว่าอย่างไร?',
+        reading: 'まいしゅう コンビニで あるばいと を しています。\n(Maishuu konbini de arubaito o shite imasu.)',
+        audioText: 'まいしゅう コンビニで アルバイトを しています。',
+        options: ['マルバイト', 'アルバイト', 'アルパイド', 'アツバイト'],
+        answer: 1,
+        explanation: 'แปล: "ทำงานพาร์ตไทม์ที่ร้านสะดวกซื้อทุกสัปดาห์"\n• อะ-รุ-ไบ-โตะ = アルバイト (arubaito)\n• จุดหลอก: ระวังตัว ア (อะ) vs マ (มะ) และ バ (บะ) vs パ (ปะ)'
+      },
+
+      // -------------------- LISTENING SIMULATION (6) --------------------
+      {
+        id: 'l1',
+        category: 'listening',
+        question: '【ฟังบทสนทนาในร้านกาแฟ】\nคำถาม: コーヒーは いくら ですか。(กาแฟราคาเท่าไร?)',
+        reading: 'コーヒーは いくら ですか。\n(Koohii wa ikura desu ka.)',
+        audioText: 'おきゃくさん：すみません、コーヒーは いくらですか。てんいん：コーヒーは さんびゃくえんです。ケーキは ごひゃくえんです。おきゃくさん：じゃあ、コーヒーを いっぱい ください。',
+        script: 'ลูกค้า: すみません、コーヒーは いくらですか。\n(Sumimasen, koohii wa ikura desu ka. — ขอโทษครับ กาแฟราคาเท่าไรครับ)\nพนักงาน: コーヒーは 300えんです。ケーキは 500えんです。\n(Koohii wa sanbyaku-en desu. Keeki wa gohyaku-en desu. — กาแฟ 300 เยน เค้ก 500 เยนค่ะ)\nลูกค้า: じゃあ、コーヒーを 1ぱい ください。\n(Jaa, koohii o ippai kudasai. — งั้นขอกาแฟ 1 แก้วครับ)',
+        options: ['200円 (にひゃくえん)', '300円 (さんびゃくえん)', '500円 (ごひゃくえん)', '800円 (はっぴゃくえん)'],
+        answer: 1,
+        explanation: 'คำตอบคือ 300 เยน (さんびゃくえん)\n• จุดหลอก: พนักงานพูดราคาเค้ก 500 เยน (ごひゃくえん) มาหลอกด้วย ต้องตั้งใจฟังว่าโจทย์ถามราคา コーヒー (กาแฟ)'
+      },
+      {
+        id: 'l2',
+        category: 'listening',
+        question: '【ฟังบทสนทนาการนัดหมาย (ระวังกับดักเปลี่ยนใจ!)】\nคำถาม: ふたりは なんようびに あいますか。(ทั้งสองคนจะเจอกันวันไหน?)',
+        reading: 'ふたりは なんようびに あいますか。\n(Futari wa nanyoubi ni aimasu ka.)',
+        audioText: 'おとこ：らいしゅうの もくようびに いっしょに えいがを みませんか。おんな：あ、すみません。もくようびは いそがしいです。きんようびは ひまですよ。おとこ：わかりました。じゃあ、きんようびに あいましょう。',
+        script: 'ชาย: らいしゅうの もくようびに いっしょに えいがを みませんか。\n(วันพฤหัสหน้าไปดูหนังด้วยกันไหม)\nหญิง: あ、すみません。もくようびは いそがしいです。きんようびは ひまですよ。\n(เอ่อ ขอโทษนะ วันพฤหัสยุ่งน่ะ วันศุกร์ว่างนะ)\nชาย: わかりました。じゃあ、きんようびに あいましょう。\n(เข้าใจแล้ว งั้นเจอกันวันศุกร์นะ)',
+        options: ['すいようび (วันพุธ)', 'もくようび (วันพฤหัสบดี)', 'きんようび (วันศุกร์)', 'どようび (วันเสาร์)'],
+        answer: 2,
+        explanation: 'คำตอบคือ วันศุกร์ (きんようび)\n• กับดักพาร์ทฟัง N5: ได้ยินคำว่า あ、すみません (ขอโทษนะ) + いそがしい (ยุ่ง) แปลว่าวันแรกที่พูดถึง (もくようび) ถูกตัดทิ้ง ให้เลือกวันใหม่ที่ตกลงกันคือ きんようび'
+      },
+      {
+        id: 'l3',
+        category: 'listening',
+        question: '【ฟังบทสนทนาดูรูปถ่าย】\nคำถาม: やまださんの おねえさんは どの ひと ですか。(พี่สาวของคุณยามาดะคือคนไหน?)',
+        reading: 'やまださんの おねえさんは どの ひと ですか。\n(Yamada-san no oneesan wa dono hito desu ka.)',
+        audioText: 'おんな：やまださん、この しゃしんの めがねを かけている ひとは おねえさんですか。おとこ：いえ、その ひとは ともだちです。あねは ぼうしを かぶっている ひとですよ。',
+        script: 'หญิง: やまださん、この しゃしんの めがねを かけている ひとは おねえさんですか。\n(คุณยามาดะ คนที่ใส่แว่นในรูปนี้คือพี่สาวเหรอคะ)\nชาย: いえ、その ひとは ともだちです。あねは ぼうしを かぶっている ひとですよ。\n(ไม่ใช่ครับ คนนั้นคือเพื่อน พี่สาวผมคือคนที่ใส่หมวกครับ)',
+        options: ['めがねを かけている ひと (คนใส่แว่น)', 'ぼうしを かぶっている ひと (คนใส่หมวก)', 'くろい コートを きている ひと (คนใส่เสื้อโค้ตดำ)', 'かばんを もっている ひと (คนถือกระเป๋า)'],
+        answer: 1,
+        explanation: 'คำตอบคือ คนที่ใส่หมวก (ぼうしを かぶっている ひと)\n• จุดสังเกต: ผู้ชายปฏิเสธด้วยคำว่า いえ (ไม่ใช่) แล้วเฉลยว่า あね (พี่สาวของตน) คือคนที่ใส่หมวก (ぼうし)'
+      },
+      {
+        id: 'l4',
+        category: 'listening',
+        question: '【จำลอง 問題 3: เลือกประโยคให้ตรงสถานการณ์】\nสถานการณ์: ในห้องเรียนอากาศร้อนมาก คุณอยากขออนุญาตอาจารย์เปิดหน้าต่าง ควรพูดว่าอย่างไร?',
+        reading: 'へやが あつい です。まどを あけたい です。なん と いいますか。\n(Heya ga atsui desu. Mado o aketai desu.)',
+        audioText: 'へやが あついです。せんせいに まどを あけたいと いいます。なんと いいますか。',
+        script: 'สถานการณ์: へやが あついです。まどを あけたいです。なんと いいますか。\n(ห้องร้อนมาก อยากเปิดหน้าต่าง จะพูดว่าอย่างไร?)',
+        options: ['まどを あけては いけません。', 'まどを あけても いいですか。', 'まどを しめて ください。', 'まどを けしても いいですか。'],
+        answer: 1,
+        explanation: 'คำตอบคือ まどを あけても いいですか (ขอเปิดหน้าต่างได้ไหมครับ/คะ?)\n• ขออนุญาตใช้ V-ても いいですか\n• จุดหลอก: ข้อ 1 แปลว่าห้ามเปิด, ข้อ 3 แปลว่ากรุณาปิด, ข้อ 4 ใช้ けして (ปิดไฟ) ผิดกริยา'
+      },
+      {
+        id: 'l5',
+        category: 'listening',
+        question: '【จำลอง 問題 3: เลือกประโยคให้ตรงสถานการณ์】\nสถานการณ์: ถึงเวลาพักเที่ยงแล้ว คุณอยากชวนเพื่อนไปกินข้าวด้วยกัน ควรพูดว่าอย่างไร?',
+        reading: 'ひるやすみ です。ともだちと いっしょに ごはんを たべたい です。',
+        audioText: 'ひるやすみです。ともだちと いっしょに ひるごはんを たべたいです。なんと いいますか。',
+        script: 'สถานการณ์: ひるやすみです。ともだちと いっしょに ひるごはんを たべたいです。なんと いいますか。\n(พักเที่ยงแล้ว อยากกินข้าวกลางวันกับเพื่อน จะชวนว่าอย่างไร?)',
+        options: ['いっしょに たべませんか。', 'いっしょに たべませんでした。', 'いっしょに たべては いけません。', 'いっしょに たべましたか。'],
+        answer: 0,
+        explanation: 'คำตอบคือ いっしょに たべませんか (ไปกินข้าวด้วยกันไหม?)\n• รูปชักชวนสุภาพ N5 คือ V-ませんか (ไป...กันไหม) หรือ V-ましょう (ไป...กันเถอะ)'
+      },
+      {
+        id: 'l6',
+        category: 'listening',
+        question: '【จำลอง 問題 4: ฟังคำถามสั้นแล้วเลือกคำตอบที่เข้าคู่กัน】\nกดฟังคำถาม แล้วเลือกคำตอบที่เหมาะสมที่สุด',
+        reading: 'しつもんを きいて、ただしい こたえを えらんで ください。\n(Shitsumon o kiite, tadashii kotae o erande kudasai.)',
+        audioText: 'たんじょうびは いつですか。',
+        script: 'คำถาม: たんじょうびは いつですか。\n(Tanjoubi wa itsu desu ka. — วันเกิดของคุณคือเมื่อไรครับ?)',
+        options: ['にじゅうさんさい です。', 'しがつ よっか です。', 'にほんから きました。', 'ろくじに おきます。'],
+        answer: 1,
+        explanation: 'คำตอบคือ しがつ よっか です (วันที่ 4 เมษายนครับ)\n• ได้ยินคำว่า たんじょうび (วันเกิด) + いつ (เมื่อไร) ต้องตอบเป็นวัน-เดือน\n• จุดหลอก: ข้อ 1 ตอบอายุ (23 ปี), ข้อ 3 ตอบประเทศ, ข้อ 4 ตอบเวลาตื่นนอน'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'jlpt_n5_practice_mastered_v1';
+    let masteredIds = new Set();
+
+    let currentMode = null;
+    let quizQueue = [];
+    let currentIndex = 0;
+    let hasAnsweredCurrent = false;
+    let sessionResults = []; // { id, category, isCorrect }
+    let audioRate = 1.0;
+    let keepReadingOpen = false;
+    let timerInterval = null;
+    let secondsRemaining = 20 * 60;
+
+    // Load saved progress & theme on startup
+    function initApp() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          masteredIds = new Set(JSON.parse(saved));
+        }
+        const savedTheme = localStorage.getItem('jlpt_n5_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.getElementById('themeIcon').textContent = '🌙';
+        } else {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+        }
+      } catch (e) {
+        console.error('Storage load error:', e);
+      }
+      updateDashboardUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredIds)));
+      } catch (e) {
+        console.error('Storage save error:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. THEME & NAVIGATION
+    // =========================================================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem('jlpt_n5_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function switchView(viewId) {
+      ['view-dashboard', 'view-quiz', 'view-summary'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopTimer();
+      stopAudio();
+      updateDashboardUI();
+      switchView('view-dashboard');
+    }
+
+    function updateDashboardUI() {
+      const total = QUESTIONS.length;
+      const count = masteredIds.size;
+      const pct = Math.round((count / total) * 100);
+
+      document.getElementById('dash-mastered-count').textContent = count;
+      document.getElementById('dash-mastered-pct').textContent = pct + '%';
+      document.getElementById('dash-progress-bar').style.width = pct + '%';
+
+      // Update per-category badges
+      Object.keys(CATEGORY_META).forEach(cat => {
+        const catQuestions = QUESTIONS.filter(q => q.category === cat);
+        const catMastered = catQuestions.filter(q => masteredIds.has(q.id)).length;
+        const badge = document.getElementById('badge-' + cat);
+        if (badge) {
+          badge.textContent = `${catMastered}/${catQuestions.length} ข้อ`;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. QUIZ ENGINE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startMode(mode) {
+      currentMode = mode;
+      sessionResults = [];
+      currentIndex = 0;
+      stopTimer();
+
+      const modeTitles = {
+        mock: 'สอบจำลอง JLPT N5 (Mock Exam 20 ข้อ)',
+        grammar: 'หมวด 1–2: ไวยากรณ์ & คำช่วย',
+        numbers: 'หมวด 3: ตัวเลข เวลา & ลักษณนาม',
+        kanji: 'หมวด 4: คันจิพื้นฐาน N5',
+        vocab: 'หมวด 5: คำศัพท์ & คาตาคานะ',
+        listening: 'โหมดจำลองพาร์ทฟัง (Listening)',
+        retry: 'ทวนเฉพาะข้อที่ตอบผิด',
+      };
+
+      if (mode === 'mock') {
+        // Balanced random 20 questions across all 5 categories
+        const pick = (cat, n) => shuffleArray(QUESTIONS.filter(q => q.category === cat)).slice(0, n);
+        quizQueue = shuffleArray([
+          ...pick('grammar', 5),
+          ...pick('numbers', 3),
+          ...pick('kanji', 4),
+          ...pick('vocab', 4),
+          ...pick('listening', 4),
+        ]);
+        startTimer(20 * 60);
+      } else {
+        quizQueue = QUESTIONS.filter(q => q.category === mode);
+      }
+
+      document.getElementById('quiz-mode-title').textContent = modeTitles[mode] || 'ฝึกทำข้อสอบ';
+      document.getElementById('quiz-total-num').textContent = quizQueue.length;
+
+      switchView('view-quiz');
+      renderQuestion();
+    }
+
+    function startTimer(totalSeconds) {
+      secondsRemaining = totalSeconds;
+      const box = document.getElementById('quiz-timer-box');
+      box.classList.remove('hidden');
+      box.classList.add('inline-flex');
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          stopTimer();
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(secondsRemaining / 60);
+      const s = secondsRemaining % 60;
+      document.getElementById('quiz-timer-text').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const box = document.getElementById('quiz-timer-box');
+      box.classList.add('hidden');
+      box.classList.remove('inline-flex');
+    }
+
+    function renderQuestion() {
+      stopAudio();
+      hasAnsweredCurrent = false;
+      const q = quizQueue[currentIndex];
+      const isListening = q.category === 'listening';
+
+      // Progress & Header
+      document.getElementById('quiz-current-num').textContent = currentIndex + 1;
+      const pct = ((currentIndex) / quizQueue.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = pct + '%';
+      document.getElementById('quiz-cat-badge').textContent = CATEGORY_META[q.category].name;
+
+      // Listening banner
+      const lBanner = document.getElementById('listening-banner');
+      if (isListening) {
+        lBanner.classList.remove('hidden');
+      } else {
+        lBanner.classList.add('hidden');
+      }
+
+      // Question text
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      // Reading helper
+      const rBox = document.getElementById('quiz-reading-box');
+      const rLabel = document.getElementById('toggleReadingLabel');
+      rBox.textContent = q.reading;
+      if (keepReadingOpen) {
+        rBox.classList.remove('hidden');
+        rLabel.textContent = 'ซ่อนคำอ่าน';
+      } else {
+        rBox.classList.add('hidden');
+        rLabel.textContent = 'ดูคำอ่าน (ฮิรางานะ / โรมาจิ)';
+      }
+
+      // Render Options
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 transition flex items-center gap-3 jp-text text-base font-medium';
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">${idx + 1}</span>
+          <span class="flex-1">${optText}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Reset Explanation Box
+      const expBox = document.getElementById('quiz-explanation-box');
+      expBox.classList.add('hidden');
+      document.getElementById('listening-script-box').classList.add('hidden');
+      document.getElementById('showScriptBtn').classList.add('hidden');
+    }
+
+    function selectAnswer(selectedIdx) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = quizQueue[currentIndex];
+      const isCorrect = selectedIdx === q.answer;
+
+      // Record result
+      sessionResults.push({ id: q.id, category: q.category, isCorrect });
+      if (isCorrect) {
+        masteredIds.add(q.id);
+        saveProgress();
+      }
+
+      // Style option buttons
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-indigo-400', 'dark:hover:border-indigo-500', 'hover:bg-indigo-50/50', 'dark:hover:bg-indigo-950/40');
+        if (idx === q.answer) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-900', 'dark:text-rose-200');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Show Explanation
+      const expBox = document.getElementById('quiz-explanation-box');
+      const expStatus = document.getElementById('exp-status');
+      const expContent = document.getElementById('exp-content');
+
+      expBox.classList.remove('hidden', 'border-emerald-300', 'bg-emerald-50/70', 'dark:bg-emerald-950/30', 'dark:border-emerald-800', 'border-rose-300', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'dark:border-rose-800');
+      if (isCorrect) {
+        expBox.classList.add('border-emerald-300', 'bg-emerald-50/70', 'dark:bg-emerald-950/30', 'dark:border-emerald-800');
+        expStatus.innerHTML = '<span class="text-emerald-600 dark:text-emerald-400">✅ ถูกต้องครับ! เยี่ยมมาก</span>';
+      } else {
+        expBox.classList.add('border-rose-300', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'dark:border-rose-800');
+        expStatus.innerHTML = `<span class="text-rose-600 dark:text-rose-400">❌ ยังไม่ถูก — คำตอบที่ถูกคือข้อ ${q.answer + 1}</span>`;
+      }
+
+      expContent.textContent = q.explanation;
+
+      // Listening script button
+      if (q.script) {
+        const sBtn = document.getElementById('showScriptBtn');
+        const sBox = document.getElementById('listening-script-box');
+        sBox.textContent = q.script;
+        sBtn.classList.remove('hidden');
+      }
+
+      // Next button label
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.textContent = (currentIndex === quizQueue.length - 1) ? 'ดูสรุปผลคะแนน →' : 'ข้อถัดไป →';
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizQueue.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      stopAudio();
+
+      const total = quizQueue.length;
+      const correct = sessionResults.filter(r => r.isCorrect).length;
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const jlptScore = Math.round((correct / total) * 180);
+      const passed = jlptScore >= 80;
+
+      // Summary Header
+      const badge = document.getElementById('sum-badge');
+      if (passed) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300';
+        badge.textContent = '🎉 ผ่านเกณฑ์ประเมิน JLPT N5 (80+ คะแนน)';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300';
+        badge.textContent = '💪 ยังไม่ถึงเกณฑ์ 80 คะแนน — ทวนจุดอ่อนอีกนิดผ่านแน่นอน!';
+      }
+
+      document.getElementById('sum-score-raw').textContent = `${correct} / ${total}`;
+      document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sum-jlpt-score').textContent = `${jlptScore} / 180`;
+
+      // Retry Wrong Answers button
+      const wrongResults = sessionResults.filter(r => !r.isCorrect);
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (wrongResults.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrong-count-label').textContent = wrongResults.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      // Per-category breakdown & weakness detection
+      const catStats = {};
+      sessionResults.forEach(r => {
+        if (!catStats[r.category]) catStats[r.category] = { correct: 0, total: 0 };
+        catStats[r.category].total++;
+        if (r.isCorrect) catStats[r.category].correct++;
+      });
+
+      const barsContainer = document.getElementById('sum-category-bars');
+      barsContainer.innerHTML = '';
+
+      let weakestCat = null;
+      let weakestPct = 101;
+
+      Object.keys(catStats).forEach(cat => {
+        const st = catStats[cat];
+        const catPct = Math.round((st.correct / st.total) * 100);
+        if (catPct < weakestPct) {
+          weakestPct = catPct;
+          weakestCat = cat;
+        }
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex justify-between text-xs sm:text-sm font-medium">
+            <span class="text-slate-700 dark:text-slate-200">${CATEGORY_META[cat].name}</span>
+            <span class="font-bold ${catPct >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${st.correct}/${st.total} (${catPct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full ${CATEGORY_META[cat].color}" style="width: ${catPct}%"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      // Weakness callout
+      const callout = document.getElementById('sum-weakness-callout');
+      if (weakestCat && weakestPct < 100) {
+        callout.className = 'p-4 rounded-xl text-sm bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200';
+        callout.innerHTML = `<strong>🔍 จุดอ่อนที่ควรรีบอ่านซ้ำก่อนสอบ:</strong> หมวด <b>${CATEGORY_META[weakestCat].name}</b> (ได้ ${weakestPct}%) แนะนำให้กดปุ่ม "ทวนเฉพาะข้อที่ตอบผิด" หรือเปิดโพยสรุป N5 เพื่อเก็บแต้มหมวดนี้เพิ่มครับ`;
+      } else {
+        callout.className = 'p-4 rounded-xl text-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200';
+        callout.innerHTML = `<strong>🌟 ยอดเยี่ยมมาก!</strong> คุณทำถูกครบ 100% ในชุดนี้ พร้อมลุยข้อสอบจริงแล้วครับ`;
+      }
+
+      switchView('view-summary');
+    }
+
+    function retryWrongAnswers() {
+      const wrongIds = new Set(sessionResults.filter(r => !r.isCorrect).map(r => r.id));
+      quizQueue = QUESTIONS.filter(q => wrongIds.has(q.id));
+      if (quizQueue.length === 0) return;
+
+      currentMode = 'retry';
+      sessionResults = [];
+      currentIndex = 0;
+      document.getElementById('quiz-mode-title').textContent = '🔁 ทวนเฉพาะข้อที่ตอบผิด';
+      document.getElementById('quiz-total-num').textContent = quizQueue.length;
+      switchView('view-quiz');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // 5. READING HELPER & LISTENING SCRIPT TOGGLES
+    // =========================================================================
+    function toggleReadingBox() {
+      const box = document.getElementById('quiz-reading-box');
+      const label = document.getElementById('toggleReadingLabel');
+      const isHidden = box.classList.toggle('hidden');
+      label.textContent = isHidden ? 'ดูคำอ่าน (ฮิรางานะ / โรมาจิ)' : 'ซ่อนคำอ่าน';
+    }
+
+    function toggleKeepReading() {
+      keepReadingOpen = document.getElementById('keepReadingToggle').checked;
+      const box = document.getElementById('quiz-reading-box');
+      const label = document.getElementById('toggleReadingLabel');
+      if (keepReadingOpen) {
+        box.classList.remove('hidden');
+        label.textContent = 'ซ่อนคำอ่าน';
+      } else {
+        box.classList.add('hidden');
+        label.textContent = 'ดูคำอ่าน (ฮิรางานะ / โรมาจิ)';
+      }
+    }
+
+    function toggleListeningScript() {
+      document.getElementById('listening-script-box').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 6. WEB SPEECH API (JAPANESE AUDIO - iOS SAFARI FRIENDLY)
+    // =========================================================================
+    function toggleAudioSpeed() {
+      audioRate = audioRate === 1.0 ? 0.75 : 1.0;
+      document.getElementById('speedToggleBtn').textContent = `ความเร็ว: ${audioRate}x`;
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      const btn = document.getElementById('playAudioBtn');
+      if (btn) btn.classList.remove('speaking-pulse');
+    }
+
+    function playCurrentAudio() {
+      const q = quizQueue[currentIndex];
+      if (!q || !q.audioText) return;
+      if (!('speechSynthesis' in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(q.audioText);
+        utter.lang = 'ja-JP';
+        utter.rate = audioRate;
+
+        // Pick Japanese voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const jpVoice = voices.find(v => v.lang.startsWith('ja'));
+        if (jpVoice) utter.voice = jpVoice;
+
+        const btn = document.getElementById('playAudioBtn');
+        utter.onstart = () => btn && btn.classList.add('speaking-pulse');
+        utter.onend = () => btn && btn.classList.remove('speaking-pulse');
+        utter.onerror = () => btn && btn.classList.remove('speaking-pulse');
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.error('SpeechSynthesis error:', e);
+      }
+    }
+
+    // Preload voices on browsers that load asynchronously
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 7. CHEAT SHEET & RESET MODALS
+    // =========================================================================
+    function openCheatSheet() {
+      document.getElementById('cheatsheet-modal').classList.remove('hidden');
+    }
+
+    function closeCheatSheet() {
+      document.getElementById('cheatsheet-modal').classList.add('hidden');
+    }
+
+    function switchCheatTab(tabName) {
+      document.querySelectorAll('.cheat-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('cpanel-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.cheat-tab').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById('ctab-' + tabName);
+      activeBtn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      activeBtn.classList.add('bg-indigo-600', 'text-white');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function hideResetConfirm() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      masteredIds.clear();
+      saveProgress();
+      updateDashboardUI();
+      hideResetConfirm();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
