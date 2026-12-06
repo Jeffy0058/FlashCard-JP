@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <title>N5 Kanji &amp; Vocab Typing Sniper — ฝึกพิมพ์คำอ่านคันจิและแปลศัพท์ N5</title>
 
-  <!-- Google Fonts: Noto Sans JP & Prompt -->
+  <!-- Google Fonts: Prompt & Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -26,6 +26,9 @@
       },
     };
   </script>
+
+  <!-- Tone.js for subtle feedback SFX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <style>
     body {
@@ -70,149 +73,178 @@
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 flex justify-center">
 
-  <!-- Main Responsive Container -->
-  <div class="w-full max-w-2xl bg-slate-900 min-h-screen flex flex-col border-x border-slate-800/80 shadow-2xl">
+  <!-- Mobile-First App Container (max-w-lg) -->
+  <div class="w-full max-w-lg bg-slate-900 min-h-screen flex flex-col border-x border-slate-800/90 shadow-2xl relative">
 
     <!-- ==================== TOP HEADER ==================== -->
-    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <a href="index.html" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition active:scale-95">
-          ← หน้าหลัก
-        </a>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate flex items-center gap-1.5">
-            <span>🎯</span>
-            <span>N5 Typing <span class="text-indigo-400">Sniper</span></span>
-          </h1>
-          <p class="text-[11px] text-slate-400 truncate">พิมพ์คำอ่านคันจิ &amp; แปลศัพท์ JLPT N5</p>
-        </div>
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3.5 py-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight flex items-center gap-1.5 truncate">
+          <span>⌨️</span>
+          <span>N5 Typing <span class="text-amber-400">Sniper</span></span>
+        </h1>
+        <p class="text-[11px] text-slate-400 truncate">พิมพ์คำอ่านคันจิ แปลศัพท์ &amp; ทวนคำเก่า</p>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Weak List Modal Trigger -->
-        <button type="button" onclick="openWeakModal()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold flex items-center gap-1 transition active:scale-95">
-          <span>📋</span>
-          <span class="hidden sm:inline">คำที่ยังไม่ได้</span>
-          <span id="header-weak-count" class="px-1.5 py-0.5 rounded-md bg-rose-500/30 text-rose-100 text-[10px] font-bold">0</span>
+        <!-- Auto-speak Toggle -->
+        <button type="button" id="btn-autospeak" onclick="toggleAutoSpeak()" title="เปิด/ปิดอ่านออกเสียงอัตโนมัติ" class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-semibold transition active:scale-95">
+          🔊 อัตโนมัติ
         </button>
 
-        <!-- Reset Modal Trigger -->
-        <button type="button" onclick="openResetModal()" title="รีเซ็ตสถิติ" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition active:scale-95">
+        <!-- Speed Toggle (0.8x / 1.0x) -->
+        <button type="button" id="btn-speed" onclick="toggleSpeed()" title="สลับความเร็วเสียง" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
+          1.0x
+        </button>
+
+        <!-- Reset Button -->
+        <button type="button" onclick="openResetModal()" title="รีเซ็ตสถิติ" class="p-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs transition active:scale-95">
           🗑️
         </button>
       </div>
     </header>
-    <!-- แถบปุ่มกลับ & สลับหน้า -->
-<div class="px-4 py-2 bg-slate-950/90 border-b border-slate-800 grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
-  <a href="index.html" class="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-center truncate transition active:scale-95">
-    ← หน้าหลัก
-  </a>
-  <a href="jlpt_n5.html" class="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-center truncate transition active:scale-95">
-    📝 ติวสอบ N5
-  </a>
-  <span class="py-1.5 px-2 rounded-xl bg-amber-600 text-white text-center truncate">
-    ⌨️ พิมพ์คันจิ
-  </span>
-</div>
+
+    <!-- ==================== 3-PAGE NAVIGATION BAR ==================== -->
+    <nav class="px-3.5 py-2 bg-slate-950/90 border-b border-slate-800 grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+      <a href="index.html" class="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-center truncate transition active:scale-95">
+        ← หน้าหลัก
+      </a>
+      <a href="jlpt_n5.html" class="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-center truncate transition active:scale-95">
+        📝 ติวสอบ N5
+      </a>
+      <span class="py-1.5 px-2 rounded-xl bg-amber-600 text-white text-center truncate shadow-sm shadow-amber-600/30">
+        ⌨️ พิมพ์คันจิ
+      </span>
+    </nav>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="flex-1 p-4 sm:p-5 space-y-4 pb-10">
+    <main class="flex-1 p-3.5 sm:p-4 space-y-3.5 pb-12">
 
-      <!-- Category & Mode Controls -->
-      <section class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-        <!-- Row 1: Category Dropdown & Auto-speak -->
-        <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
-          <div class="flex-1">
-            <label for="cat-select" class="sr-only">เลือกหมวดหมู่</label>
-            <select id="cat-select" onchange="changeCategory(this.value)" class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-medium outline-none">
-              <option value="all">📚 รวมทั้งหมด (ทุกหมวด N5)</option>
-              <option value="kanji_core">漢 คันจิตัวเดี่ยว/พื้นฐาน N5</option>
-              <option value="time">🕒 ตัวเลข วัน และเวลา</option>
-              <option value="verbs">🏃 คำกริยาพื้นฐาน N5</option>
-              <option value="adj">✨ คำคุณศัพท์ い และ な</option>
-              <option value="places">🏢 สถานที่และทิศทาง</option>
-              <option value="people">👨‍👩‍👧 ครอบครัว ผู้คน และร่างกาย</option>
-              <option value="daily">🍱 อาหาร ของใช้ และธรรมชาติ</option>
-              <option value="katakana_n5">🅰️ คำทับศัพท์คาตาคานะ N5</option>
-              <option value="greetings">💬 คำถาม 5W1H คำเชื่อม &amp; คำสำคัญ</option>
-            </select>
-          </div>
-
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-300 px-2 py-1 rounded-xl bg-slate-900 border border-slate-800 shrink-0">
-            <input type="checkbox" id="auto-speak-toggle" onchange="toggleAutoSpeak()" class="w-4 h-4 rounded accent-indigo-500" checked />
-            <span>🔊 อ่านออกเสียงอัตโนมัติ</span>
-          </label>
+      <!-- 1. Category & Sync Bar -->
+      <section class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <select id="cat-select" onchange="changeCategory(this.value)" class="flex-1 bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-white font-medium outline-none">
+            <option value="all">📚 รวมทั้งหมด (ทุกหมวด + คำเพิ่มเอง)</option>
+            <option value="custom">⭐ คำเก่าที่เพิ่มเองจากหน้าหลัก</option>
+            <option value="time">1. ตัวเลข วัน และเวลา</option>
+            <option value="verbs">2. คำกริยาพื้นฐาน N5</option>
+            <option value="adj">3. คำคุณศัพท์ い และ な</option>
+            <option value="places">4. สถานที่และทิศทาง</option>
+            <option value="people">5. ครอบครัว ผู้คน และร่างกาย</option>
+            <option value="daily">6. อาหารและของใช้</option>
+            <option value="katakana_n5">7. คำทับศัพท์คาตาคานะ N5</option>
+            <option value="greetings">8. คำทักทาย คำถาม และคำเชื่อม</option>
+            <option value="kanji_core">9. คันจิเดี่ยวพื้นฐาน N5</option>
+          </select>
         </div>
 
-        <!-- Row 2: Typing Mode Switcher -->
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
-          <button type="button" id="mode-btn-both" onclick="setTypingMode('both')" class="py-2 px-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow transition">
-            อ่าน + แปล
-          </button>
-          <button type="button" id="mode-btn-reading" onclick="setTypingMode('reading')" class="py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
-            คำอ่านอย่างเดียว
-          </button>
-          <button type="button" id="mode-btn-meaning" onclick="setTypingMode('meaning')" class="py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
-            แปลอย่างเดียว
-          </button>
-        </div>
-      </section>
-
-      <!-- Live 3-Pile Status Bar -->
-      <section class="grid grid-cols-3 gap-2.5">
-        <button type="button" onclick="openWeakModal()" class="p-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/30 text-center transition">
-          <div class="text-[11px] text-rose-300 font-medium">🔥 ยังไม่ได้/ต้องซ้ำ</div>
-          <div id="pile-weak-count" class="text-xl sm:text-2xl font-black text-rose-400 mt-0.5">0</div>
+        <!-- Sync from index.html button -->
+        <button type="button" onclick="syncFromMainApp(true)" class="w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+          <span>🔄</span>
+          <span>ดึงสถานะคำเก่า/คำอ่อนจากหน้าหลัก (index.html)</span>
         </button>
-        <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-center">
-          <div class="text-[11px] text-indigo-300 font-medium">🆕 คำใหม่</div>
-          <div id="pile-unseen-count" class="text-xl sm:text-2xl font-black text-indigo-400 mt-0.5">0</div>
+      </section>
+
+      <!-- 2. Queue Mode Selector (4 Modes + Smart Mix Ratio) -->
+      <section class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-400">โหมดจัดคิวสุ่ม (ไม่เรียงลำดับ):</span>
+          <!-- Smart Mix Ratio Controls -->
+          <div id="mix-ratio-wrap" class="flex items-center gap-1">
+            <span class="text-[10px] text-slate-400 mr-0.5">แทรกคำเก่า:</span>
+            <button type="button" onclick="setOldMixRatio(20)" id="ratio-20" class="ratio-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-400">20%</button>
+            <button type="button" onclick="setOldMixRatio(35)" id="ratio-35" class="ratio-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">35%</button>
+            <button type="button" onclick="setOldMixRatio(50)" id="ratio-50" class="ratio-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-400">50%</button>
+          </div>
         </div>
-        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-          <div class="text-[11px] text-emerald-300 font-medium">✅ ผ่านแล้ว</div>
-          <div id="pile-mastered-count" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">0</div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="setQueueMode('smart_mix')" id="qmode-smart_mix" class="qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-indigo-600 text-white shadow-sm text-left transition">
+            🔥+♻️ ผสมคำเก่า (Smart Mix)
+          </button>
+          <button type="button" onclick="setQueueMode('weak_new')" id="qmode-weak_new" class="qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition">
+            🔥 เน้นคำอ่อน → คำใหม่
+          </button>
+          <button type="button" onclick="setQueueMode('old_only')" id="qmode-old_only" class="qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition">
+            ♻️ ทวนเฉพาะคำเก่า
+          </button>
+          <button type="button" onclick="setQueueMode('random_all')" id="qmode-random_all" class="qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition">
+            🎲 สุ่มทุกคำเท่ากัน
+          </button>
         </div>
       </section>
 
-      <!-- Category Cleared Banner -->
-      <div id="cleared-banner" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-3 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-2 animate-pop">
-        <span>🎉 เคลียร์ครบทุกคำในหมวดนี้แล้ว! ระบบกำลังสุ่มทวนจากกอง ✅ ผ่านแล้ว</span>
+      <!-- 3. Clickable 3-Pile Summary Bar -->
+      <section class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="openPileModal('weak')" class="p-2.5 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-center transition active:scale-95">
+          <div class="text-[10px] sm:text-[11px] text-rose-300 font-medium">🔥 ยังไม่ได้</div>
+          <div id="count-weak" class="text-lg sm:text-xl font-black text-rose-400 leading-tight mt-0.5">0</div>
+        </button>
+        <button type="button" onclick="openPileModal('new')" class="p-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-center transition active:scale-95">
+          <div class="text-[10px] sm:text-[11px] text-indigo-300 font-medium">🆕 คำใหม่</div>
+          <div id="count-new" class="text-lg sm:text-xl font-black text-indigo-400 leading-tight mt-0.5">0</div>
+        </button>
+        <button type="button" onclick="openPileModal('mastered')" class="p-2.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-center transition active:scale-95">
+          <div class="text-[10px] sm:text-[11px] text-emerald-300 font-medium">✅ คำเก่า/ผ่าน</div>
+          <div id="count-mastered" class="text-lg sm:text-xl font-black text-emerald-400 leading-tight mt-0.5">0</div>
+        </button>
+      </section>
+
+      <!-- 4. Typing Mode Switcher (3 Modes) -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button type="button" onclick="setTypingMode('both')" id="tmode-both" class="tmode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white transition">
+          อ่าน + แปล
+        </button>
+        <button type="button" onclick="setTypingMode('reading')" id="tmode-reading" class="tmode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">
+          คำอ่านอย่างเดียว
+        </button>
+        <button type="button" onclick="setTypingMode('meaning')" id="tmode-meaning" class="tmode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">
+          แปลอย่างเดียว
+        </button>
       </div>
 
-      <!-- ==================== MAIN QUESTION ARENA ==================== -->
-      <section id="arena-card" class="bg-gradient-to-b from-slate-800/90 to-slate-900 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 relative overflow-hidden">
-        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-emerald-500 to-rose-500"></div>
+      <!-- Empty Queue Notice (e.g. Old Only when 0 mastered) -->
+      <div id="empty-notice" class="hidden rounded-2xl bg-amber-500/15 border border-amber-500/40 p-4 text-center space-y-2 animate-pop">
+        <p id="empty-notice-text" class="text-xs text-amber-200 font-medium"></p>
+        <button type="button" onclick="setQueueMode('smart_mix')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+          สลับไปโหมด Smart Mix
+        </button>
+      </div>
 
-        <!-- Top Badges inside Card -->
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- ==================== 5. MAIN QUESTION ARENA ==================== -->
+      <section id="arena-card" class="bg-gradient-to-b from-slate-800/95 to-slate-900 border border-slate-700/80 rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 via-indigo-500 to-emerald-500"></div>
+
+        <!-- Card Top Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="q-cat-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-slate-700 text-slate-300 font-medium">
+            <span id="q-cat-badge" class="px-2 py-0.5 rounded-lg bg-slate-950/90 border border-slate-700 text-slate-300 font-medium">
               หมวดหมู่
             </span>
-            <span id="q-pile-badge" class="px-2.5 py-1 rounded-lg font-bold">
+            <span id="q-pile-badge" class="px-2 py-0.5 rounded-lg font-bold">
               🆕 คำใหม่
             </span>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <!-- Furigana Toggle (Visible in Meaning-only mode) -->
-            <button type="button" id="furi-toggle-btn" onclick="toggleFurigana()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-medium transition">
+            <!-- Furigana toggle (Meaning-only mode) -->
+            <button type="button" id="btn-furi-toggle" onclick="toggleFurigana()" class="hidden px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-semibold transition">
               👁️ เปิดคำอ่าน
             </button>
             <!-- Audio Button -->
-            <button type="button" onclick="speakCurrentWord()" class="px-3 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/30 font-semibold transition active:scale-95">
+            <button type="button" onclick="speakCurrentWord()" class="px-2.5 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/30 font-semibold transition active:scale-95">
               🔊 ฟังเสียง
             </button>
           </div>
         </div>
 
-        <!-- Word Display Box -->
-        <div onclick="speakCurrentWord()" class="py-6 px-4 rounded-2xl bg-slate-950/90 border border-slate-800 text-center cursor-pointer group space-y-1.5">
-          <div id="q-furi-text" class="jp-font text-sm sm:text-base text-indigo-300 min-h-[1.25rem]"></div>
-          <div id="q-word-main" class="jp-font text-5xl sm:text-6xl font-black text-white tracking-wider group-hover:scale-105 transition-transform">
+        <!-- Word Display -->
+        <div onclick="speakCurrentWord()" class="py-5 px-3 rounded-2xl bg-slate-950/90 border border-slate-800 text-center cursor-pointer group space-y-1">
+          <div id="q-furi-text" class="jp-font text-sm text-indigo-300 min-h-[1.25rem]"></div>
+          <div id="q-word-main" class="jp-font text-5xl font-black text-white tracking-wider group-hover:scale-105 transition-transform">
             食べる
           </div>
-          <div class="text-[11px] text-slate-500 pt-1">แตะที่คำศัพท์เพื่อฟังเสียงญี่ปุ่น (ja-JP)</div>
+          <div class="text-[10px] text-slate-500 pt-1">แตะเพื่อฟังเสียงญี่ปุ่น (ja-JP)</div>
         </div>
 
         <!-- Hint Box -->
@@ -221,100 +253,104 @@
           <div id="hint-text" class="leading-relaxed"></div>
         </div>
 
-        <!-- Input Form -->
-        <form id="answer-form" onsubmit="handleFormSubmit(event)" class="space-y-3">
+        <!-- Answer Form -->
+        <form id="answer-form" onsubmit="handleFormSubmit(event)" class="space-y-2.5">
           <!-- Field 1: Reading -->
-          <div id="wrap-reading-input" class="space-y-1">
-            <label for="inp-reading" class="text-xs font-semibold text-slate-300 flex justify-between">
-              <span>1. คำอ่าน (ฮิรางานะ / คาตาคานะ / โรมาจิ)</span>
-              <span class="text-[11px] text-slate-500">เช่น たべる หรือ taberu</span>
+          <div id="wrap-reading" class="space-y-1">
+            <label for="inp-reading" class="text-[11px] font-semibold text-slate-300 flex justify-between">
+              <span>1. คำอ่าน (Hiragana / Katakana / Romaji)</span>
+              <span class="text-slate-500">เช่น たべる / taberu</span>
             </label>
             <input id="inp-reading" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
               placeholder="พิมพ์คำอ่าน..."
-              class="w-full bg-slate-950 border-2 border-slate-700 focus:border-indigo-500 rounded-2xl px-4 py-3 text-base font-bold text-white placeholder-slate-500 outline-none transition jp-font" />
+              class="w-full bg-slate-950 border-2 border-slate-700 focus:border-indigo-500 rounded-2xl px-3.5 py-2.5 text-base font-bold text-white placeholder-slate-500 outline-none transition jp-font" />
           </div>
 
-          <!-- Field 2: Thai Meaning -->
-          <div id="wrap-meaning-input" class="space-y-1">
-            <label for="inp-meaning" class="text-xs font-semibold text-slate-300 flex justify-between">
+          <!-- Field 2: Meaning -->
+          <div id="wrap-meaning" class="space-y-1">
+            <label for="inp-meaning" class="text-[11px] font-semibold text-slate-300 flex justify-between">
               <span id="lbl-meaning">2. ความหมายภาษาไทย</span>
-              <span class="text-[11px] text-slate-500">พิมพ์สั้นๆ ได้ เช่น กิน</span>
+              <span class="text-slate-500">พิมพ์สั้นๆ ได้ เช่น กิน</span>
             </label>
             <input id="inp-meaning" type="text" autocomplete="off" spellcheck="false"
               placeholder="พิมพ์คำแปลภาษาไทย..."
-              class="w-full bg-slate-950 border-2 border-slate-700 focus:border-emerald-500 rounded-2xl px-4 py-3 text-base font-bold text-white placeholder-slate-500 outline-none transition" />
+              class="w-full bg-slate-950 border-2 border-slate-700 focus:border-emerald-500 rounded-2xl px-3.5 py-2.5 text-base font-bold text-white placeholder-slate-500 outline-none transition" />
           </div>
 
-          <!-- Pre-Submit Action Buttons -->
-          <div id="pre-submit-actions" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <button type="submit" class="sm:col-span-3 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition active:scale-95">
+          <!-- Pre-Submit Buttons -->
+          <div id="pre-submit-actions" class="space-y-2 pt-1">
+            <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition active:scale-95">
               ตรวจคำตอบ (Enter)
             </button>
-            <button type="button" onclick="showHint()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold transition active:scale-95">
-              💡 ขอคำใบ้
-            </button>
-            <button type="button" onclick="giveUpAndReveal()" class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold transition active:scale-95">
-              🏳️ ไม่รู้ / ดูเฉลย (เก็บไว้ย้ำ)
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="showHint()" class="py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold transition active:scale-95">
+                💡 ขอคำใบ้
+              </button>
+              <button type="button" onclick="skipAsWeak()" class="py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold transition active:scale-95">
+                ⏭️ ข้าม (เก็บเป็นคำอ่อน)
+              </button>
+            </div>
           </div>
         </form>
 
         <!-- ==================== RESULT & FEEDBACK BOX ==================== -->
-        <div id="result-box" class="hidden rounded-2xl p-4 border space-y-3 animate-pop">
-          <!-- Status Header -->
+        <div id="result-box" class="hidden rounded-2xl p-3.5 border space-y-2.5 animate-pop">
           <div class="flex items-center justify-between gap-2">
-            <div id="res-header" class="font-bold text-base"></div>
-            <span id="res-pile-change" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-950/70"></span>
+            <div id="res-header" class="font-bold text-sm sm:text-base"></div>
+            <span id="res-pile-change" class="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-slate-950/80 text-slate-200"></span>
           </div>
 
-          <!-- Detailed Per-field Check -->
-          <div id="res-details" class="space-y-1.5 text-xs sm:text-sm bg-slate-950/75 p-3 rounded-xl border border-slate-800"></div>
+          <!-- Per-field Check -->
+          <div id="res-details" class="space-y-1 text-xs bg-slate-950/75 p-2.5 rounded-xl border border-slate-800"></div>
 
           <!-- Full Answer & Tip -->
-          <div class="bg-slate-950/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-baseline gap-2">
-              <span class="text-slate-400">เฉลยเต็ม:</span>
-              <span id="res-full-word" class="jp-font font-bold text-white text-base"></span>
-              <span id="res-full-reading" class="jp-font text-indigo-300 font-semibold"></span>
-              <span id="res-full-romaji" class="text-slate-400 text-xs"></span>
+          <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800 space-y-1 text-xs">
+            <div class="flex flex-wrap items-baseline gap-1.5">
+              <span class="text-slate-400">เฉลย:</span>
+              <span id="res-word" class="jp-font font-bold text-white text-sm"></span>
+              <span id="res-reading" class="jp-font text-indigo-300 font-semibold"></span>
+              <span id="res-romaji" class="text-slate-400"></span>
             </div>
             <div>
               <span class="text-slate-400">ความหมาย:</span>
-              <span id="res-full-meaning" class="text-emerald-400 font-bold"></span>
+              <span id="res-meaning" class="text-emerald-400 font-bold"></span>
             </div>
-            <div id="res-full-tip" class="text-xs text-indigo-200/90 pt-1 border-t border-slate-800/80"></div>
+            <div id="res-tip" class="text-[11px] text-indigo-200/90 pt-1 border-t border-slate-800/80"></div>
           </div>
 
-          <!-- Post-Submit Actions -->
-          <div class="flex flex-col sm:flex-row gap-2 pt-1">
-            <button type="button" id="btn-override-correct" onclick="overrideAsCorrect()" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition active:scale-95">
-              ✅ อนุโลมว่าถูก (คำแปลความหมายตรงกัน)
-            </button>
-            <button type="button" id="btn-keep-weak" onclick="keepInWeakPile()" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition active:scale-95">
-              ⚡ ยังไม่แม่น (เก็บไว้ย้ำต่อ)
-            </button>
-            <button type="button" id="btn-next-q" onclick="loadNextQuestion()" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-md transition active:scale-95">
-              ข้อถัดไป (Enter) →
+          <!-- Post-Submit Action Buttons -->
+          <div class="space-y-2 pt-0.5">
+            <div class="flex gap-2">
+              <button type="button" id="btn-override-pass" onclick="overrideAsPass()" class="hidden flex-1 py-2 px-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition active:scale-95">
+                ✅ อนุโลมว่าถูก (ผ่าน)
+              </button>
+              <button type="button" id="btn-keep-weak" onclick="keepAsWeak()" class="hidden flex-1 py-2 px-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition active:scale-95">
+                🔥 เก็บไว้ย้ำต่อ
+              </button>
+            </div>
+            <button type="button" onclick="loadNextQuestion()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-md transition active:scale-95">
+              คำถัดไป (Enter) →
             </button>
           </div>
         </div>
       </section>
+
     </main>
   </div>
 
-  <!-- ==================== MODAL: WEAK LIST ==================== -->
-  <div id="weak-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg max-h-[85vh] flex flex-col rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden animate-pop">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+  <!-- ==================== MODAL: PILE LIST INSPECTOR ==================== -->
+  <div id="pile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[85vh] flex flex-col rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden animate-pop">
+      <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-bold text-white">📋 รายการคำที่ยังไม่ได้ (Weak List)</h3>
-          <p id="weak-modal-sub" class="text-xs text-slate-400">คำเหล่านี้จะถูกสุ่มมาถามก่อนคำใหม่เสมอ</p>
+          <h3 id="pile-modal-title" class="text-sm sm:text-base font-bold text-white">รายการคำศัพท์</h3>
+          <p id="pile-modal-sub" class="text-[11px] text-slate-400">จัดการสถานะคำในหมวดที่เลือก</p>
         </div>
-        <button type="button" onclick="closeWeakModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs">✕</button>
+        <button type="button" onclick="closePileModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs">✕</button>
       </div>
-      <div id="weak-list-body" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
-      <div class="px-5 py-3 border-t border-slate-800 flex justify-end">
-        <button type="button" onclick="closeWeakModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">ปิดหน้าต่าง</button>
+      <div id="pile-modal-body" class="p-3.5 overflow-y-auto space-y-2 flex-1"></div>
+      <div class="px-4 py-3 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="closePileModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">ปิดหน้าต่าง</button>
       </div>
     </div>
   </div>
@@ -324,8 +360,8 @@
     <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4 animate-pop">
       <div class="text-center space-y-1">
         <div class="text-3xl">🗑️</div>
-        <h3 class="text-base font-bold text-white">รีเซ็ตความคืบหน้า</h3>
-        <p class="text-xs text-slate-400">เลือกขอบเขตที่ต้องการล้างสถิติ (ข้อมูลจะถูกรีเซ็ตกลับเป็นคำใหม่)</p>
+        <h3 class="text-base font-bold text-white">รีเซ็ตสถิติการฝึก</h3>
+        <p class="text-xs text-slate-400">เลือกขอบเขตที่ต้องการล้างสถานะกลับเป็นคำใหม่</p>
       </div>
       <div class="space-y-2">
         <button type="button" onclick="resetCurrentCategory()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-bold transition">
@@ -341,8 +377,8 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 w-max max-w-[90vw]">
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 w-max max-w-[92vw]">
     <div class="bg-slate-800/95 backdrop-blur-md border border-slate-700 text-white px-4 py-2 rounded-2xl shadow-2xl text-xs font-medium text-center">
       <span id="toast-msg">แจ้งเตือน</span>
     </div>
@@ -350,398 +386,424 @@
 
   <script>
     // =========================================================================
-    // 1. JLPT N5 COMPLETE DATASET (260+ UNIQUE ITEMS ACROSS 9 CATEGORIES)
-    // Format: [id, word, reading, romajiArr, meaning, keywordsArr, cat, tip]
+    // 1. JLPT N5 VOCABULARY & KANJI BANK (~275+ ITEMS)
+    // Format: [id, word, reading, romaji, meaning, cat, tip]
     // =========================================================================
     const CAT_LABELS = {
       all: 'รวมทั้งหมด',
-      kanji_core: 'คันจิตัวเดี่ยว/พื้นฐาน N5',
+      custom: '⭐ คำเพิ่มเองจากหน้าหลัก',
       time: 'ตัวเลข วัน และเวลา',
       verbs: 'คำกริยาพื้นฐาน N5',
-      adj: 'คำคุณศัพท์ い และ な',
+      adj: 'คำคุณศัพท์ い / な',
       places: 'สถานที่และทิศทาง',
       people: 'ครอบครัว ผู้คน และร่างกาย',
-      daily: 'อาหาร ของใช้ และธรรมชาติ',
+      daily: 'อาหารและของใช้',
       katakana_n5: 'คำทับศัพท์คาตาคานะ N5',
-      greetings: 'คำถาม 5W1H คำเชื่อม & คำสำคัญ'
+      greetings: 'คำทักทาย คำถาม และคำเชื่อม',
+      kanji_core: 'คันจิเดี่ยวพื้นฐาน N5'
     };
 
-    const RAW_DATA = [
-      // ---------------- 1. KANJI_CORE (65 items) ----------------
-      ['kc01','一','いち',['ichi'],'หนึ่ง (1)',['หนึ่ง','1'],'kanji_core','ขีดแนวนอน 1 ขีด = เลข 1'],
-      ['kc02','二','に',['ni'],'สอง (2)',['สอง','2'],'kanji_core','ขีดแนวนอน 2 ขีด = เลข 2'],
-      ['kc03','三','さん',['san'],'สาม (3)',['สาม','3'],'kanji_core','ขีดแนวนอน 3 ขีด = เลข 3'],
-      ['kc04','四','よん/し',['yon','shi'],'สี่ (4)',['สี่','4'],'kanji_core','สี่เหลี่ยมมีขา 2 ข้างข้างใน = เลข 4'],
-      ['kc05','五','ご',['go'],'ห้า (5)',['ห้า','5'],'kanji_core','คันจิเลข 5 อ่านว่า โกะ'],
-      ['kc06','六','ろく',['roku'],'หก (6)',['หก','6'],'kanji_core','คันจิเลข 6 อ่านว่า โระคุ'],
-      ['kc07','七','なな/しち',['nana','shichi'],'เจ็ด (7)',['เจ็ด','7'],'kanji_core','เหมือนเลข 7 กลับหัว'],
-      ['kc08','八','はち',['hachi'],'แปด (8)',['แปด','8'],'kanji_core','แยกซ้ายขวาเหมือนตัว ハ (ฮะจิ)'],
-      ['kc09','九','きゅう/く',['kyuu','kyu','ku'],'เก้า (9)',['เก้า','9'],'kanji_core','คันจิเลข 9 อ่านว่า คิว / คุ'],
-      ['kc10','十','じゅう',['juu','ju'],'สิบ (10)',['สิบ','10'],'kanji_core','เครื่องหมายบวก (+) = สิบ'],
-      ['kc11','百','ひゃく',['hyaku'],'ร้อย (100)',['ร้อย','100'],'kanji_core','ขีดหนึ่ง (一) อยู่บน 白 = 100'],
-      ['kc12','千','せん',['sen'],'พัน (1,000)',['พัน','1000','1,000'],'kanji_core','มีขีดเฉียงบนเลขสิบ (十) = 1,000'],
-      ['kc13','万','まん',['man'],'หมื่น (10,000)',['หมื่น','10000','10,000'],'kanji_core','หน่วยนับหลักหมื่นของญี่ปุ่น'],
-      ['kc14','円','えん',['en','yen'],'เยน / วงกลม',['เยน','วงกลม','เงินเยน'],'kanji_core','สกุลเงินเยนของญี่ปุ่น'],
-      ['kc15','日','にち/ひ',['nichi','hi','ka'],'วัน / พระอาทิตย์',['วัน','พระอาทิตย์','อาทิตย์'],'kanji_core','กรอบสี่เหลี่ยมมีขีดกลาง = ดวงอาทิตย์'],
-      ['kc16','月','げつ/つき',['getsu','tsuki'],'เดือน / พระจันทร์',['เดือน','พระจันทร์','จันทร์'],'kanji_core','พระจันทร์เสี้ยวมีขีดพาดกลาง'],
-      ['kc17','火','か/ひ',['ka','hi'],'ไฟ / วันอังคาร',['ไฟ','อังคาร'],'kanji_core','คนกางแขนร้องไฟไหม้'],
-      ['kc18','水','みず/すい',['mizu','sui'],'น้ำ / วันพุธ',['น้ำ','พุธ'],'kanji_core','สายน้ำไหลตรงกลางแตกซ้ายขวา'],
-      ['kc19','木','き/もく',['ki','moku'],'ต้นไม้ / วันพฤหัส',['ต้นไม้','ไม้','พฤหัส'],'kanji_core','ลำต้น กิ่งก้าน และรากไม้'],
-      ['kc20','金','かね/きん',['kane','kin'],'เงิน / ทอง / วันศุกร์',['เงิน','ทอง','ศุกร์'],'kanji_core','หลังคาคลุมก้อนทองคำใต้ดิน'],
-      ['kc21','土','つち/ど',['tsuchi','do'],'ดิน / วันเสาร์',['ดิน','เสาร์'],'kanji_core','ไม้กางเขนปักลงบนพื้นดิน'],
-      ['kc22','年','ねん/とし',['nen','toshi'],'ปี',['ปี'],'kanji_core','ใช้บอกปี เช่น 今年 (ปีนี้)'],
-      ['kc23','今','いま/こん',['ima','kon'],'ตอนนี้ / นี้',['ตอนนี้','เดี๋ยวนี้','นี้'],'kanji_core','ใช้กับปัจจุบัน เช่น 今日 (วันนี้)'],
-      ['kc24','週','しゅう',['shuu','shu'],'สัปดาห์',['สัปดาห์','อาทิตย์'],'kanji_core','ใช้กับสัปดาห์ เช่น 今週 (สัปดาห์นี้)'],
-      ['kc25','時','じ/とき',['ji','toki'],'เวลา / โมง',['เวลา','โมง','ชั่วโมง'],'kanji_core','日 (วัน) + 寺 (วัด) = เวลา'],
-      ['kc26','分','ふん/ぷん',['fun','pun','bun'],'นาที / แบ่ง',['นาที','แบ่ง','เข้าใจ'],'kanji_core','มีด (刀) แบ่ง (八) = นาที / แบ่ง'],
-      ['kc27','半','はん',['han'],'ครึ่ง',['ครึ่ง','ครึ่งชั่วโมง'],'kanji_core','เช่น 一時半 = บ่ายโมงครึ่ง'],
-      ['kc28','前','まえ/ぜん',['mae','zen'],'ข้างหน้า / ก่อน',['หน้า','ข้างหน้า','ก่อน'],'kanji_core','午前 = ก่อนเที่ยง (AM)'],
-      ['kc29','後','あと/うしろ/ご',['ato','ushiro','go'],'ข้างหลัง / หลัง',['หลัง','ข้างหลัง','หลังจาก'],'kanji_core','午後 = หลังเที่ยง (PM)'],
-      ['kc30','上','うえ',['ue','jou'],'บน / ข้างบน',['บน','ข้างบน'],'kanji_core','ขีดสั้นชี้ขึ้นด้านบน'],
-      ['kc31','下','した',['shita','ka'],'ล่าง / ข้างใต้',['ล่าง','ข้างล่าง','ใต้','ข้างใต้'],'kanji_core','ขีดสั้นชี้ลงด้านล่าง'],
-      ['kc32','中','なか/ちゅう',['naka','chuu','chu'],'ใน / กลาง',['ใน','ข้างใน','กลาง'],'kanji_core','ขีดผ่าตรงกลางกล่องสี่เหลี่ยม'],
-      ['kc33','外','そと/がい',['soto','gai'],'นอก / ข้างนอก',['นอก','ข้างนอก'],'kanji_core','夕 + 卜 = ข้างนอก'],
-      ['kc34','右','みぎ',['migi'],'ขวา',['ขวา','ข้างขวา'],'kanji_core','ด้านล่างมีปาก (口) = มือขวาตักข้าวเข้าปาก'],
-      ['kc35','左','ひだり',['hidari'],'ซ้าย',['ซ้าย','ข้างซ้าย'],'kanji_core','ด้านล่างมีตัว エ (เอะ) = ซ้าย'],
-      ['kc36','東','ひがし/とう',['higashi','tou','to'],'ทิศตะวันออก',['ตะวันออก','ออก'],'kanji_core','พระอาทิตย์ (日) ขึ้นหลังต้นไม้ (木) = ทิศตะวันออก'],
-      ['kc37','西','にし/せい',['nishi','sei'],'ทิศตะวันตก',['ตะวันตก','ตก'],'kanji_core','นกกลับรังตอนเย็น = ทิศตะวันตก'],
-      ['kc38','南','みなみ/なん',['minami','nan'],'ทิศใต้',['ใต้','ทิศใต้'],'kanji_core','มินะมิ = ทิศใต้'],
-      ['kc39','北','きた/ほく',['kita','hoku'],'ทิศเหนือ',['เหนือ','ทิศเหนือ'],'kanji_core','คิตะ = ทิศเหนือ (คนหันหลังชนกันหนีหนาว)'],
-      ['kc40','人','ひと/じん/にん',['hito','jin','nin'],'คน / มนุษย์',['คน','มนุษย์'],'kanji_core','คนยืนก้าวขา 2 ข้าง'],
-      ['kc41','男','おとこ',['otoko','dan'],'ผู้ชาย',['ผู้ชาย','ชาย'],'kanji_core','ทุ่งนา (田) + พลัง (力) = ผู้ชาย'],
-      ['kc42','女','おんな',['onna','jo'],'ผู้หญิง',['ผู้หญิง','หญิง'],'kanji_core','ผู้หญิงนั่งพับเพียบ'],
-      ['kc43','子','こ',['ko','shi'],'เด็ก / ลูก',['เด็ก','ลูก'],'kanji_core','เด็กทารกห่อตัว'],
-      ['kc44','友','とも',['tomo','yuu'],'เพื่อน',['เพื่อน'],'kanji_core','友だち = เพื่อน'],
-      ['kc45','先','せん/さき',['sen','saki'],'ก่อน / ล่วงหน้า',['ก่อน','ล่วงหน้า','ข้างหน้า'],'kanji_core','先生 = อาจารย์ / 先週 = สัปดาห์ก่อน'],
-      ['kc46','生','せい/いきる',['sei','ikiru','umareru'],'เกิด / ชีวิต',['เกิด','ชีวิต','สด'],'kanji_core','ต้นอ่อนงอกขึ้นมาจากดิน'],
-      ['kc47','学','がく/まなぶ',['gaku','manabu'],'เรียน',['เรียน','ศึกษา'],'kanji_core','เด็ก (子) นั่งเรียนใต้หลังคา'],
-      ['kc48','校','こう',['kou','ko'],'โรงเรียน',['โรงเรียน'],'kanji_core','学校 = โรงเรียน'],
-      ['kc49','語','ご',['go'],'ภาษา / คำ',['ภาษา','คำ'],'kanji_core','日本語 = ภาษาญี่ปุ่น'],
-      ['kc50','本','ほん',['hon'],'หนังสือ / ต้นกำเนิด',['หนังสือ','ต้นกำเนิด','เล่ม'],'kanji_core','ต้นไม้ (木) มีขีดโคนต้น = หนังสือ'],
-      ['kc51','電','でん',['den'],'ไฟฟ้า',['ไฟฟ้า','ไฟ'],'kanji_core','ฝน (雨) + สายฟ้า = ไฟฟ้า'],
-      ['kc52','車','くるま/しゃ',['kuruma','sha'],'รถยนต์ / รถ',['รถ','รถยนต์'],'kanji_core','รูปร่างเหมือนรถลากมองจากด้านบน'],
-      ['kc53','社','しゃ',['sha'],'บริษัท / ศาลเจ้า',['บริษัท','ศาลเจ้า'],'kanji_core','会社 = บริษัท'],
-      ['kc54','国','くに/こく',['kuni','koku'],'ประเทศ',['ประเทศ'],'kanji_core','กำแพงล้อมรอบอัญมณี (玉) = ประเทศ'],
-      ['kc55','山','やま/さん',['yama','san'],'ภูเขา',['ภูเขา','เขา'],'kanji_core','ยอดเขา 3 ยอดเรียงกัน'],
-      ['kc56','川','かわ',['kawa'],'แม่น้ำ',['แม่น้ำ','ลำธาร'],'kanji_core','สายน้ำ 3 สายไหลขนานกัน'],
-      ['kc57','海','うみ',['umi'],'ทะเล',['ทะเล','มหาสมุทร'],'kanji_core','มีหยดน้ำ 3 หยด (氵) + 毎 = ทะเล'],
-      ['kc58','雨','あめ',['ame'],'ฝน',['ฝน'],'kanji_core','หน้าต่างมีเม็ดฝนตก 4 หยด'],
-      ['kc59','天','てん',['ten'],'ฟ้า / สวรรค์',['ฟ้า','ท้องฟ้า','สวรรค์'],'kanji_core','天気 = อากาศ'],
-      ['kc60','目','め',['me'],'ดวงตา',['ตา','ดวงตา'],'kanji_core','ลูกตาตั้งขึ้น (มี 2 ขีดข้างใน)'],
-      ['kc61','耳','みみ',['mimi'],'หู',['หู','ใบหู'],'kanji_core','รูปร่างเหมือนใบหู'],
-      ['kc62','口','くち',['kuchi'],'ปาก',['ปาก','ทางเข้า','ทางออก'],'kanji_core','สี่เหลี่ยมเหมือนปากอ้า'],
-      ['kc63','手','て',['te'],'มือ',['มือ'],'kanji_core','นิ้วมือและฝ่ามือ'],
-      ['kc64','足','あし',['ashi'],'เท้า / ขา',['เท้า','ขา'],'kanji_core','หัวเข่าและเท้าก้าวเดิน'],
-      ['kc65','多','おお(い)/た',['ooi','ta'],'มาก / เยอะ',['มาก','เยอะ'],'kanji_core','夕 สองตัวซ้อนกัน = เยอะ'],
+    const RAW_N5_DATA = [
+      // --- 1. TIME (29) ---
+      ['v_t15','今日','きょう','kyou','วันนี้','time','今 + 日 อ่านพิเศษว่า เคียว'],
+      ['v_t16','明日','あした','ashita','พรุ่งนี้','time','明 + 日 อ่านว่า อะชิตะ'],
+      ['v_t17','昨日','きのう','kinou','เมื่อวาน / เมื่อวานนี้','time','อ่านพิเศษว่า คิโน่'],
+      ['tm_04','おととい','おととい','ototoi','เมื่อวานซืน','time','ก่อนเมื่อวาน 1 วัน'],
+      ['tm_05','あさって','あさって','asatte','มะรืน / มะรืนนี้','time','ถัดจากพรุ่งนี้ 1 วัน'],
+      ['tm_06','今朝','けさ','kesa','เมื่อเช้า / เช้านี้','time','ระวัง! ไม่ใช่เมื่อวาน แต่คือเมื่อเช้าของวันนี้'],
+      ['tm_07','ゆうべ','ゆうべ','yuube','เมื่อคืน / เมื่อคืนนี้','time','ความหมายเดียวกับ きのうのよる'],
+      ['v_t18','毎日','まいにち','mainichi','ทุกวัน','time','毎 (ทุกๆ) + 日 (วัน)'],
+      ['v_t19','今','いま','ima','ตอนนี้ / เดี๋ยวนี้','time','คันจิตัวเดียวอ่านว่า อิมะ'],
+      ['v_t20','朝','あさ','asa','ตอนเช้า / เช้า','time','朝ごはん = ข้าวเช้า'],
+      ['v_t21','昼','ひる','hiru','ตอนกลางวัน / เที่ยง','time','昼ごはん = ข้าวเที่ยง'],
+      ['tm_13','夕方','ゆうがた','yuugata','ตอนเย็น / เย็น','time','ช่วงพระอาทิตย์ใกล้ตก'],
+      ['v_t22','夜','よる','yoru','ตอนกลางคืน / กลางคืน','time','โยะรุ = กลางคืน'],
+      ['v_t23','晩','ばん','ban','ตอนค่ำ / ค่ำ / เย็น','time','今晩は = สวัสดีตอนค่ำ'],
+      ['v_t24','午前','ごぜん','gozen','ช่วงเช้า / ก่อนเที่ยง / AM','time','จำง่ายๆ: ตื่นเช้ามันเซ็ง (โกะเซ็ง)'],
+      ['v_t25','午後','ごご','gogo','ช่วงบ่าย / หลังเที่ยง / PM','time','จำง่ายๆ: บ่ายๆ กินโกโก้ (โกะโกะ)'],
+      ['v_t26','時間','じかん','jikan','เวลา / ชั่วโมง','time','時 (โมง) + 間 (ระหว่าง)'],
+      ['v_t27','分','ふん/ぷん','fun/pun','นาที / แบ่ง','time','เช่น 5分 (โกะฟุน)'],
+      ['v_t28','半','はん','han','ครึ่ง','time','เช่น 一時半 (บ่ายโมงครึ่ง)'],
+      ['v_t30','月曜日','げつようび','getsuyoubi','วันจันทร์ / จันทร์','time','月 (พระจันทร์) = วันจันทร์'],
+      ['v_t31','火曜日','かようび','kayoubi','วันอังคาร / อังคาร','time','火 (ไฟ) = วันอังคาร'],
+      ['v_t32','水曜日','すいようび','suiyoubi','วันพุธ / พุธ','time','水 (น้ำ) = วันพุธ'],
+      ['v_t33','木曜日','もくようび','mokuyoubi','วันพฤหัสบดี / พฤหัส','time','木 (ต้นไม้) = วันพฤหัสบดี'],
+      ['v_t34','金曜日','きんようび','kinyoubi','วันศุกร์ / ศุกร์','time','金 (ทอง) = วันศุกร์'],
+      ['v_t35','土曜日','どようび','doyoubi','วันเสาร์ / เสาร์','time','土 (ดิน) = วันเสาร์'],
+      ['v_t36','日曜日','にちようび','nichiyoubi','วันอาทิตย์ / อาทิตย์','time','日 (พระอาทิตย์) = วันอาทิตย์'],
+      ['v_t37','先週','せんしゅう','senshuu','สัปดาห์ที่แล้ว / สัปดาห์ก่อน','time','先 (ก่อน) + 週 (สัปดาห์)'],
+      ['v_t38','今週','こんしゅう','konshuu','สัปดาห์นี้ / อาทิตย์นี้','time','今 (นี้) + 週 (สัปดาห์)'],
+      ['v_t39','来週','らいしゅう','raishuu','สัปดาห์หน้า / อาทิตย์หน้า','time','来 (ที่จะมา) + 週 (สัปดาห์)'],
+      ['v_t40','去年','きょねん','kyonen','ปีที่แล้ว / ปีก่อน','time','เคียวเน็น = ปีที่แล้ว'],
+      ['v_t41','今年','ことし','kotoshi','ปีนี้','time','อ่านพิเศษว่า โคะโทะชิ'],
+      ['v_t42','来年','らいねん','rainen','ปีหน้า','time','来 + 年 = ปีหน้า'],
+      ['tm_33','何時','なんじ','nanji','กี่โมง','time','何 + 時 = กี่โมง'],
 
-      // ---------------- 2. TIME (26 items) ----------------
-      ['tm01','今日','きょう',['kyou','kyo'],'วันนี้',['วันนี้'],'time','今 + 日 อ่านพิเศษว่า เคียว'],
-      ['tm02','明日','あした',['ashita','asu'],'พรุ่งนี้',['พรุ่งนี้'],'time','明 + 日 อ่านว่า อะชิตะ'],
-      ['tm03','昨日','きのう',['kinou','kino'],'เมื่อวาน',['เมื่อวาน','เมื่อวานนี้'],'time','อ่านพิเศษว่า คิโน่'],
-      ['tm04','おととい','おととい',['ototoi'],'เมื่อวานซืน',['เมื่อวานซืน'],'time','ก่อนเมื่อวาน 1 วัน'],
-      ['tm05','あさって','あさって',['asatte'],'มะรืนนี้',['มะรืน','มะรืนนี้'],'time','ถัดจากพรุ่งนี้ 1 วัน'],
-      ['tm06','今朝','けさ',['kesa'],'เมื่อเช้า (วันนี้)',['เมื่อเช้า','เช้านี้'],'time','ระวัง! ไม่ใช่เมื่อวาน แต่คือเมื่อเช้าของวันนี้'],
-      ['tm07','ゆうべ','ゆうべ',['yuube','yube'],'เมื่อคืน',['เมื่อคืน','เมื่อคืนนี้'],'time','ความหมายเดียวกับ きのうのよる'],
-      ['tm08','毎日','まいにち',['mainichi'],'ทุกวัน',['ทุกวัน'],'time','毎 (ทุกๆ) + 日 (วัน)'],
-      ['tm09','午前','ごぜん',['gozen'],'ช่วงเช้า (AM / ก่อนเที่ยง)',['เช้า','ก่อนเที่ยง','am','ช่วงเช้า'],'time','จำง่ายๆ: ตื่นเช้ามันเซ็ง (โกะเซ็ง)'],
-      ['tm10','午後','ごご',['gogo'],'ช่วงบ่าย (PM / หลังเที่ยง)',['บ่าย','หลังเที่ยง','pm','ช่วงบ่าย'],'time','จำง่ายๆ: บ่ายๆ กินโกโก้ (โกะโกะ)'],
-      ['tm11','朝','あさ',['asa'],'ตอนเช้า',['เช้า','ตอนเช้า'],'time','朝ごはん = ข้าวเช้า'],
-      ['tm12','昼','ひる',['hiru'],'ตอนกลางวัน / เที่ยง',['กลางวัน','เที่ยง','ตอนกลางวัน'],'time','昼ごはん = ข้าวเที่ยง'],
-      ['tm13','夕方','ゆうがた',['yuugata','yugata'],'ตอนเย็น',['เย็น','ตอนเย็น'],'time','ช่วงพระอาทิตย์ใกล้ตก'],
-      ['tm14','夜','よる',['yoru'],'ตอนกลางคืน',['กลางคืน','ตอนกลางคืน','คืน'],'time','โยะรุ = กลางคืน'],
-      ['tm15','今週','こんしゅう',['konshuu','konshu'],'สัปดาห์นี้',['สัปดาห์นี้','อาทิตย์นี้'],'time','今 (นี้) + 週 (สัปดาห์)'],
-      ['tm16','先週','せんしゅう',['senshuu','senshu'],'สัปดาห์ที่แล้ว',['สัปดาห์ที่แล้ว','สัปดาห์ก่อน','อาทิตย์ที่แล้ว'],'time','先 (ก่อน) + 週 (สัปดาห์)'],
-      ['tm17','来週','らいしゅう',['raishuu','raishu'],'สัปดาห์หน้า',['สัปดาห์หน้า','อาทิตย์หน้า'],'time','来 (ที่จะมา) + 週 (สัปดาห์)'],
-      ['tm18','今年','ことし',['kotoshi'],'ปีนี้',['ปีนี้'],'time','อ่านพิเศษว่า โคะโทะชิ'],
-      ['tm19','去年','きょねん',['kyonen'],'ปีที่แล้ว',['ปีที่แล้ว','ปีก่อน'],'time','เคียวเน็น = ปีที่แล้ว'],
-      ['tm20','来年','らいねん',['rainen'],'ปีหน้า',['ปีหน้า'],'time','来 + 年 = ปีหน้า'],
-      ['tm21','月曜日','げつようび',['getsuyoubi','getsuyobi'],'วันจันทร์',['วันจันทร์','จันทร์'],'time','月 (จันทร์) + 曜日'],
-      ['tm22','火曜日','かようび',['kayoubi','kayobi'],'วันอังคาร',['วันอังคาร','อังคาร'],'time','火 (ไฟ) + 曜日'],
-      ['tm23','水曜日','すいようび',['suiyoubi','suiyobi'],'วันพุธ',['วันพุธ','พุธ'],'time','水 (น้ำ) + 曜日'],
-      ['tm24','木曜日','もくようび',['mokuyoubi','mokuyobi'],'วันพฤหัสบดี',['วันพฤหัส','วันพฤหัสบดี','พฤหัส'],'time','木 (ไม้) + 曜日'],
-      ['tm25','金曜日','きんようび',['kinyoubi','kinyobi'],'วันศุกร์',['วันศุกร์','ศุกร์'],'time','金 (ทอง) + 曜日'],
-      ['tm26','土曜日','どようび',['doyoubi','doyobi'],'วันเสาร์',['วันเสาร์','เสาร์'],'time','土 (ดิน) + 曜日'],
-      ['tm27','日曜日','にちようび',['nichiyoubi','nichiyobi'],'วันอาทิตย์',['วันอาทิตย์','อาทิตย์'],'time','日 (อาทิตย์) + 曜日'],
-      ['tm28','時間','じかん',['jikan'],'เวลา / ชั่วโมง',['เวลา','ชั่วโมง'],'time','時 + 間 = เวลา'],
-      ['tm29','何時','なんじ',['nanji'],'กี่โมง',['กี่โมง','เวลาเท่าไร'],'time','何 (อะไร/กี่) + 時 (โมง)'],
+      // --- 2. VERBS (48) ---
+      ['v_v01','食べる','たべる','taberu','กิน / รับประทาน / ทาน','verbs','กริยากลุ่ม 2 (食べます)'],
+      ['v_v02','飲む','のむ','nomu','ดื่ม','verbs','โนะมุ = ดื่ม (飲みます)'],
+      ['v_v03','行く','いく','iku','ไป','verbs','อิคุ = ไป (行きます)'],
+      ['v_v04','来る','くる','kuru','มา','verbs','คุรุ = มา (来ます)'],
+      ['v_v05','帰る','かえる','kaeru','กลับ / กลับบ้าน','verbs','กลุ่ม 1 (帰ります)'],
+      ['v_v06','見る','みる','miru','ดู / มอง','verbs','มิรุ = ดู (見ます)'],
+      ['v_v07','聞く','きく','kiku','ฟัง / ถาม','verbs','คิคุ = ฟังเพลง หรือ ถามครู'],
+      ['v_v08','読む','よむ','yomu','อ่าน','verbs','โยะมุ = อ่าน (読みます)'],
+      ['v_v09','書く','かく','kaku','เขียน / วาด','verbs','คะคุ = เขียน (書きます)'],
+      ['v_v10','話す','はなす','hanasu','พูด / คุย / เล่า','verbs','ฮะนะสุ = พูด (話します)'],
+      ['v_v11','買う','かう','kau','ซื้อ','verbs','คะอุ = ซื้อ (買います)'],
+      ['vb_12','売る','うる','uru','ขาย','verbs','อุรุ = ขาย (売ります)'],
+      ['v_v12','会う','あう','au','พบ / เจอ','verbs','อะอุ = พบเจอ (会います)'],
+      ['v_v14','勉強する','べんきょうする','benkyou suru','เรียน / ศึกษา / อ่านหนังสือ','verbs','เบ็งเคียว ซุรุ = เรียน'],
+      ['v_v15','起きる','おきる','okiru','ตื่น / ตื่นนอน / ลุก','verbs','โอะคิรุ = ตื่นนอน'],
+      ['v_v16','寝る','ねる','neru','นอน / เข้านอน / หลับ','verbs','เนะรุ = นอน'],
+      ['v_v17','働く','はたらく','hataraku','ทำงาน','verbs','ฮะทะระคุ = ทำงาน'],
+      ['v_v18','休む','やすむ','yasumu','พัก / พักผ่อน / หยุด','verbs','ยะสึมุ = พักผ่อน'],
+      ['v_v34','乗る','のる','noru','ขึ้น / ขึ้นรถ / โดยสาร','verbs','ใช้คู่คำช่วย に (タクシーに乗ります)'],
+      ['v_v35','降りる','おりる','oriru','ลง / ลงรถ','verbs','ใช้คู่คำช่วย を (電車を降ります)'],
+      ['v_v32','開ける','あける','akeru','เปิด / เปิดประตู / เปิดหน้าต่าง','verbs','ใช้มือเปิด ไม่ใช้ไฟฟ้า'],
+      ['v_v33','閉める','しめる','shimeru','ปิด / ปิดประตู / ปิดหน้าต่าง','verbs','ตรงข้ามกับ 開ける'],
+      ['vb_23','つける','つける','tsukeru','เปิดไฟ / เปิดแอร์ / เปิด','verbs','ใช้กับเครื่องใช้ไฟฟ้า'],
+      ['vb_24','消す','けす','kesu','ปิดไฟ / ปิดแอร์ / ลบ / ปิด','verbs','ตรงข้ามกับ つける'],
+      ['vb_25','貸す','かす','kasu','ให้ยืม','verbs','คะสุ = ให้ยืม (貸してください)'],
+      ['vb_26','借りる','かりる','kariru','ขอยืม / ยืม / เช่า','verbs','คะริรุ = ขอยืม (借りてもいいですか)'],
+      ['vb_27','あげる','あげる','ageru','ให้','verbs','อะเงะรุ = ให้ของคนอื่น'],
+      ['vb_28','もらう','もらう','morau','ได้รับ / รับ','verbs','โมะระอุ = ได้รับจากคนอื่น'],
+      ['v_v28','作る','つくる','tsukuru','ทำ / สร้าง / ทำอาหาร','verbs','สึคุรุ = ทำ/สร้าง'],
+      ['v_v29','使う','つかう','tsukau','ใช้ / ใช้งาน','verbs','สึคะอุ = ใช้'],
+      ['v_v25','待つ','まつ','matsu','รอ / คอย','verbs','มะสึ = รอ (待ちます)'],
+      ['v_v26','持つ','もつ','motsu','ถือ / มี / พก','verbs','โมะสึ = ถือ'],
+      ['v_v27','取る','とる','toru','หยิบ / เอา / ถ่ายรูป','verbs','โทะรุ = หยิบ/ถ่าย'],
+      ['v_v43','住む','すむ','sumu','อาศัย / อาศัยอยู่ / อยู่','verbs','สึมุ = อาศัยอยู่'],
+      ['v_v22','知る','しる','shiru','รู้ / รู้จัก','verbs','มักใช้รูป 知っています'],
+      ['v_v21','分かる','わかる','wakaru','เข้าใจ / รู้เรื่อง','verbs','วะคะรุ = เข้าใจ'],
+      ['v_v23','教える','おしえる','oshieru','สอน / บอก','verbs','โอะชิเอะรุ = สอน/บอกทาง'],
+      ['v_v24','習う','ならう','narau','เรียน / ร่ำเรียน','verbs','นะระอุ = เรียนจากครู'],
+      ['v_v41','着る','きる','kiru','ใส่เสื้อ / สวม / ใส่','verbs','ใช้กับเสื้อผ้าท่อนบน'],
+      ['v_v42','履く','はく','haku','ใส่กางเกง / ใส่รองเท้า / ใส่','verbs','ใช้กับท่อนล่างและรองเท้า'],
+      ['vb_41','かぶる','かぶる','kaburu','ใส่หมวก / สวมหมวก / ใส่','verbs','ใช้กับของสวมศีรษะ'],
+      ['vb_42','かける','かける','kakeru','ใส่แว่น / โทร / ใส่','verbs','めがねをかける / 電話をかける'],
+      ['v_v40','洗う','あらう','arau','ล้าง / ซัก','verbs','อะระอุ = ล้างมือ/ซักผ้า'],
+      ['v_v36','歩く','あるく','aruku','เดิน','verbs','อะรุคุ = เดิน'],
+      ['v_v37','走る','はしる','hashiru','วิ่ง','verbs','ฮะชิรุ = วิ่ง'],
+      ['v_v38','泳ぐ','およぐ','oyogu','ว่ายน้ำ / ว่าย','verbs','โอะโยะงุ = ว่ายน้ำ'],
+      ['v_v39','遊ぶ','あそぶ','asobu','เล่น / เที่ยว / เที่ยวเล่น','verbs','อะโซะบุ = เล่น/เที่ยว'],
+      ['v_v30','入る','はいる','hairu','เข้า / เข้าไป','verbs','ใช้คู่ に (部屋に入ります)'],
+      ['v_v31','出る','でる','deru','ออก / ออกไป','verbs','ใช้คู่ を (家を出ます)'],
+      ['vb_50','着く','つく','tsuku','ถึง / มาถึง','verbs','สึคุ = มาถึงจุดหมาย'],
 
-      // ---------------- 3. VERBS (45 items) ----------------
-      ['vb01','食べる','たべる',['taberu'],'กิน / รับประทาน',['กิน','ทาน','รับประทาน'],'verbs','กริยากลุ่ม 2 (食べます)'],
-      ['vb02','飲む','のむ',['nomu'],'ดื่ม',['ดื่ม','กินน้ำ'],'verbs','โนะมุ = ดื่ม (飲みます)'],
-      ['vb03','行く','いく',['iku'],'ไป',['ไป'],'verbs','อิคุ = ไป (行きます)'],
-      ['vb04','来る','くる',['kuru'],'มา',['มา'],'verbs','คุรุ = มา (来ます)'],
-      ['vb05','帰る','かえる',['kaeru'],'กลับบ้าน / กลับ',['กลับ','กลับบ้าน'],'verbs','กลุ่ม 1 (帰ります)'],
-      ['vb06','見る','みる',['miru'],'ดู / มอง',['ดู','มอง','ชม'],'verbs','มิรุ = ดู (見ます)'],
-      ['vb07','聞く','きく',['kiku'],'ฟัง / ถาม',['ฟัง','ถาม'],'verbs','คิคุ = ฟังเพลง หรือ ถามครู'],
-      ['vb08','読む','よむ',['yomu'],'อ่าน',['อ่าน'],'verbs','โยะมุ = อ่าน (読みます)'],
-      ['vb09','書く','かく',['kaku'],'เขียน',['เขียน','วาด'],'verbs','คะคุ = เขียน (書きます)'],
-      ['vb10','話す','はなす',['hanasu'],'พูด / คุย',['พูด','คุย','เล่า'],'verbs','ฮะนะสุ = พูด (話します)'],
-      ['vb11','買う','かう',['kau'],'ซื้อ',['ซื้อ'],'verbs','คะอุ = ซื้อ (買います)'],
-      ['vb12','売る','うる',['uru'],'ขาย',['ขาย'],'verbs','อุรุ = ขาย (売ります)'],
-      ['vb13','会う','あう',['au'],'พบ / เจอ',['พบ','เจอ'],'verbs','อะอุ = พบเจอ (会います)'],
-      ['vb14','勉強する','べんきょうする',['benkyousuru','benkyou suru','benkyosuru'],'เรียน / อ่านหนังสือ',['เรียน','ศึกษา','อ่านหนังสือ'],'verbs','เบ็งเคียว ซุรุ = เรียน'],
-      ['vb15','起きる','おきる',['okiru'],'ตื่นนอน',['ตื่น','ตื่นนอน','ลุก'],'verbs','โอะคิรุ = ตื่นนอน'],
-      ['vb16','寝る','ねる',['neru'],'นอน / เข้านอน',['นอน','เข้านอน','หลับ'],'verbs','เนะรุ = นอน'],
-      ['vb17','働く','はたらく',['hataraku'],'ทำงาน',['ทำงาน'],'verbs','ฮะทะระคุ = ทำงาน'],
-      ['vb18','休む','やすむ',['yasumu'],'พักผ่อน / หยุด',['พัก','พักผ่อน','หยุด'],'verbs','ยะสึมุ = พักผ่อน'],
-      ['vb19','乗る','のる',['noru'],'ขึ้น (รถ/พาหนะ)',['ขึ้น','ขึ้นรถ','โดยสาร'],'verbs','ใช้คู่คำช่วย に (タクシーに乗ります)'],
-      ['vb20','降りる','おりる',['oriru'],'ลง (จากรถ)',['ลง','ลงรถ'],'verbs','ใช้คู่คำช่วย を (電車を降ります)'],
-      ['vb21','開ける','あける',['akeru'],'เปิด (ประตู/หน้าต่าง)',['เปิด','เปิดประตู','เปิดหน้าต่าง'],'verbs','ใช้มือเปิด ไม่ใช้ไฟฟ้า'],
-      ['vb22','閉める','しめる',['shimeru'],'ปิด (ประตู/หน้าต่าง)',['ปิด','ปิดประตู','ปิดหน้าต่าง'],'verbs','ตรงข้ามกับ 開ける'],
-      ['vb23','つける','つける',['tsukeru'],'เปิด (ไฟ/แอร์)',['เปิด','เปิดไฟ','เปิดแอร์'],'verbs','ใช้กับเครื่องใช้ไฟฟ้า'],
-      ['vb24','消す','けす',['kesu'],'ปิด (ไฟ/แอร์) / ลบ',['ปิด','ปิดไฟ','ปิดแอร์','ลบ'],'verbs','ตรงข้ามกับ つける'],
-      ['vb25','貸す','かす',['kasu'],'ให้ยืม',['ให้ยืม'],'verbs','คะสุ = ให้ยืม (貸してください)'],
-      ['vb26','借りる','かりる',['kariru'],'ขอยืม / เช่า',['ขอยืม','ยืม','เช่า'],'verbs','คะริรุ = ขอยืม (借りてもいいですか)'],
-      ['vb27','あげる','あげる',['ageru'],'ให้',['ให้'],'verbs','อะเงะรุ = ให้ของคนอื่น'],
-      ['vb28','もらう','もらう',['morau'],'ได้รับ',['ได้รับ','รับ'],'verbs','โมะระอุ = ได้รับจากคนอื่น'],
-      ['vb29','作る','つくる',['tsukuru'],'ทำ / สร้าง / ทำอาหาร',['ทำ','สร้าง','ทำอาหาร'],'verbs','สึคุรุ = ทำ/สร้าง'],
-      ['vb30','使う','つかう',['tsukau'],'ใช้ / ใช้งาน',['ใช้','ใช้งาน'],'verbs','สึคะอุ = ใช้'],
-      ['vb31','待つ','まつ',['matsu'],'รอ / คอย',['รอ','คอย'],'verbs','มะสึ = รอ (待ちます)'],
-      ['vb32','持つ','もつ',['motsu'],'ถือ / มี',['ถือ','มี','พก'],'verbs','โมะสึ = ถือ'],
-      ['vb33','撮る','とる',['toru'],'ถ่าย (รูป)',['ถ่าย','ถ่ายรูป'],'verbs','写真をとります = ถ่ายรูป'],
-      ['vb34','住む','すむ',['sumu'],'อาศัยอยู่',['อาศัย','อยู่','อาศัยอยู่'],'verbs','สึมุ = อาศัยอยู่'],
-      ['vb35','知る','しる',['shiru'],'รู้ / รู้จัก',['รู้','รู้จัก'],'verbs','มักใช้รูป 知っています'],
-      ['vb36','分かる','わかる',['wakaru'],'เข้าใจ / รู้เรื่อง',['เข้าใจ','รู้เรื่อง'],'verbs','วะคะรุ = เข้าใจ'],
-      ['vb37','着る','きる',['kiru'],'ใส่ (เสื้อ)',['ใส่','ใส่เสื้อ','สวม'],'verbs','ใช้กับเสื้อผ้าท่อนบน'],
-      ['vb38','履く','はく',['haku'],'ใส่ (กางเกง/รองเท้า)',['ใส่','ใส่กางเกง','ใส่รองเท้า','สวม'],'verbs','ใช้กับท่อนล่างและรองเท้า'],
-      ['vb39','かぶる','かぶる',['kaburu'],'ใส่ (หมวก)',['ใส่','ใส่หมวก','สวมหมวก'],'verbs','ใช้กับของสวมศีรษะ'],
-      ['vb40','かける','かける',['kakeru'],'ใส่ (แว่นตา) / โทร',['ใส่','ใส่แว่น','โทร'],'verbs','めがねをかける / 電話をかける'],
-      ['vb41','洗う','あらう',['arau'],'ล้าง / ซัก',['ล้าง','ซัก'],'verbs','อะระอุ = ล้างมือ/ซักผ้า'],
-      ['vb42','歩く','あるく',['aruku'],'เดิน',['เดิน'],'verbs','อะรุคุ = เดิน'],
-      ['vb43','走る','はしる',['hashiru'],'วิ่ง',['วิ่ง'],'verbs','ฮะชิรุ = วิ่ง'],
-      ['vb44','泳ぐ','およぐ',['oyogu'],'ว่ายน้ำ',['ว่ายน้ำ','ว่าย'],'verbs','โอะโยะงุ = ว่ายน้ำ'],
-      ['vb45','遊ぶ','あそぶ',['asobu'],'เล่น / เที่ยวเล่น',['เล่น','เที่ยว','เที่ยวเล่น'],'verbs','อะโซะบุ = เล่น/เที่ยว'],
-      ['vb46','入る','はいる',['hairu'],'เข้า / เข้าไป',['เข้า','เข้าไป'],'verbs','ใช้คู่ に (部屋に入ります)'],
-      ['vb47','出る','でる',['deru'],'ออก / ออกไป',['ออก','ออกไป'],'verbs','ใช้คู่ を (家を出ます)'],
-      ['vb48','着く','つく',['tsuku'],'มาถึง / ถึง',['ถึง','มาถึง'],'verbs','สึคุ = มาถึงจุดหมาย'],
+      // --- 3. ADJECTIVES (42) ---
+      ['v_a01','大きい','おおきい','ookii','ใหญ่','adj','คุณศัพท์ い ตรงข้าม 小さい'],
+      ['v_a02','小さい','ちいさい','chiisai','เล็ก','adj','คุณศัพท์ い ตรงข้าม 大きい'],
+      ['v_a03','新しい','あたらしい','atarashii','ใหม่','adj','อะทะระชี่ = ใหม่'],
+      ['v_a04','古い','ふるい','furui','เก่า','adj','ฟุรุย = เก่า (ใช้กับสิ่งของ)'],
+      ['v_a11','高い','たかい','takai','สูง / แพง','adj','ใช้ได้ทั้งความสูงและราคาแพง'],
+      ['v_a12','安い','やすい','yasui','ถูก / ราคาถูก','adj','ยะซุย = ราคาถูก'],
+      ['v_a13','低い','ひくい','hikui','ต่ำ / เตี้ย','adj','ฮิคุย = ต่ำ/เตี้ย'],
+      ['v_a07','暑い','あつい','atsui','ร้อน / อากาศร้อน','adj','มี 日 (พระอาทิตย์) = อากาศร้อน'],
+      ['v_a09','寒い','さむい','samui','หนาว / อากาศหนาว','adj','ซะมุย = หนาว'],
+      ['aj_10','暖かい','あたたかい','atatakai','อบอุ่น / อุ่น','adj','อะทะทะไค = อบอุ่น'],
+      ['aj_11','涼しい','すずしい','suzushii','เย็น / เย็นสบาย','adj','สึซึชี่ = อากาศเย็นสบาย'],
+      ['v_a10','冷たい','つめたい','tsumetai','เย็น / น้ำเย็น','adj','สึเมะไต = เย็น (สิ่งของ/น้ำ)'],
+      ['v_a23','早い','はやい','hayai','เร็ว / เช้า','adj','ฮะไย = เร็ว/เช้า'],
+      ['v_a24','遅い','おそい','osoi','ช้า / สาย / ดึก','adj','โอะโซ่ย = ช้า/สาย'],
+      ['aj_15','重い','おもい','omoi','หนัก','adj','โอะโมย = หนัก'],
+      ['aj_16','軽い','かるい','karui','เบา','adj','คะรุย = เบา'],
+      ['aj_17','広い','ひろい','hiroi','กว้าง','adj','ฮิโรย = กว้าง'],
+      ['aj_18','狭い','せまい','semai','แคบ','adj','เสะไม = แคบ'],
+      ['v_a22','近い','ちかい','chikai','ใกล้','adj','จิไค = ใกล้'],
+      ['v_a21','遠い','とおい','tooi','ไกล','adj','โท่ย = ไกล'],
+      ['v_a14','美味しい','おいしい','oishii','อร่อย','adj','โอะอิชี่ = อร่อย'],
+      ['v_a16','忙しい','いそがしい','isogashii','ยุ่ง / ไม่ว่าง','adj','อิโซะงะชี่ = ยุ่ง'],
+      ['v_a36','暇','ひま','hima','ว่าง / มีเวลาว่าง','adj','คุณศัพท์ な ตรงข้าม 忙しい'],
+      ['v_a19','難しい','むずかしい','muzukashii','ยาก','adj','มุซึคะชี่ = ยาก'],
+      ['aj_25','簡単','かんたん','kantan','ง่าย','adj','คุณศัพท์ な ตรงข้าม 難しい'],
+      ['v_a17','楽しい','たのしい','tanoshii','สนุก / สนุกสนาน','adj','ทะโนะชี่ = สนุก'],
+      ['v_a18','面白い','おもしろい','omoshiroi','น่าสนใจ / ตลก / สนุก','adj','โอะโมะชิโรย = น่าสนใจ'],
+      ['aj_28','うるさい','うるさい','urusai','หนวกหู / เสียงดัง','adj','อุรุไซ = เสียงดัง/หนวกหู'],
+      ['v_a32','静か','しずか','shizuka','เงียบ / สงบ','adj','คุณศัพท์ な ตรงข้าม うるさい'],
+      ['v_a33','賑やか','にぎやか','nigiyaka','คึกคัก / จอแจ / ครึกครื้น','adj','นิงิยะคะ = คึกคัก'],
+      ['v_a31','綺麗','きれい','kirei','สวย / สะอาด','adj','ลงท้าย い แต่เป็นคุณศัพท์ な!'],
+      ['aj_32','汚い','きたない','kitanai','สกปรก','adj','คิตะไน = สกปรก'],
+      ['v_a38','好き','すき','suki','ชอบ','adj','ใช้คู่คำช่วย が (～が好き)'],
+      ['v_a39','嫌い','きらい','kirai','เกลียด / ไม่ชอบ','adj','ลงท้าย い แต่เป็นคุณศัพท์ な!'],
+      ['v_a40','上手','じょうず','jouzu','เก่ง / ชำนาญ','adj','上 (บน) + 手 (มือ) = เก่ง'],
+      ['v_a41','下手','へた','heta','ไม่เก่ง / อ่อน','adj','下 (ล่าง) + 手 (มือ) = ไม่เก่ง'],
+      ['v_a37','便利','べんり','benri','สะดวก / สะดวกสบาย','adj','เบ็นริ = สะดวก'],
+      ['v_a34','有名','ゆうめい','yuumei','มีชื่อเสียง / ดัง','adj','有 (มี) + 名 (ชื่อ) = มีชื่อเสียง'],
+      ['v_a35','元気','げんき','genki','สบายดี / แข็งแรง / ร่าเริง','adj','เก็งคิ = แข็งแรง/ร่าเริง'],
+      ['v_a42','大丈夫','だいじょうぶ','daijoubu','ไม่เป็นไร / โอเค','adj','ไดโจบุ = ไม่เป็นไร'],
+      ['v_a27','白い','しろい','shiroi','ขาว / สีขาว','adj','ชิโร่ย = สีขาว'],
+      ['v_a28','黒い','くろい','kuroi','ดำ / สีดำ','adj','คุโร่ย = สีดำ'],
+      ['v_a29','赤い','あかい','akai','แดง / สีแดง','adj','อะไค = สีแดง'],
+      ['v_a30','青い','あおい','aoi','ฟ้า / น้ำเงิน / สีฟ้า','adj','อะโอย = สีฟ้า/น้ำเงิน'],
 
-      // ---------------- 4. ADJECTIVES (40 items) ----------------
-      ['aj01','大きい','おおきい',['ookii','okii'],'ใหญ่',['ใหญ่'],'adj','คุณศัพท์ い ตรงข้าม 小さい'],
-      ['aj02','小さい','ちいさい',['chiisai','chisai'],'เล็ก',['เล็ก'],'adj','คุณศัพท์ い ตรงข้าม 大きい'],
-      ['aj03','新しい','あたらしい',['atarashii','atarashi'],'ใหม่',['ใหม่'],'adj','อะทะระชี่ = ใหม่'],
-      ['aj04','古い','ふるい',['furui'],'เก่า',['เก่า'],'adj','ฟุรุย = เก่า (ใช้กับสิ่งของ)'],
-      ['aj05','高い','たかい',['takai'],'สูง / แพง',['สูง','แพง'],'adj','ใช้ได้ทั้งความสูงและราคาแพง'],
-      ['aj06','安い','やすい',['yasui'],'ถูก (ราคา)',['ถูก','ราคาถูก'],'adj','ยะซุย = ราคาถูก'],
-      ['aj07','暑い','あつい',['atsui'],'ร้อน (อากาศ)',['ร้อน','อากาศร้อน'],'adj','มี 日 (พระอาทิตย์) = อากาศร้อน'],
-      ['aj08','寒い','さむい',['samui'],'หนาว (อากาศ)',['หนาว','อากาศหนาว'],'adj','ซะมุย = หนาว'],
-      ['aj09','暖かい','あたたかい',['atatakai'],'อบอุ่น',['อบอุ่น','อุ่น'],'adj','อะทะทะไค = อบอุ่น'],
-      ['aj10','涼しい','すずしい',['suzushii','suzushi'],'เย็นสบาย (อากาศ)',['เย็น','เย็นสบาย'],'adj','สึซึชี่ = อากาศเย็นสบาย'],
-      ['aj11','早い','はやい',['hayai'],'เร็ว / เช้า',['เร็ว','เช้า'],'adj','ฮะไย = เร็ว/เช้า'],
-      ['aj12','遅い','おそい',['osoi'],'ช้า / สาย / ดึก',['ช้า','สาย','ดึก'],'adj','โอะโซ่ย = ช้า/สาย'],
-      ['aj13','重い','おもい',['omoi'],'หนัก',['หนัก'],'adj','โอะโมย = หนัก'],
-      ['aj14','軽い','かるい',['karui'],'เบา',['เบา'],'adj','คะรุย = เบา'],
-      ['aj15','広い','ひろい',['hiroi'],'กว้าง',['กว้าง'],'adj','ฮิโรย = กว้าง'],
-      ['aj16','狭い','せまい',['semai'],'แคบ',['แคบ'],'adj','เสะไม = แคบ'],
-      ['aj17','近い','ちかい',['chikai'],'ใกล้',['ใกล้'],'adj','จิไค = ใกล้'],
-      ['aj18','遠い','とおい',['tooi','toi'],'ไกล',['ไกล'],'adj','โท่ย = ไกล'],
-      ['aj19','美味しい','おいしい',['oishii','oishi'],'อร่อย',['อร่อย'],'adj','โอะอิชี่ = อร่อย'],
-      ['aj20','忙しい','いそがしい',['isogashii','isogashi'],'ยุ่ง',['ยุ่ง','ไม่ว่าง'],'adj','อิโซะงะชี่ = ยุ่ง'],
-      ['aj21','暇','ひま',['hima'],'ว่าง (な)',['ว่าง','มีเวลาว่าง'],'adj','คุณศัพท์ な ตรงข้าม 忙しい'],
-      ['aj22','難しい','むずかしい',['muzukashii','muzukashi'],'ยาก',['ยาก'],'adj','มุซึคะชี่ = ยาก'],
-      ['aj23','簡単','かんたん',['kantan'],'ง่าย (な)',['ง่าย'],'adj','คุณศัพท์ な ตรงข้าม 難しい'],
-      ['aj24','楽しい','たのしい',['tanoshii','tanoshi'],'สนุก',['สนุก','สนุกสนาน'],'adj','ทะโนะชี่ = สนุก'],
-      ['aj25','面白い','おもしろい',['omoshiroi'],'น่าสนใจ / ตลก',['น่าสนใจ','ตลก','สนุก'],'adj','โอะโมะชิโรย = น่าสนใจ'],
-      ['aj26','うるさい','うるさい',['urusai'],'หนวกหู / เสียงดัง',['หนวกหู','เสียงดัง','น่ารำคาญ'],'adj','อุรุไซ = เสียงดัง/หนวกหู'],
-      ['aj27','静か','しずか',['shizuka'],'เงียบ / สงบ (な)',['เงียบ','สงบ','เงียบสงบ'],'adj','คุณศัพท์ な ตรงข้าม うるさい'],
-      ['aj28','賑やか','にぎやか',['nigiyaka'],'คึกคัก / จอแจ (な)',['คึกคัก','จอแจ','ครึกครื้น'],'adj','นิงิยะคะ = คึกคัก'],
-      ['aj29','きれい','きれい',['kirei'],'สวย / สะอาด (な)',['สวย','สะอาด','งดงาม'],'adj','ลงท้าย い แต่เป็นคุณศัพท์ な!'],
-      ['aj30','汚い','きたない',['kitanai'],'สกปรก',['สกปรก'],'adj','คิตะไน = สกปรก'],
-      ['aj31','好き','すき',['suki'],'ชอบ (な)',['ชอบ'],'adj','ใช้คู่คำช่วย が (～が好き)'],
-      ['aj32','嫌い','きらい',['kirai'],'ไม่ชอบ / เกลียด (な)',['ไม่ชอบ','เกลียด'],'adj','ลงท้าย い แต่เป็นคุณศัพท์ な!'],
-      ['aj33','上手','じょうず',['jouzu','jozu'],'เก่ง (な)',['เก่ง','ชำนาญ'],'adj','上 (บน) + 手 (มือ) = เก่ง'],
-      ['aj34','下手','へた',['heta'],'ไม่เก่ง (な)',['ไม่เก่ง','อ่อน'],'adj','下 (ล่าง) + 手 (มือ) = ไม่เก่ง'],
-      ['aj35','便利','べんり',['benri'],'สะดวก (な)',['สะดวก','สะดวกสบาย'],'adj','เบ็นริ = สะดวก'],
-      ['aj36','有名','ゆうめい',['yuumei','yumei'],'มีชื่อเสียง / ดัง (な)',['มีชื่อเสียง','ดัง'],'adj','有 (มี) + 名 (ชื่อ) = มีชื่อเสียง'],
-      ['aj37','元気','げんき',['genki'],'สบายดี / แข็งแรง (な)',['สบายดี','แข็งแรง','ร่าเริง'],'adj','เก็งคิ = แข็งแรง/ร่าเริง'],
-      ['aj38','大丈夫','だいじょうぶ',['daijoubu','daijobu'],'ไม่เป็นไร / โอเค (な)',['ไม่เป็นไร','โอเค','ไม่มีปัญหา'],'adj','ไดโจบุ = ไม่เป็นไร'],
-      ['aj39','白い','しろい',['shiroi'],'สีขาว',['ขาว','สีขาว'],'adj','ชิโร่ย = สีขาว'],
-      ['aj40','黒い','くろい',['kuroi'],'สีดำ',['ดำ','สีดำ'],'adj','คุโร่ย = สีดำ'],
-      ['aj41','赤い','あかい',['akai'],'สีแดง',['แดง','สีแดง'],'adj','อะไค = สีแดง'],
-      ['aj42','青い','あおい',['aoi'],'สีฟ้า / สีน้ำเงิน',['ฟ้า','น้ำเงิน','สีฟ้า','สีน้ำเงิน'],'adj','อะโอย = สีฟ้า/น้ำเงิน'],
+      // --- 4. PLACES (24) ---
+      ['v_p01','学校','がっこう','gakkou','โรงเรียน','places','งักโค = โรงเรียน'],
+      ['v_p02','大学','だいがく','daigaku','มหาวิทยาลัย / มหาลัย','places','大 (ใหญ่) + 学 (เรียน)'],
+      ['v_p03','駅','えき','eki','สถานี / สถานีรถไฟ','places','เอะคิ = สถานีรถไฟ'],
+      ['v_p04','病院','びょういん','byouin','โรงพยาบาล / รพ','places','เบียวอิน = โรงพยาบาล'],
+      ['v_p05','銀行','ぎんこう','ginkou','ธนาคาร / แบงก์','places','กิงโค = ธนาคาร'],
+      ['v_p06','郵便局','ゆうびんきょく','yuubinkyoku','ไปรษณีย์ / ที่ทำการไปรษณีย์','places','ยูบิงเคียวคุ = ไปรษณีย์'],
+      ['v_p07','図書館','としょかん','toshokan','ห้องสมุด / หอสมุด','places','โทะโชะคัง = ห้องสมุด'],
+      ['v_p08','会社','かいしゃ','kaisha','บริษัท','places','ไคฉะ = บริษัท'],
+      ['v_p09','店','みせ','mise','ร้าน / ร้านค้า','places','มิเสะ = ร้านค้า'],
+      ['pl_10','喫茶店','きっさてん','kissaten','ร้านกาแฟ / คาเฟ่','places','คิสสะเต็น = ร้านกาแฟ'],
+      ['pl_11','食堂','しょくどう','shokudou','โรงอาหาร / ร้านอาหาร','places','โชะคุโด = โรงอาหาร'],
+      ['v_p10','家','いえ/うち','ie/uchi','บ้าน','places','อิเอะ / อุจิ = บ้าน'],
+      ['v_p11','部屋','へや','heya','ห้อง / ห้องพัก','places','เฮะยะ = ห้อง'],
+      ['v_p13','公園','こうえん','kouen','สวนสาธารณะ / สวน','places','โคเอ็น = สวนสาธารณะ'],
+      ['v_p14','空港','くうこう','kuukou','สนามบิน','places','空 (ฟ้า) + 港 (ท่า) = สนามบิน'],
+      ['pl_16','外国','がいこく','gaikoku','ต่างประเทศ / เมืองนอก','places','外 (นอก) + 国 (ประเทศ)'],
+      ['v_p25','隣','となり','tonari','ข้างๆ / ข้าง / ถัดไป','places','โทะนะริ = ข้างๆ'],
+      ['v_p26','近く','ちかく','chikaku','ใกล้ / ใกล้ๆ / แถวนี้','places','จิคะคุ = ใกล้ๆ'],
+      ['v_p30','道','みち','michi','ถนน / ทาง','places','มิ จิ = ถนน'],
+      ['pl_20','入り口','いりぐち','iriguchi','ทางเข้า','places','เข้า (入) + ปาก (口)'],
+      ['pl_21','出口','でぐち','deguchi','ทางออก','places','ออก (出) + ปาก (口)'],
 
-      // ---------------- 5. PLACES (21 items) ----------------
-      ['pl01','学校','がっこう',['gakkou','gakko'],'โรงเรียน',['โรงเรียน'],'places','งักโค = โรงเรียน'],
-      ['pl02','大学','だいがく',['daigaku'],'มหาวิทยาลัย',['มหาวิทยาลัย','มหาลัย'],'places','大 (ใหญ่) + 学 (เรียน)'],
-      ['pl03','駅','えき',['eki'],'สถานีรถไฟ',['สถานี','สถานีรถไฟ'],'places','เอะคิ = สถานีรถไฟ'],
-      ['pl04','病院','びょういん',['byouin','byoin'],'โรงพยาบาล',['โรงพยาบาล','รพ'],'places','เบียวอิน = โรงพยาบาล'],
-      ['pl05','銀行','ぎんこう',['ginkou','ginko'],'ธนาคาร',['ธนาคาร','แบงก์'],'places','กิงโค = ธนาคาร'],
-      ['pl06','郵便局','ゆうびんきょく',['yuubinkyoku','yubinkyoku'],'ไปรษณีย์',['ไปรษณีย์','ที่ทำการไปรษณีย์'],'places','ยูบิงเคียวคุ = ไปรษณีย์'],
-      ['pl07','図書館','としょかん',['toshokan'],'ห้องสมุด',['ห้องสมุด','หอสมุด'],'places','โทะโชะคัง = ห้องสมุด'],
-      ['pl08','会社','かいしゃ',['kaisha'],'บริษัท',['บริษัท'],'places','ไคฉะ = บริษัท'],
-      ['pl09','店','みせ',['mise'],'ร้านค้า',['ร้าน','ร้านค้า'],'places','มิเสะ = ร้านค้า'],
-      ['pl10','喫茶店','きっさてん',['kissaten'],'ร้านกาแฟ',['ร้านกาแฟ','คาเฟ่'],'places','คิสสะเต็น = ร้านกาแฟ'],
-      ['pl11','食堂','しょくどう',['shokudou','shokudo'],'โรงอาหาร',['โรงอาหาร','ร้านอาหาร'],'places','โชะคุโด = โรงอาหาร'],
-      ['pl12','家','いえ/うち',['ie','uchi'],'บ้าน',['บ้าน'],'places','อิเอะ / อุจิ = บ้าน'],
-      ['pl13','部屋','へや',['heya'],'ห้อง',['ห้อง','ห้องพัก','ห้องนอน'],'places','เฮะยะ = ห้อง'],
-      ['pl14','公園','こうえん',['kouen','koen'],'สวนสาธารณะ',['สวนสาธารณะ','สวน'],'places','โคเอ็น = สวนสาธารณะ'],
-      ['pl15','空港','くうこう',['kuukou','kuko'],'สนามบิน',['สนามบิน','ท่าอากาศยาน'],'places','空 (ฟ้า) + 港 (ท่า) = สนามบิน'],
-      ['pl16','外国','がいこく',['gaikoku'],'ต่างประเทศ',['ต่างประเทศ','เมืองนอก'],'places','外 (นอก) + 国 (ประเทศ)'],
-      ['pl17','隣','となり',['tonari'],'ข้างๆ',['ข้างๆ','ข้าง','ถัดไป'],'places','โทะนะริ = ข้างๆ'],
-      ['pl18','近く','ちかく',['chikaku'],'ใกล้ๆ / แถวนี้',['ใกล้','ใกล้ๆ','แถวนี้','บริเวณใกล้เคียง'],'places','จิคะคุ = ใกล้ๆ'],
-      ['pl19','道','みち',['michi'],'ถนน / ทาง',['ถนน','ทาง','เส้นทาง'],'places','มิ จิ = ถนน'],
-      ['pl20','入り口','いりぐち',['iriguchi'],'ทางเข้า',['ทางเข้า'],'places','เข้า (入) + ปาก (口)'],
-      ['pl21','出口','でぐち',['deguchi'],'ทางออก',['ทางออก'],'places','ออก (出) + ปาก (口)'],
+      // --- 5. PEOPLE (25) ---
+      ['v_m01','私','わたし','watashi','ฉัน / ผม / ดิฉัน','people','วะทะชิ = ฉัน'],
+      ['v_m07','友達','ともだち','tomodachi','เพื่อน','people','โทะโมะดะจิ = เพื่อน'],
+      ['v_m08','先生','せんせい','sensei','ครู / อาจารย์ / หมอ','people','เซ็นเซ = อาจารย์'],
+      ['v_m09','学生','がくせい','gakusei','นักเรียน / นักศึกษา','people','งักเซ = นักเรียน'],
+      ['pp_05','会社員','かいしゃいん','kaishain','พนักงานบริษัท / พนักงาน','people','会社 + 員 = พนักงานบริษัท'],
+      ['pp_06','医者','いしゃ','isha','หมอ / แพทย์','people','อิฉะ = หมอ'],
+      ['v_m10','家族','かぞく','kazoku','ครอบครัว','people','คะโซะคุ = ครอบครัว'],
+      ['v_m11','父','ちち','chichi','พ่อ / คุณพ่อ','people','ใช้เล่าถึงพ่อตัวเองให้คนอื่นฟัง'],
+      ['v_m12','母','はは','haha','แม่ / คุณแม่','people','ใช้เล่าถึงแม่ตัวเองให้คนอื่นฟัง'],
+      ['v_m13','お父さん','おとうさん','otousan','คุณพ่อ / พ่อ','people','ใช้เรียกพ่อคนอื่นหรือเรียกพ่อตัวเองต่อหน้า'],
+      ['v_m14','お母さん','おかあさん','okaasan','คุณแม่ / แม่','people','ใช้เรียกแม่คนอื่นหรือเรียกแม่ตัวเองต่อหน้า'],
+      ['v_m15','兄','あに','ani','พี่ชาย','people','พี่ชายของผู้อื่นคือ お兄さん'],
+      ['v_m16','姉','あね','ane','พี่สาว','people','พี่สาวของผู้อื่นคือ お姉さん'],
+      ['v_m17','弟','おとうと','otouto','น้องชาย','people','โอะโต้โทะ = น้องชาย'],
+      ['v_m18','妹','いもうと','imouto','น้องสาว','people','อิโม่โทะ = น้องสาว'],
+      ['pp_16','夫','おっと','otto','สามี','people','อตโตะ = สามีตัวเอง'],
+      ['pp_17','妻','つま','tsuma','ภรรยา','people','สึมะ = ภรรยาตัวเอง'],
+      ['pp_18','ご主人','ごしゅじん','goshujin','สามี / คุณสามี','people','รูปสุภาพเรียกสามีคนอื่น'],
+      ['pp_19','奥さん','おくさん','okusan','ภรรยา / คุณภรรยา','people','รูปสุภาพเรียกภรรยาคนอื่น'],
+      ['v_m25','名前','なまえ','namae','ชื่อ','people','お名前は？ = ชื่ออะไรครับ'],
+      ['v_m24','頭','あたま','atama','หัว / ศีรษะ','people','อะทะมะ = หัว'],
+      ['pp_22','体','からだ','karada','ร่างกาย / ตัว','people','คะระดะ = ร่างกาย'],
+      ['pp_23','顔','かお','kao','หน้า / ใบหน้า','people','คะโอะ = ใบหน้า'],
+      ['v_m26','犬','いぬ','inu','สุนัข / หมา','people','大 + จุดหู = อินุ'],
+      ['v_m27','猫','ねこ','neko','แมว','people','เนะโคะ = แมว'],
 
-      // ---------------- 6. PEOPLE (24 items) ----------------
-      ['pp01','私','わたし',['watashi'],'ฉัน / ผม',['ฉัน','ผม','ดิฉัน'],'people','วะทะชิ = ฉัน'],
-      ['pp02','友達','ともだち',['tomodachi'],'เพื่อน',['เพื่อน'],'people','โทะโมะดะจิ = เพื่อน'],
-      ['pp03','先生','せんせい',['sensei'],'ครู / อาจารย์',['ครู','อาจารย์','หมอ'],'people','เซ็นเซ = อาจารย์'],
-      ['pp04','学生','がくせい',['gakusei'],'นักเรียน / นักศึกษา',['นักเรียน','นักศึกษา'],'people','งักเซ = นักเรียน'],
-      ['pp05','会社員','かいしゃいん',['kaishain'],'พนักงานบริษัท',['พนักงานบริษัท','พนักงาน'],'people','会社 + 員 = พนักงานบริษัท'],
-      ['pp06','医者','いしゃ',['isha'],'หมอ / แพทย์',['หมอ','แพทย์'],'people','อิฉะ = หมอ'],
-      ['pp07','家族','かぞく',['kazoku'],'ครอบครัว',['ครอบครัว'],'people','คะโซะคุ = ครอบครัว'],
-      ['pp08','父','ちち',['chichi'],'พ่อ (ของตน)',['พ่อ','คุณพ่อ'],'people','ใช้เล่าถึงพ่อตัวเองให้คนอื่นฟัง'],
-      ['pp09','母','はは',['haha'],'แม่ (ของตน)',['แม่','คุณแม่'],'people','ใช้เล่าถึงแม่ตัวเองให้คนอื่นฟัง'],
-      ['pp10','お父さん','おとうさん',['otousan','otosan'],'คุณพ่อ (ของผู้อื่น)',['พ่อ','คุณพ่อ'],'people','ใช้เรียกพ่อคนอื่นหรือเรียกพ่อตัวเองต่อหน้า'],
-      ['pp11','お母さん','おかあさん',['okaasan','okasan'],'คุณแม่ (ของผู้อื่น)',['แม่','คุณแม่'],'people','ใช้เรียกแม่คนอื่นหรือเรียกแม่ตัวเองต่อหน้า'],
-      ['pp12','兄','あに',['ani'],'พี่ชาย (ของตน)',['พี่ชาย'],'people','พี่ชายของผู้อื่นคือ お兄さん'],
-      ['pp13','姉','あね',['ane'],'พี่สาว (ของตน)',['พี่สาว'],'people','พี่สาวของผู้อื่นคือ お姉さん'],
-      ['pp14','弟','おとうと',['otouto','ototo'],'น้องชาย (ของตน)',['น้องชาย'],'people','โอะโต้โทะ = น้องชาย'],
-      ['pp15','妹','いもうと',['imouto','imoto'],'น้องสาว (ของตน)',['น้องสาว'],'people','อิโม่โทะ = น้องสาว'],
-      ['pp16','夫','おっと',['otto'],'สามี (ของตน)',['สามี','ผัว'],'people','อตโตะ = สามีตัวเอง'],
-      ['pp17','妻','つま',['tsuma'],'ภรรยา (ของตน)',['ภรรยา','เมีย'],'people','สึมะ = ภรรยาตัวเอง'],
-      ['pp18','ご主人','ごしゅじん',['goshujin'],'สามี (ของผู้อื่น)',['สามี','คุณสามี'],'people','รูปสุภาพเรียกสามีคนอื่น'],
-      ['pp19','奥さん','おくさん',['okusan'],'ภรรยา (ของผู้อื่น)',['ภรรยา','คุณภรรยา'],'people','รูปสุภาพเรียกภรรยาคนอื่น'],
-      ['pp20','名前','なまえ',['namae'],'ชื่อ',['ชื่อ'],'people','お名前は？ = ชื่ออะไรครับ'],
-      ['pp21','頭','あたま',['atama'],'หัว / ศีรษะ',['หัว','ศีรษะ'],'people','อะทะมะ = หัว'],
-      ['pp22','体','からだ',['karada'],'ร่างกาย',['ร่างกาย','ตัว'],'people','คะระดะ = ร่างกาย'],
-      ['pp23','顔','かお',['kao'],'ใบหน้า / หน้า',['หน้า','ใบหน้า'],'people','คะโอะ = ใบหน้า'],
-      ['pp24','犬','いぬ',['inu'],'สุนัข / หมา',['หมา','สุนัข'],'people','大 + จุดหู = อินุ'],
-      ['pp25','猫','ねこ',['neko'],'แมว',['แมว'],'people','เนะโคะ = แมว'],
+      // --- 6. DAILY (32) ---
+      ['v_d04','ご飯','ごはん','gohan','ข้าว / ข้าวสวย / อาหาร','daily','โกะฮัง = ข้าว'],
+      ['v_d02','お茶','おちゃ','ocha','ชา / น้ำชา / ชาเขียว','daily','โอะฉะ = น้ำชา'],
+      ['v_d03','牛乳','ぎゅうにゅう','gyuunyuu','นม / นมวัว','daily','牛 (วัว) + 乳 (นม)'],
+      ['v_d05','肉','にく','niku','เนื้อ / เนื้อสัตว์','daily','นิคุ = เนื้อ'],
+      ['v_d06','魚','さかな','sakana','ปลา','daily','ซะคะนะ = ปลา'],
+      ['v_d07','野菜','やさい','yasai','ผัก','daily','ยะไซ = ผัก'],
+      ['v_d08','果物','くだもの','kudamono','ผลไม้','daily','คุดะโมะโนะ = ผลไม้'],
+      ['v_d09','卵','たまご','tamago','ไข่','daily','ทะมะโกะ = ไข่'],
+      ['v_d10','お酒','おさけ','osake','เหล้า / สุรา','daily','โอะซะเคะ = เหล้า'],
+      ['v_d12','辞書','じしょ','jisho','พจนานุกรม / ดิกชันนารี / ดิก','daily','จิโชะ = พจนานุกรม'],
+      ['v_d13','新聞','しんぶん','shinbun','หนังสือพิมพ์','daily','新 (ใหม่) + 聞 (ข่าว)'],
+      ['v_d14','鉛筆','えんぴつ','enpitsu','ดินสอ','daily','เอ็มปิสึ = ดินสอ'],
+      ['v_d15','鞄','かばん','kaban','กระเป๋า','daily','คะบัง = กระเป๋า'],
+      ['v_d16','傘','かさ','kasa','ร่ม','daily','คะสะ = ร่ม'],
+      ['v_d17','靴','くつ','kutsu','รองเท้า','daily','คุสึ = รองเท้า'],
+      ['v_d18','時計','とけい','tokei','นาฬิกา','daily','โทะเค = นาฬิกา'],
+      ['v_d19','電話','でんわ','denwa','โทรศัพท์ / โทร','daily','電 (ไฟ) + 話 (พูด)'],
+      ['v_d21','電車','でんしゃ','densha','รถไฟ','daily','電 (ไฟ) + 車 (รถ)'],
+      ['v_d22','自転車','じてんしゃ','jitensha','จักรยาน / รถจักรยาน','daily','จิเท็นฉะ = จักรยาน'],
+      ['v_d23','飛行機','ひこうき','hikouki','เครื่องบิน','daily','ฮิโคคิ = เครื่องบิน'],
+      ['v_d24','お金','おかね','okane','เงิน / ตังค์','daily','โอะคะเนะ = เงิน'],
+      ['v_d25','天気','てんき','tenki','อากาศ / สภาพอากาศ','daily','ระวังสับสนกับ 電気 (でんき = ไฟฟ้า)'],
+      ['v_d27','雪','ゆき','yuki','หิมะ','daily','ยุ คิ = หิมะ'],
+      ['v_d28','花','はな','hana','ดอกไม้','daily','ฮะนะ = ดอกไม้'],
+      ['dl_25','切手','きって','kitte','แสตมป์','daily','ซื้อที่ ゆうびんきょく (ไปรษณีย์)'],
+      ['dl_26','切符','きっぷ','kippu','ตั๋ว / ตั๋วรถ','daily','คิปปุ = ตั๋ว'],
+      ['dl_27','荷物','にもつ','nimotsu','สัมภาระ / ข้าวของ / ของ','daily','นิโมะสึ = สัมภาระ'],
+      ['dl_28','宿題','しゅくだい','shukudai','การบ้าน','daily','ชุคุได = การบ้าน'],
+      ['dl_29','試験','しけん','shiken','การสอบ / สอบ','daily','ชิเค็ง = การสอบ'],
+      ['dl_30','仕事','しごと','shigoto','งาน / อาชีพ','daily','ชิโกะโทะ = งาน'],
+      ['dl_31','映画','えいが','eiga','หนัง / ภาพยนตร์','daily','ระวังสับสนกับ 英語 (えいご = ภาษาอังกฤษ)'],
+      ['dl_32','音楽','おんがく','ongaku','เพลง / ดนตรี','daily','องงะคุ = ดนตรี/เพลง'],
+      ['dl_33','写真','しゃしん','shashin','รูปถ่าย / รูป','daily','ฉะชิน = รูปถ่าย'],
+      ['dl_34','手紙','てがみ','tegami','จดหมาย','daily','手 (มือ) + 紙 (กระดาษ) = จดหมาย'],
 
-      // ---------------- 7. DAILY (32 items) ----------------
-      ['dl01','ご飯','ごはん',['gohan'],'ข้าว / มื้ออาหาร',['ข้าว','ข้าวสวย','อาหาร'],'daily','โกะฮัง = ข้าว'],
-      ['dl02','お茶','おちゃ',['ocha'],'น้ำชา / ชาเขียว',['ชา','น้ำชา','ชาเขียว'],'daily','โอะฉะ = น้ำชา'],
-      ['dl03','牛乳','ぎゅうにゅう',['gyuunyuu','gyunyu'],'นมวัว / นม',['นม','นมวัว'],'daily','牛 (วัว) + 乳 (นม)'],
-      ['dl04','肉','にく',['niku'],'เนื้อสัตว์',['เนื้อ','เนื้อสัตว์'],'daily','นิคุ = เนื้อ'],
-      ['dl05','魚','さかな',['sakana'],'ปลา',['ปลา'],'daily','ซะคะนะ = ปลา'],
-      ['dl06','野菜','やさい',['yasai'],'ผัก',['ผัก'],'daily','ยะไซ = ผัก'],
-      ['dl07','果物','くだもの',['kudamono'],'ผลไม้',['ผลไม้'],'daily','คุดะโมะโนะ = ผลไม้'],
-      ['dl08','卵','たまご',['tamago'],'ไข่',['ไข่'],'daily','ทะมะโกะ = ไข่'],
-      ['dl09','お酒','おさけ',['osake'],'เหล้า / สุรา',['เหล้า','สุรา','แอลกอฮอล์'],'daily','โอะซะเคะ = เหล้า'],
-      ['dl10','辞書','じしょ',['jisho'],'พจนานุกรม / ดิกชันนารี',['พจนานุกรม','ดิก','ดิกชันนารี'],'daily','จิโชะ = พจนานุกรม'],
-      ['dl11','新聞','しんぶん',['shinbun'],'หนังสือพิมพ์',['หนังสือพิมพ์'],'daily','新 (ใหม่) + 聞 (ข่าว)'],
-      ['dl12','鉛筆','えんぴつ',['enpitsu'],'ดินสอ',['ดินสอ'],'daily','เอ็มปิสึ = ดินสอ'],
-      ['dl13','鞄','かばん',['kaban'],'กระเป๋า',['กระเป๋า'],'daily','คะบัง = กระเป๋า'],
-      ['dl14','傘','かさ',['kasa'],'ร่ม',['ร่ม'],'daily','คะสะ = ร่ม'],
-      ['dl15','靴','くつ',['kutsu'],'รองเท้า',['รองเท้า'],'daily','คุสึ = รองเท้า'],
-      ['dl16','時計','とけい',['tokei'],'นาฬิกา',['นาฬิกา'],'daily','โทะเค = นาฬิกา'],
-      ['dl17','電話','でんわ',['denwa'],'โทรศัพท์',['โทรศัพท์','โทร'],'daily','電 (ไฟ) + 話 (พูด)'],
-      ['dl18','電車','でんしゃ',['densha'],'รถไฟ',['รถไฟ'],'daily','電 (ไฟ) + 車 (รถ)'],
-      ['dl19','自転車','じてんしゃ',['jitensha'],'จักรยาน',['จักรยาน','รถจักรยาน'],'daily','จิเท็นฉะ = จักรยาน'],
-      ['dl20','飛行機','ひこうき',['hikouki','hikoki'],'เครื่องบิน',['เครื่องบิน'],'daily','ฮิโคคิ = เครื่องบิน'],
-      ['dl21','お金','おかね',['okane'],'เงิน',['เงิน','ตังค์'],'daily','โอะคะเนะ = เงิน'],
-      ['dl22','天気','てんき',['tenki'],'อากาศ / สภาพอากาศ',['อากาศ','สภาพอากาศ'],'daily','ระวังสับสนกับ 電気 (でんき = ไฟฟ้า)'],
-      ['dl23','雪','ゆき',['yuki'],'หิมะ',['หิมะ'],'daily','ยุ คิ = หิมะ'],
-      ['dl24','花','はな',['hana'],'ดอกไม้',['ดอกไม้'],'daily','ฮะนะ = ดอกไม้'],
-      ['dl25','切手','きって',['kitte'],'แสตมป์',['แสตมป์','ดวงตราไปรษณียากร'],'daily','ซื้อที่ ゆうびんきょく (ไปรษณีย์)'],
-      ['dl26','切符','きっぷ',['kippu'],'ตั๋ว (รถไฟ/รถบัส)',['ตั๋ว','ตั๋วรถ'],'daily','คิปปุ = ตั๋ว'],
-      ['dl27','荷物','にもつ',['nimotsu'],'สัมภาระ / ข้าวของ',['สัมภาระ','ของ','ข้าวของ','กระเป๋าเดินทาง'],'daily','นิโมะสึ = สัมภาระ'],
-      ['dl28','宿題','しゅくだい',['shukudai'],'การบ้าน',['การบ้าน'],'daily','ชุคุได = การบ้าน'],
-      ['dl29','試験','しけん',['shiken'],'การสอบ',['สอบ','การสอบ'],'daily','ชิเค็ง = การสอบ'],
-      ['dl30','仕事','しごと',['shigoto'],'งาน / อาชีพ',['งาน','อาชีพ'],'daily','ชิโกะโทะ = งาน'],
-      ['dl31','映画','えいが',['eiga'],'ภาพยนตร์ / หนัง',['หนัง','ภาพยนตร์'],'daily','ระวังสับสนกับ 英語 (えいご = ภาษาอังกฤษ)'],
-      ['dl32','音楽','おんがく',['ongaku'],'เพลง / ดนตรี',['เพลง','ดนตรี'],'daily','องงะคุ = ดนตรี/เพลง'],
-      ['dl33','写真','しゃしん',['shashin'],'รูปถ่าย',['รูป','รูปถ่าย','ภาพถ่าย'],'daily','ฉะชิน = รูปถ่าย'],
-      ['dl34','手紙','てがみ',['tegami'],'จดหมาย',['จดหมาย'],'daily','手 (มือ) + 紙 (กระดาษ) = จดหมาย'],
+      // --- 7. KATAKANA_N5 (26) ---
+      ['v_k01','テレビ','テレビ','terebi','ทีวี / โทรทัศน์','katakana_n5','テ-レ-ビ (Television)'],
+      ['v_k02','カメラ','カメラ','kamera','กล้อง / กล้องถ่ายรูป','katakana_n5','カ-メ-ラ (Camera)'],
+      ['v_k03','パソコン','パソコン','pasokon','คอม / คอมพิวเตอร์','katakana_n5','ย่อจาก Personal Computer'],
+      ['v_k05','トイレ','トイレ','toire','ห้องน้ำ / สุขา','katakana_n5','ト-イ-レ (Toilet)'],
+      ['v_k06','ドア','ドア','doa','ประตู','katakana_n5','ド-ア (Door)'],
+      ['v_k07','テーブル','テーブル','teeburu','โต๊ะ','katakana_n5','テー-ブ-ル (Table)'],
+      ['v_k09','パン','パン','pan','ขนมปัง','katakana_n5','パ-ン = ขนมปัง'],
+      ['v_k10','コーヒー','コーヒー','koohii','กาแฟ','katakana_n5','コー-ヒー (Coffee)'],
+      ['v_k11','ジュース','ジュース','juusu','น้ำผลไม้','katakana_n5','ジュー-ス (Juice)'],
+      ['v_k12','レストラン','レストラン','resutoran','ร้านอาหาร / ภัตตาคาร','katakana_n5','レ-ス-ト-ラ-ン (Restaurant)'],
+      ['v_k13','ホテル','ホテル','hoteru','โรงแรม','katakana_n5','ホ-テ-ル (Hotel)'],
+      ['v_k14','デパート','デパート','depaato','ห้าง / ห้างสรรพสินค้า','katakana_n5','ย่อจาก Department Store'],
+      ['v_k15','スーパー','スーパー','suupaa','ซูเปอร์ / ซูเปอร์มาร์เก็ต','katakana_n5','スー-パー (Supermarket)'],
+      ['v_k16','コンビニ','コンビニ','konbini','ร้านสะดวกซื้อ / เซเว่น','katakana_n5','ย่อจาก Convenience Store'],
+      ['v_k17','バス','バス','basu','รถบัส / บัส / รถเมล์','katakana_n5','バ-ス (Bus)'],
+      ['v_k18','タクシー','タクシー','takushii','แท็กซี่ / รถแท็กซี่','katakana_n5','タ-ク-シー (Taxi)'],
+      ['v_k19','シャツ','シャツ','shatsu','เสื้อเชิ้ต / เสื้อ / เชิ้ต','katakana_n5','シャ-ツ (Shirt)'],
+      ['kt_18','ズボン','ズボン','zubon','กางเกง','katakana_n5','ズ-ボ-ン = กางเกง'],
+      ['kt_19','コート','コート','kooto','เสื้อโค้ต / โค้ต','katakana_n5','コー-ト (Coat)'],
+      ['v_k20','ペン','ペン','pen','ปากกา','katakana_n5','ペ-ン (Pen)'],
+      ['v_k21','ノート','ノート','nooto','สมุด / สมุดโน้ต','katakana_n5','ノー-ト (Notebook)'],
+      ['v_k23','テスト','テスト','tesuto','สอบ / การสอบ / เทสต์','katakana_n5','テ-ス-ト (Test)'],
+      ['kt_23','レポート','レポート','repooto','รายงาน','katakana_n5','レ-ポー-ト (Report)'],
+      ['kt_24','パーティー','パーティー','paatii','ปาร์ตี้ / งานเลี้ยง','katakana_n5','パー-ティー (Party)'],
+      ['v_k28','プレゼント','プレゼント','purezento','ของขวัญ','katakana_n5','プ-レ-ゼ-ン-ト (Present)'],
+      ['v_k24','スポーツ','スポーツ','supootsu','กีฬา','katakana_n5','ス-ポー-ツ (Sports)'],
+      ['v_k27','アルバイト','アルバイト','arubaito','พาร์ตไทม์ / งานพาร์ตไทม์ / งานพิเศษ','katakana_n5','อะรุไบโตะ = งานพิเศษ'],
 
-      // ---------------- 8. KATAKANA_N5 (26 items) ----------------
-      ['kt01','テレビ','テレビ',['terebi'],'โทรทัศน์ / ทีวี',['ทีวี','โทรทัศน์'],'katakana_n5','テ-レ-ビ (Television)'],
-      ['kt02','カメラ','カメラ',['kamera'],'กล้องถ่ายรูป',['กล้อง','กล้องถ่ายรูป'],'katakana_n5','カ-メ-ラ (Camera)'],
-      ['kt03','パソコン','パソコン',['pasokon'],'คอมพิวเตอร์',['คอม','คอมพิวเตอร์','โน้ตบุ๊ก'],'katakana_n5','ย่อจาก Personal Computer'],
-      ['kt04','トイレ','トイレ',['toire'],'ห้องน้ำ',['ห้องน้ำ','สุขา'],'katakana_n5','ト-イ-レ (Toilet)'],
-      ['kt05','ドア','ドア',['doa'],'ประตู',['ประตู'],'katakana_n5','ド-ア (Door)'],
-      ['kt06','テーブル','テーブル',['teeburu','teburu'],'โต๊ะ',['โต๊ะ'],'katakana_n5','テー-ブ-ル (Table)'],
-      ['kt07','パン','パン',['pan'],'ขนมปัง',['ขนมปัง'],'katakana_n5','パ-ン = ขนมปัง'],
-      ['kt08','コーヒー','コーヒー',['koohii','kohi','koohi'],'กาแฟ',['กาแฟ'],'katakana_n5','コー-ヒー (Coffee)'],
-      ['kt09','ジュース','ジュース',['juusu','jusu'],'น้ำผลไม้',['น้ำผลไม้','น้ำส้ม'],'katakana_n5','ジュー-ス (Juice)'],
-      ['kt10','レストラン','レストラン',['resutoran'],'ร้านอาหาร / ภัตตาคาร',['ร้านอาหาร','ภัตตาคาร'],'katakana_n5','レ-ス-ト-ラ-ン (Restaurant)'],
-      ['kt11','ホテル','ホテル',['hoteru'],'โรงแรม',['โรงแรม'],'katakana_n5','ホ-テ-ル (Hotel)'],
-      ['kt12','デパート','デパート',['depaato','depato'],'ห้างสรรพสินค้า',['ห้าง','ห้างสรรพสินค้า'],'katakana_n5','ย่อจาก Department Store'],
-      ['kt13','スーパー','スーパー',['suupaa','supa'],'ซูเปอร์มาร์เก็ต',['ซูเปอร์','ซูเปอร์มาร์เก็ต'],'katakana_n5','スー-パー (Supermarket)'],
-      ['kt14','コンビニ','コンビニ',['konbini'],'ร้านสะดวกซื้อ',['ร้านสะดวกซื้อ','เซเว่น','มินิมาร์ท'],'katakana_n5','ย่อจาก Convenience Store'],
-      ['kt15','バス','バス',['basu'],'รถบัส / รถประจำทาง',['รถบัส','บัส','รถเมล์','รถประจำทาง'],'katakana_n5','バ-ス (Bus)'],
-      ['kt16','タクシー','タクシー',['takushii','takushi'],'รถแท็กซี่',['แท็กซี่','รถแท็กซี่'],'katakana_n5','タ-ク-シー (Taxi)'],
-      ['kt17','シャツ','シャツ',['shatsu'],'เสื้อเชิ้ต',['เสื้อเชิ้ต','เสื้อ','เชิ้ต'],'katakana_n5','シャ-ツ (Shirt)'],
-      ['kt18','ズボン','ズボン',['zubon'],'กางเกง',['กางเกง'],'katakana_n5','ズ-ボ-ン = กางเกง'],
-      ['kt19','コート','コート',['kooto','koto'],'เสื้อโค้ต',['เสื้อโค้ต','โค้ต','เสื้อกันหนาว'],'katakana_n5','コー-ト (Coat)'],
-      ['kt20','ペン','ペン',['pen'],'ปากกา',['ปากกา'],'katakana_n5','ペ-ン (Pen)'],
-      ['kt21','ノート','ノート',['nooto','noto'],'สมุดโน้ต',['สมุด','สมุดโน้ต'],'katakana_n5','ノー-ト (Notebook)'],
-      ['kt22','テスト','テスト',['tesuto'],'การสอบ / เทสต์',['สอบ','การสอบ','เทสต์','ข้อสอบ'],'katakana_n5','テ-ス-ト (Test)'],
-      ['kt23','レポート','レポート',['repooto','repoto'],'รายงาน',['รายงาน'],'katakana_n5','レ-ポー-ト (Report)'],
-      ['kt24','パーティー','パーティー',['paatii','pati'],'งานเลี้ยง / ปาร์ตี้',['ปาร์ตี้','งานเลี้ยง'],'katakana_n5','パー-ティー (Party)'],
-      ['kt25','プレゼント','プレゼント',['purezento'],'ของขวัญ',['ของขวัญ'],'katakana_n5','プ-レ-ゼ-ン-ト (Present)'],
-      ['kt26','スポーツ','スポーツ',['supootsu','supotsu'],'กีฬา',['กีฬา'],'katakana_n5','ス-ポー-ツ (Sports)'],
-      ['kt27','アルバイト','アルバイト',['arubaito'],'งานพาร์ตไทม์ / งานพิเศษ',['พาร์ตไทม์','งานพาร์ตไทม์','งานพิเศษ'],'katakana_n5','อะรุไบโตะ = งานพิเศษ'],
-      ['kt28','クラス','クラス',['kurasu'],'ชั้นเรียน / ห้องเรียน',['ชั้นเรียน','คลาส','ห้องเรียน'],'katakana_n5','ク-ラ-ス (Class)'],
+      // --- 8. GREETINGS / 5W1H / CONNECTORS (26) ---
+      ['v_g10','何','なに/なん','nani/nan','อะไร','greetings','ใช้ถามสิ่งของ/เวลา เช่น 何時'],
+      ['v_g11','誰','だれ','dare','ใคร','greetings','รูปสุภาพคือ どなた'],
+      ['v_g12','どこ','どこ','doko','ที่ไหน / ไหน','greetings','ใช้ถามสถานที่'],
+      ['gr_04','どちら','どちら','dochira','ทางไหน / อันไหน / ที่ไหน','greetings','รูปสุภาพของ どこ และ どれ'],
+      ['v_g13','いつ','いつ','itsu','เมื่อไร / เมื่อไหร่','greetings','ใช้ถามเวลา/วัน'],
+      ['v_g15','いくら','いくら','ikura','ราคาเท่าไร / เท่าไร / กี่บาท','greetings','ใช้ถามราคา'],
+      ['v_g16','いくつ','いくつ','ikutsu','กี่อัน / อายุเท่าไร / เท่าไร','greetings','ใช้ถามจำนวนหรืออายุ'],
+      ['v_g14','どうして','どうして','doushite','ทำไม','greetings','ความหมายเดียวกับ なぜ'],
+      ['gr_09','どんな','どんな','donna','แบบไหน / อย่างไร / ยังไง','greetings','วางหน้าคำนาม เช่น どんな映画'],
+      ['v_g17','これ','これ','kore','นี่ / สิ่งนี้ / อันนี้','greetings','อยู่ใกล้ผู้พูด'],
+      ['v_g18','それ','それ','sore','นั่น / สิ่งนั้น / อันนั้น','greetings','อยู่ใกล้ผู้ฟัง'],
+      ['v_g19','あれ','あれ','are','โน่น / สิ่งโน้น / อันโน้น','greetings','ไกลทั้งผู้พูดและผู้ฟัง'],
+      ['v_g20','ここ','ここ','koko','ที่นี่ / ตรงนี้','greetings','สถานที่ใกล้ผู้พูด'],
+      ['v_g21','そこ','そこ','soko','ที่นั่น / ตรงนั้น','greetings','สถานที่ใกล้ผู้ฟัง'],
+      ['v_g22','あそこ','あそこ','asoko','ที่โน่น / ตรงโน้น','greetings','สถานที่ไกลทั้งคู่'],
+      ['v_g23','とても','とても','totemo','มาก / มากๆ','greetings','ใช้กับประโยคบอกเล่า'],
+      ['v_g24','あまり','あまり','amari','ไม่ค่อย','greetings','ต้องคู่กับ ～ない เสมอ'],
+      ['v_g25','いつも','いつも','itsumo','เสมอ / เป็นประจำ / ตลอด','greetings','อิสึโมะ = เสมอ'],
+      ['v_g26','時々','ときどき','tokidoki','บางครั้ง / บางที','greetings','โทะคิโดะคิ = บางครั้ง'],
+      ['v_g27','でも','でも','demo','แต่ / แต่ว่า','greetings','ใช้เชื่อมประโยคขัดแย้ง'],
+      ['v_g28','それから','それから','sorekara','จากนั้น / หลังจากนั้น / แล้วก็','greetings','ใช้เชื่อมลำดับเหตุการณ์'],
+      ['gr_22','そして','そして','soshite','และ / แล้วก็','greetings','ใช้เชื่อมประโยคคล้อยตาม'],
+      ['gr_23','これから','これから','korekara','หลังจากนี้ / ต่อจากนี้ / จากนี้','greetings','ออกบ่อยในพาร์ทฟัง 問題 1'],
+      ['gr_24','全部','ぜんぶ','zenbu','ทั้งหมด / ทุกอย่าง','greetings','เซ็นบุ = ทั้งหมด'],
+      ['gr_25','一番','いちばん','ichiban','ที่สุด / อันดับหนึ่ง','greetings','ใช้ในประโยคขั้นสุด'],
+      ['gr_26','一緒に','いっしょに','isshoni','ด้วยกัน / พร้อมกัน','greetings','อิชโชะนิ = ด้วยกัน'],
 
-      // ---------------- 9. GREETINGS / 5W1H / CONNECTORS (26 items) ----------------
-      ['gr01','何','なに/なん',['nani','nan'],'อะไร',['อะไร'],'greetings','ใช้ถามสิ่งของ/เวลา เช่น 何時'],
-      ['gr02','誰','だれ',['dare'],'ใคร',['ใคร'],'greetings','รูปสุภาพคือ どなた'],
-      ['gr03','どこ','どこ',['doko'],'ที่ไหน',['ที่ไหน','ไหน'],'greetings','ใช้ถามสถานที่'],
-      ['gr04','どちら','どちら',['dochira'],'ทางไหน / อันไหน',['ทางไหน','อันไหน','ที่ไหน'],'greetings','รูปสุภาพของ どこ และ どれ'],
-      ['gr05','いつ','いつ',['itsu'],'เมื่อไร',['เมื่อไร','เมื่อไหร่','ตอนไหน'],'greetings','ใช้ถามเวลา/วัน'],
-      ['gr06','いくら','いくら',['ikura'],'ราคาเท่าไร',['เท่าไร','ราคาเท่าไร','กี่บาท'],'greetings','ใช้ถามราคา'],
-      ['gr07','いくつ','いくつ',['ikutsu'],'กี่อัน / อายุเท่าไร',['กี่อัน','กี่ชิ้น','อายุเท่าไร','เท่าไร'],'greetings','ใช้ถามจำนวนหรืออายุ'],
-      ['gr08','どうして','どうして',['doushite','doshite'],'ทำไม',['ทำไม','เพราะอะไร'],'greetings','ความหมายเดียวกับ なぜ'],
-      ['gr09','どんな','どんな',['donna'],'แบบไหน / อย่างไร',['แบบไหน','อย่างไร','ยังไง','ชนิดไหน'],'greetings','วางหน้าคำนาม เช่น どんな映画'],
-      ['gr10','これ','これ',['kore'],'สิ่งนี้ / อันนี้',['นี่','นี้','สิ่งนี้','อันนี้'],'greetings','อยู่ใกล้ผู้พูด'],
-      ['gr11','それ','それ',['sore'],'สิ่งนั้น / อันนั้น',['นั่น','นั้น','สิ่งนั้น','อันนั้น'],'greetings','อยู่ใกล้ผู้ฟัง'],
-      ['gr12','あれ','あれ',['are'],'สิ่งโน้น / อันโน้น',['โน่น','โน้น','สิ่งโน้น','อันโน้น'],'greetings','ไกลทั้งผู้พูดและผู้ฟัง'],
-      ['gr13','ここ','ここ',['koko'],'ที่นี่',['ที่นี่','ตรงนี้'],'greetings','สถานที่ใกล้ผู้พูด'],
-      ['gr14','そこ','そこ',['soko'],'ที่นั่น',['ที่นั่น','ตรงนั้น'],'greetings','สถานที่ใกล้ผู้ฟัง'],
-      ['gr15','あそこ','あそこ',['asoko'],'ที่โน่น',['ที่โน่น','ตรงโน้น'],'greetings','สถานที่ไกลทั้งคู่'],
-      ['gr16','とても','とても',['totemo'],'มาก / มากๆ',['มาก','มากๆ'],'greetings','ใช้กับประโยคบอกเล่า'],
-      ['gr17','あまり','あまり',['amari'],'ไม่ค่อย (ใช้กับรูปปฏิเสธ)',['ไม่ค่อย'],'greetings','ต้องคู่กับ ～ない เสมอ'],
-      ['gr18','いつも','いつも',['itsumo'],'เสมอ / เป็นประจำ',['เสมอ','ประจำ','เป็นประจำ','ตลอด'],'greetings','อิสึโมะ = เสมอ'],
-      ['gr19','時々','ときどき',['tokidoki'],'บางครั้ง',['บางครั้ง','บางที'],'greetings','โทะคิโดะคิ = บางครั้ง'],
-      ['gr20','でも','でも',['demo'],'แต่ / แต่ว่า',['แต่','แต่ว่า'],'greetings','ใช้เชื่อมประโยคขัดแย้ง'],
-      ['gr21','それから','それから',['sorekara'],'จากนั้น / แล้วก็',['จากนั้น','หลังจากนั้น','แล้วก็'],'greetings','ใช้เชื่อมลำดับเหตุการณ์'],
-      ['gr22','そして','そして',['soshite'],'และ / แล้วก็',['และ','แล้วก็'],'greetings','ใช้เชื่อมประโยคคล้อยตาม'],
-      ['gr23','これから','これから',['korekara'],'หลังจากนี้ / ต่อจากนี้',['หลังจากนี้','ต่อจากนี้','จากนี้'],'greetings','ออกบ่อยในพาร์ทฟัง 問題 1'],
-      ['gr24','全部','ぜんぶ',['zenbu'],'ทั้งหมด',['ทั้งหมด','ทุกอย่าง'],'greetings','เซ็นบุ = ทั้งหมด'],
-      ['gr25','一番','いちばん',['ichiban'],'ที่สุด / อันดับหนึ่ง',['ที่สุด','อันดับหนึ่ง','ที่หนึ่ง'],'greetings','ใช้ในประโยคขั้นสุด'],
-      ['gr26','一緒に','いっしょに',['isshoni','issho ni'],'ด้วยกัน',['ด้วยกัน','พร้อมกัน'],'greetings','อิชโชะนิ = ด้วยกัน']
+      // --- 9. KANJI_CORE (52) ---
+      ['kc_01','一','いち','ichi','หนึ่ง / 1','kanji_core','ขีดแนวนอน 1 ขีด = เลข 1'],
+      ['kc_02','二','に','ni','สอง / 2','kanji_core','ขีดแนวนอน 2 ขีด = เลข 2'],
+      ['kc_03','三','さん','san','สาม / 3','kanji_core','ขีดแนวนอน 3 ขีด = เลข 3'],
+      ['kc_04','四','よん/し','yon/shi','สี่ / 4','kanji_core','สี่เหลี่ยมมีขา 2 ข้างข้างใน = เลข 4'],
+      ['kc_05','五','ご','go','ห้า / 5','kanji_core','คันจิเลข 5 อ่านว่า โกะ'],
+      ['kc_06','六','ろく','roku','หก / 6','kanji_core','คันจิเลข 6 อ่านว่า โระคุ'],
+      ['kc_07','七','なな/しち','nana/shichi','เจ็ด / 7','kanji_core','เหมือนเลข 7 กลับหัว'],
+      ['kc_08','八','はち','hachi','แปด / 8','kanji_core','แยกซ้ายขวาเหมือนตัว ハ'],
+      ['kc_09','九','きゅう/く','kyuu/ku','เก้า / 9','kanji_core','คันจิเลข 9 อ่านว่า คิว / คุ'],
+      ['kc_10','十','じゅう','juu','สิบ / 10','kanji_core','เครื่องหมายบวก (+) = สิบ'],
+      ['kc_11','百','ひゃく','hyaku','ร้อย / 100','kanji_core','ขีดหนึ่ง (一) อยู่บน 白 = 100'],
+      ['kc_12','千','せん','sen','พัน / 1000','kanji_core','มีขีดเฉียงบนเลขสิบ (十) = 1,000'],
+      ['kc_13','万','まん','man','หมื่น / 10000','kanji_core','หน่วยนับหลักหมื่นของญี่ปุ่น'],
+      ['kc_14','円','えん','en/yen','เยน / วงกลม','kanji_core','สกุลเงินเยนของญี่ปุ่น'],
+      ['kc_15','日','にち/ひ','nichi/hi','วัน / พระอาทิตย์','kanji_core','กรอบสี่เหลี่ยมมีขีดกลาง = ดวงอาทิตย์'],
+      ['kc_16','月','げつ/つき','getsu/tsuki','เดือน / พระจันทร์','kanji_core','พระจันทร์เสี้ยวมีขีดพาดกลาง'],
+      ['kc_17','火','か/ひ','ka/hi','ไฟ / อังคาร','kanji_core','คนกางแขนร้องไฟไหม้'],
+      ['kc_18','水','みず/すい','mizu/sui','น้ำ / พุธ','kanji_core','สายน้ำไหลตรงกลางแตกซ้ายขวา'],
+      ['kc_19','木','き/もく','ki/moku','ต้นไม้ / ไม้ / พฤหัส','kanji_core','ลำต้น กิ่งก้าน และรากไม้'],
+      ['kc_20','金','かね/きん','kane/kin','เงิน / ทอง / ศุกร์','kanji_core','หลังคาคลุมก้อนทองคำใต้ดิน'],
+      ['kc_21','土','つち/ど','tsuchi/do','ดิน / เสาร์','kanji_core','ไม้กางเขนปักลงบนพื้นดิน'],
+      ['kc_22','年','ねん/とし','nen/toshi','ปี','kanji_core','ใช้บอกปี เช่น 今年 (ปีนี้)'],
+      ['kc_23','週','しゅう','shuu','สัปดาห์','kanji_core','ใช้กับสัปดาห์ เช่น 今週'],
+      ['kc_24','時','じ/とき','ji/toki','เวลา / โมง','kanji_core','日 (วัน) + 寺 (วัด) = เวลา'],
+      ['kc_25','前','まえ/ぜん','mae/zen','หน้า / ข้างหน้า / ก่อน','kanji_core','午前 = ก่อนเที่ยง (AM)'],
+      ['kc_26','後','あと/うしろ/ご','ato/ushiro/go','หลัง / ข้างหลัง','kanji_core','午後 = หลังเที่ยง (PM)'],
+      ['kc_27','上','うえ','ue','บน / ข้างบน','kanji_core','ขีดสั้นชี้ขึ้นด้านบน'],
+      ['kc_28','下','した','shita','ล่าง / ข้างล่าง / ใต้','kanji_core','ขีดสั้นชี้ลงด้านล่าง'],
+      ['kc_29','中','なか/ちゅう','naka/chuu','ใน / ข้างใน / กลาง','kanji_core','ขีดผ่าตรงกลางกล่องสี่เหลี่ยม'],
+      ['kc_30','外','そと/がい','soto/gai','นอก / ข้างนอก','kanji_core','夕 + 卜 = ข้างนอก'],
+      ['kc_31','右','みぎ','migi','ขวา / ข้างขวา','kanji_core','ด้านล่างมีปาก (口) = มือขวาตักข้าว'],
+      ['kc_32','左','ひだり','hidari','ซ้าย / ข้างซ้าย','kanji_core','ด้านล่างมีตัว エ (เอะ) = ซ้าย'],
+      ['kc_33','東','ひがし/とう','higashi/tou','ตะวันออก','kanji_core','พระอาทิตย์ขึ้นหลังต้นไม้ = ตะวันออก'],
+      ['kc_34','西','にし/せい','nishi/sei','ตะวันตก','kanji_core','นกกลับรังตอนเย็น = ตะวันตก'],
+      ['kc_35','南','みなみ/なん','minami/nan','ใต้ / ทิศใต้','kanji_core','มินะมิ = ทิศใต้'],
+      ['kc_36','北','きた/ほく','kita/hoku','เหนือ / ทิศเหนือ','kanji_core','คิตะ = ทิศเหนือ'],
+      ['kc_37','人','ひと/じん/にん','hito/jin/nin','คน / มนุษย์','kanji_core','คนยืนก้าวขา 2 ข้าง'],
+      ['kc_38','男','おとこ','otoko','ผู้ชาย / ชาย','kanji_core','ทุ่งนา (田) + พลัง (力) = ผู้ชาย'],
+      ['kc_39','女','おんな','onna','ผู้หญิง / หญิง','kanji_core','ผู้หญิงนั่งพับเพียบ'],
+      ['kc_40','子','こ','ko','เด็ก / ลูก','kanji_core','เด็กทารกห่อตัว'],
+      ['kc_41','学','がく/まなぶ','gaku/manabu','เรียน / ศึกษา','kanji_core','เด็ก (子) นั่งเรียนใต้หลังคา'],
+      ['kc_42','校','こう','kou','โรงเรียน','kanji_core','学校 = โรงเรียน'],
+      ['kc_43','語','ご','go','ภาษา / คำ','kanji_core','日本語 = ภาษาญี่ปุ่น'],
+      ['kc_44','本','ほん','hon','หนังสือ / ต้นกำเนิด','kanji_core','ต้นไม้ (木) มีขีดโคนต้น = หนังสือ'],
+      ['kc_45','電','でん','den','ไฟฟ้า / ไฟ','kanji_core','ฝน (雨) + สายฟ้า = ไฟฟ้า'],
+      ['kc_46','車','くるま/しゃ','kuruma/sha','รถ / รถยนต์','kanji_core','รูปร่างเหมือนรถลากมองจากด้านบน'],
+      ['kc_47','国','くに/こく','kuni/koku','ประเทศ','kanji_core','กำแพงล้อมรอบอัญมณี (玉) = ประเทศ'],
+      ['kc_48','山','やま/さん','yama/san','ภูเขา / เขา','kanji_core','ยอดเขา 3 ยอดเรียงกัน'],
+      ['kc_49','川','かわ','kawa','แม่น้ำ','kanji_core','สายน้ำ 3 สายไหลขนานกัน'],
+      ['kc_50','海','うみ','umi','ทะเล','kanji_core','มีหยดน้ำ 3 หยด (氵) + 毎 = ทะเล'],
+      ['kc_51','雨','あめ','ame','ฝน','kanji_core','หน้าต่างมีเม็ดฝนตก 4 หยด'],
+      ['kc_52','目','め','me','ตา / ดวงตา','kanji_core','ลูกตาตั้งขึ้น (มี 2 ขีดข้างใน)'],
+      ['kc_53','耳','みみ','mimi','หู / ใบหู','kanji_core','รูปร่างเหมือนใบหู'],
+      ['kc_54','口','くち','kuchi','ปาก / ทางเข้า / ทางออก','kanji_core','สี่เหลี่ยมเหมือนปากอ้า'],
+      ['kc_55','手','て','te','มือ','kanji_core','นิ้วมือและฝ่ามือ'],
+      ['kc_56','足','あし','ashi','เท้า / ขา','kanji_core','หัวเข่าและเท้าก้าวเดิน']
     ];
 
-    // Map compact tuples into structured objects
-    const VOCAB_BANK = RAW_DATA.map(([id, word, reading, romaji, meaning, keywords, cat, tip]) => ({
-      id, word, reading, romaji, meaning, keywords, cat, tip
+    const BASE_VOCAB = RAW_N5_DATA.map(([id, word, reading, romaji, meaning, cat, tip]) => ({
+      id, word, reading, romaji, meaning, cat, tip
     }));
 
     // =========================================================================
-    // 2. STATE & LOCALSTORAGE (Key: n5_typing_sniper_v1)
+    // 2. STATE & LOCALSTORAGE (n5_typing_sniper_v2 + Sync from index.html)
     // =========================================================================
-    const STORAGE_KEY = 'n5_typing_sniper_v1';
-    const WEAK_CLEAR_TARGET = 2; // Must answer correctly 2 times to clear from weak pile
+    const STORAGE_KEY = 'n5_typing_sniper_v2';
+    const WEAK_CLEAR_NEED = 2;
 
     let state = {
       category: 'all',
-      typingMode: 'both', // 'both' | 'reading' | 'meaning'
+      queueMode: 'smart_mix', // 'smart_mix' | 'weak_new' | 'old_only' | 'random_all'
+      oldMixRatio: 35,        // 20 | 35 | 50
+      typingMode: 'both',     // 'both' | 'reading' | 'meaning'
       autoSpeak: true,
+      audioSpeed: 1.0,        // 0.8 | 1.0
       showFurigana: false,
-      progress: {}, // { [id]: { status: 'weak' | 'mastered', needCorrect: number, mistakes: number } }
+      customVocab: [],        // Loaded from index.html
+      progress: {},           // { [id]: { status: 'weak'|'mastered', needCorrect: number, passCount: number, mistakes: number, lastSeenAt: number } }
       currentItem: null,
       lastId: null,
       answered: false,
-      lastCheckWasCorrect: false
+      currentPileModalType: 'weak'
     };
 
+    function getAllItems() {
+      return [...BASE_VOCAB, ...state.customVocab];
+    }
+
+    function getPool() {
+      const all = getAllItems();
+      if (state.category === 'all') return all;
+      return all.filter(item => item.cat === state.category);
+    }
+
+    function getItemStatus(id) {
+      const p = state.progress[id];
+      if (!p) return 'new';
+      return p.status; // 'weak' | 'mastered'
+    }
+
     function loadState() {
+      let hasExistingV2 = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
+          hasExistingV2 = true;
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
             if (parsed.progress) state.progress = parsed.progress;
             if (parsed.category && CAT_LABELS[parsed.category]) state.category = parsed.category;
+            if (['smart_mix', 'weak_new', 'old_only', 'random_all'].includes(parsed.queueMode)) state.queueMode = parsed.queueMode;
+            if ([20, 35, 50].includes(parsed.oldMixRatio)) state.oldMixRatio = parsed.oldMixRatio;
             if (['both', 'reading', 'meaning'].includes(parsed.typingMode)) state.typingMode = parsed.typingMode;
             if (typeof parsed.autoSpeak === 'boolean') state.autoSpeak = parsed.autoSpeak;
+            if ([0.8, 1.0].includes(parsed.audioSpeed)) state.audioSpeed = parsed.audioSpeed;
           }
         }
       } catch (e) {
         console.warn('Load state error:', e);
       }
+
+      // Always pull customVocab from index.html; auto-import status on first run
+      syncFromMainApp(false, !hasExistingV2);
     }
 
     function saveState() {
@@ -749,82 +811,158 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           progress: state.progress,
           category: state.category,
+          queueMode: state.queueMode,
+          oldMixRatio: state.oldMixRatio,
           typingMode: state.typingMode,
-          autoSpeak: state.autoSpeak
+          autoSpeak: state.autoSpeak,
+          audioSpeed: state.audioSpeed
         }));
       } catch (e) {
         console.warn('Save state error:', e);
       }
     }
 
-    function getItemStatus(id) {
-      const p = state.progress[id];
-      if (!p) return 'unseen';
-      return p.status; // 'weak' or 'mastered'
-    }
+    // Sync customVocab and vocabMeta from index.html (nihongo_pocket_sniper_v3 / v2)
+    function syncFromMainApp(manualTrigger = false, importStatus = true) {
+      try {
+        const rawMain = localStorage.getItem('nihongo_pocket_sniper_v3') || localStorage.getItem('nihongo_pocket_sniper_v2');
+        if (!rawMain) {
+          if (manualTrigger) showToast('ℹ️ ยังไม่พบข้อมูลบันทึกจากหน้าหลัก (index.html)');
+          return;
+        }
+        const mainData = JSON.parse(rawMain);
+        let importedCustom = 0;
+        let importedMastered = 0;
+        let importedWeak = 0;
 
-    function getPool() {
-      if (state.category === 'all') return VOCAB_BANK;
-      return VOCAB_BANK.filter(item => item.cat === state.category);
+        // 1) Load customVocab from index.html
+        if (Array.isArray(mainData.customVocab)) {
+          state.customVocab = mainData.customVocab.map(cv => ({
+            id: cv.id,
+            word: cv.word,
+            reading: cv.reading || cv.word,
+            romaji: cv.romaji || cv.reading || '',
+            meaning: cv.meaning || '',
+            cat: 'custom',
+            tip: cv.tip || 'คำศัพท์ที่เพิ่มเองจากหน้าหลัก'
+          }));
+          importedCustom = state.customVocab.length;
+        }
+
+        // 2) Import vocabMeta (mastered & weak weight >= 5)
+        if ((manualTrigger || importStatus) && mainData.vocabMeta && typeof mainData.vocabMeta === 'object') {
+          const allById = new Map(getAllItems().map(it => [it.id, it]));
+          Object.entries(mainData.vocabMeta).forEach(([id, meta]) => {
+            if (!allById.has(id) || !meta) return;
+            const existing = state.progress[id];
+            if (meta.mastered) {
+              if (!existing || existing.status !== 'mastered') {
+                state.progress[id] = {
+                  status: 'mastered',
+                  needCorrect: 0,
+                  passCount: Math.max(1, existing?.passCount || 1),
+                  mistakes: existing?.mistakes || 0,
+                  lastSeenAt: existing?.lastSeenAt || (Date.now() - 86400000) // mark as older so it's eligible for review
+                };
+                importedMastered++;
+              }
+            } else if (typeof meta.weight === 'number' && meta.weight >= 5) {
+              if (!existing || existing.status !== 'weak') {
+                state.progress[id] = {
+                  status: 'weak',
+                  needCorrect: WEAK_CLEAR_NEED,
+                  passCount: existing?.passCount || 0,
+                  mistakes: Math.max(1, meta.mistakes || 1),
+                  lastSeenAt: existing?.lastSeenAt || Date.now()
+                };
+                importedWeak++;
+              }
+            }
+          });
+          saveState();
+        }
+
+        if (manualTrigger) {
+          playSFX('boost');
+          updatePileCounts();
+          if (!state.currentItem) loadNextQuestion();
+          showToast(`🔄 ซิงก์สำเร็จ! คำเก่า ${importedMastered} • คำอ่อน ${importedWeak} • คำเพิ่มเอง ${importedCustom}`);
+        }
+      } catch (e) {
+        console.warn('Sync error:', e);
+        if (manualTrigger) showToast('⚠️ ไม่สามารถอ่านข้อมูลจากหน้าหลักได้');
+      }
     }
 
     // =========================================================================
-    // 3. WEAK-FIRST RANDOM QUEUE ENGINE (NEVER SEQUENTIAL)
+    // 3. SMART RANDOM QUEUE ENGINE (4 MODES + OLDEST-FIRST REVIEW)
     // =========================================================================
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function getNextQuestionItem() {
+    // Pick from mastered words favoring the oldest lastSeenAt (top 40% oldest, then random)
+    function pickOldestRandom(masteredList) {
+      const avail = masteredList.length > 1
+        ? masteredList.filter(x => x.id !== state.lastId)
+        : masteredList;
+      if (avail.length === 0) return null;
+      const sorted = [...avail].sort((a, b) => {
+        const ta = state.progress[a.id]?.lastSeenAt || 0;
+        const tb = state.progress[b.id]?.lastSeenAt || 0;
+        return ta - tb;
+      });
+      const sliceSize = Math.max(1, Math.ceil(sorted.length * 0.4));
+      return pickRandom(sorted.slice(0, sliceSize));
+    }
+
+    function pickFromListNoRepeat(list) {
+      if (list.length === 0) return null;
+      const avail = list.length > 1 ? list.filter(x => x.id !== state.lastId) : list;
+      return pickRandom(avail);
+    }
+
+    function selectNextItem() {
       const pool = getPool();
+      if (pool.length === 0) return null;
+
       const weakList = pool.filter(x => getItemStatus(x.id) === 'weak');
-      const unseenList = pool.filter(x => getItemStatus(x.id) === 'unseen');
+      const newList = pool.filter(x => getItemStatus(x.id) === 'new');
       const masteredList = pool.filter(x => getItemStatus(x.id) === 'mastered');
 
-      // 1) Priority: Weak pile first
+      // Mode 3: Old Only (Mastered only)
+      if (state.queueMode === 'old_only') {
+        return pickOldestRandom(masteredList);
+      }
+
+      // Mode 4: Random All (Uniform random)
+      if (state.queueMode === 'random_all') {
+        return pickFromListNoRepeat(pool);
+      }
+
+      // Mode 1: Smart Mix (Inject old words at oldMixRatio% while prioritizing Weak -> New)
+      if (state.queueMode === 'smart_mix' && masteredList.length > 0) {
+        const hasWeakOrNew = weakList.length > 0 || newList.length > 0;
+        if (!hasWeakOrNew || (Math.random() * 100 < state.oldMixRatio)) {
+          return pickOldestRandom(masteredList);
+        }
+      }
+
+      // Mode 2 (and fallback for Smart Mix): Weak -> New -> Mastered
       if (weakList.length > 0) {
         const weakAvail = weakList.filter(x => x.id !== state.lastId);
-        if (weakAvail.length > 0) {
-          return pickRandom(weakAvail);
-        }
-        // Only 1 weak item and it was just shown -> insert 1 spacer from unseen/mastered if available
-        if (unseenList.length > 0) return pickRandom(unseenList);
-        if (masteredList.length > 0) return pickRandom(masteredList);
+        if (weakAvail.length > 0) return pickRandom(weakAvail);
+        // If only 1 weak item and it was just shown, insert 1 spacer if possible
+        if (newList.length > 0) return pickRandom(newList);
+        if (masteredList.length > 0) return pickOldestRandom(masteredList);
         return weakList[0];
       }
 
-      // 2) Next: Unseen pile (always random)
-      if (unseenList.length > 0) {
-        const unseenAvail = unseenList.length > 1 ? unseenList.filter(x => x.id !== state.lastId) : unseenList;
-        return pickRandom(unseenAvail);
+      if (newList.length > 0) {
+        return pickFromListNoRepeat(newList);
       }
 
-      // 3) All cleared: random review from mastered pile
-      const masteredAvail = masteredList.length > 1 ? masteredList.filter(x => x.id !== state.lastId) : masteredList;
-      return pickRandom(masteredAvail);
-    }
-
-    function updatePileCounters() {
-      const pool = getPool();
-      let weak = 0, unseen = 0, mastered = 0;
-      pool.forEach(item => {
-        const st = getItemStatus(item.id);
-        if (st === 'weak') weak++;
-        else if (st === 'mastered') mastered++;
-        else unseen++;
-      });
-
-      document.getElementById('pile-weak-count').textContent = weak;
-      document.getElementById('pile-unseen-count').textContent = unseen;
-      document.getElementById('pile-mastered-count').textContent = mastered;
-
-      // Global weak count in header
-      const totalWeak = VOCAB_BANK.filter(x => getItemStatus(x.id) === 'weak').length;
-      document.getElementById('header-weak-count').textContent = totalWeak;
-
-      // Cleared banner
-      const cleared = (weak === 0 && unseen === 0 && pool.length > 0);
-      document.getElementById('cleared-banner').classList.toggle('hidden', !cleared);
+      return pickOldestRandom(masteredList);
     }
 
     // =========================================================================
@@ -835,16 +973,14 @@
     }
 
     function normalizeRomaji(str) {
-      let s = str.toLowerCase().trim()
+      return str.toLowerCase().trim()
         .replace(/[\s\-_.'’・\/()（）]/g, '')
-        .replace(/ō/g, 'o').replace(/ū/g, 'u').replace(/ā/g, 'a').replace(/ī/g, 'i').replace(/ē/g, 'e');
-      // Common Hepburn / Kunrei-shiki equivalents
-      s = s.replace(/si/g, 'shi')
-           .replace(/ti/g, 'chi')
-           .replace(/tu/g, 'tsu')
-           .replace(/hu/g, 'fu')
-           .replace(/nn/g, 'n');
-      return s;
+        .replace(/ō/g, 'o').replace(/ū/g, 'u').replace(/ā/g, 'a').replace(/ī/g, 'i').replace(/ē/g, 'e')
+        .replace(/si/g, 'shi')
+        .replace(/ti/g, 'chi')
+        .replace(/tu/g, 'tsu')
+        .replace(/hu/g, 'fu')
+        .replace(/nn/g, 'n');
     }
 
     function simplifyLongVowels(romaji) {
@@ -861,57 +997,84 @@
       const cleaned = userRaw.trim();
       if (!cleaned) return false;
 
-      // 1) Kana comparison (convert both to Hiragana, strip parentheses)
+      // Kana check
       const userHira = katakanaToHiragana(cleaned).replace(/[\s()（）・\/]/g, '');
-      const validReadings = item.reading.split('/').map(r =>
+      const validKanas = item.reading.split('/').map(r =>
         katakanaToHiragana(r).replace(/[\s()（）・]/g, '')
       );
-      if (validReadings.some(r => r === userHira)) return true;
+      if (validKanas.some(k => k && k === userHira)) return true;
 
-      // 2) Romaji comparison (exact normalized & long-vowel-forgiving)
+      // Romaji check
       const userNorm = normalizeRomaji(cleaned);
       const userSimple = simplifyLongVowels(userNorm);
-      return item.romaji.some(r => {
-        const targetNorm = normalizeRomaji(r);
-        return targetNorm === userNorm || simplifyLongVowels(targetNorm) === userSimple;
-      });
+      const validRomajis = item.romaji.split('/').map(r => normalizeRomaji(r)).filter(Boolean);
+      return validRomajis.some(r => r === userNorm || simplifyLongVowels(r) === userSimple);
     }
 
-    function normalizeThai(str) {
+    function cleanThai(str) {
       return str.toLowerCase().trim()
         .replace(/\(.*?\)/g, '')
-        .replace(/[\s\/・,.\-!?]/g, '');
+        .replace(/[\s\-!?\.]/g, '');
     }
 
     function checkMeaning(userRaw, item) {
-      const userNorm = normalizeThai(userRaw);
-      if (!userNorm) return false;
+      const userClean = cleanThai(userRaw);
+      if (!userClean) return false;
 
-      const fullNorm = normalizeThai(item.meaning);
-      if (userNorm === fullNorm) return true;
-      if (userNorm.length >= 2 && fullNorm.includes(userNorm)) return true;
+      const parts = item.meaning.split(/[\/,、]/).map(p => cleanThai(p)).filter(Boolean);
+      const fullClean = cleanThai(item.meaning.replace(/[\/,、]/g, ''));
 
-      return item.keywords.some(kw => {
-        const kwNorm = normalizeThai(kw);
-        if (!kwNorm) return false;
-        if (userNorm === kwNorm) return true;
-        if (kwNorm.length >= 2 && userNorm.includes(kwNorm)) return true;
-        if (userNorm.length >= 2 && kwNorm.includes(userNorm)) return true;
+      if (userClean === fullClean) return true;
+      return parts.some(p => {
+        if (userClean === p) return true;
+        if (p.length >= 2 && userClean.includes(p)) return true;
+        if (userClean.length >= 2 && p.includes(userClean)) return true;
         return false;
       });
     }
 
     // =========================================================================
-    // 5. UI RENDERING & QUIZ INTERACTION
+    // 5. UI RENDERING & QUIZ FLOW
     // =========================================================================
+    function updatePileCounts() {
+      const pool = getPool();
+      let weak = 0, unseen = 0, mastered = 0;
+      pool.forEach(item => {
+        const st = getItemStatus(item.id);
+        if (st === 'weak') weak++;
+        else if (st === 'mastered') mastered++;
+        else unseen++;
+      });
+      document.getElementById('count-weak').textContent = weak;
+      document.getElementById('count-new').textContent = unseen;
+      document.getElementById('count-mastered').textContent = mastered;
+    }
+
     function loadNextQuestion() {
       stopAudio();
-      state.currentItem = getNextQuestionItem();
-      state.lastId = state.currentItem.id;
+      updatePileCounts();
+
+      const next = selectNextItem();
+      const emptyBox = document.getElementById('empty-notice');
+      const arena = document.getElementById('arena-card');
+
+      if (!next) {
+        state.currentItem = null;
+        arena.classList.add('hidden');
+        emptyBox.classList.remove('hidden');
+        document.getElementById('empty-notice-text').textContent = state.queueMode === 'old_only'
+          ? 'ยังไม่มีคำเก่าที่ผ่านแล้วในหมวดนี้ ลองฝึกในโหมด Smart Mix หรือกดดึงสถานะจากหน้าหลักก่อนครับ'
+          : 'ยังไม่มีคำศัพท์ในหมวดนี้ (ลองเพิ่มคำศัพท์ในหน้าหลัก หรือเปลี่ยนหมวดหมู่)';
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      arena.classList.remove('hidden');
+
+      state.currentItem = next;
+      state.lastId = next.id;
       state.answered = false;
-      state.lastCheckWasCorrect = false;
       renderCurrentQuestion();
-      updatePileCounters();
     }
 
     function renderCurrentQuestion() {
@@ -921,43 +1084,44 @@
       const st = getItemStatus(item.id);
       const prog = state.progress[item.id];
 
-      // Badges
+      // Category & Pile Badges
       document.getElementById('q-cat-badge').textContent = CAT_LABELS[item.cat] || item.cat;
       const pileBadge = document.getElementById('q-pile-badge');
       if (st === 'weak') {
-        const left = prog ? prog.needCorrect : WEAK_CLEAR_TARGET;
-        pileBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
-        pileBadge.textContent = `🔥 ต้องซ้ำ (แก้ตัวอีก ${left} ครั้ง)`;
+        const left = prog?.needCorrect || WEAK_CLEAR_NEED;
+        pileBadge.className = 'px-2 py-0.5 rounded-lg font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        pileBadge.textContent = `🔥 คำอ่อน (ต้องซ้ำอีก ${left})`;
       } else if (st === 'mastered') {
-        pileBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        pileBadge.textContent = '✅ ทบทวน (ผ่านแล้ว)';
+        const passes = prog?.passCount || 1;
+        pileBadge.className = 'px-2 py-0.5 rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        pileBadge.textContent = `♻️ ทวนคำเก่า (เคยผ่าน ${passes} รอบ)`;
       } else {
-        pileBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40';
+        pileBadge.className = 'px-2 py-0.5 rounded-lg font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40';
         pileBadge.textContent = '🆕 คำใหม่';
       }
 
-      // Word display
+      // Word Display
       const wordEl = document.getElementById('q-word-main');
       wordEl.textContent = item.word;
       wordEl.className = item.word.length > 4
-        ? 'jp-font text-3xl sm:text-5xl font-black text-white tracking-wider group-hover:scale-105 transition-transform'
-        : 'jp-font text-5xl sm:text-6xl font-black text-white tracking-wider group-hover:scale-105 transition-transform';
+        ? 'jp-font text-3xl sm:text-4xl font-black text-white tracking-wider group-hover:scale-105 transition-transform'
+        : 'jp-font text-5xl font-black text-white tracking-wider group-hover:scale-105 transition-transform';
 
-      // Furigana toggle visibility
-      const furiBtn = document.getElementById('furi-toggle-btn');
+      // Furigana toggle
+      const furiBtn = document.getElementById('btn-furi-toggle');
       const furiText = document.getElementById('q-furi-text');
       if (state.typingMode === 'meaning') {
         furiBtn.classList.remove('hidden');
-        furiText.textContent = state.showFurigana && item.word !== item.reading ? item.reading : '';
         furiBtn.textContent = state.showFurigana ? '🙈 ซ่อนคำอ่าน' : '👁️ เปิดคำอ่าน';
+        furiText.textContent = (state.showFurigana && item.word !== item.reading) ? item.reading : '';
       } else {
         furiBtn.classList.add('hidden');
         furiText.textContent = '';
       }
 
-      // Input fields visibility
-      const wrapRead = document.getElementById('wrap-reading-input');
-      const wrapMean = document.getElementById('wrap-meaning-input');
+      // Inputs visibility & reset
+      const wrapRead = document.getElementById('wrap-reading');
+      const wrapMean = document.getElementById('wrap-meaning');
       const inpRead = document.getElementById('inp-reading');
       const inpMean = document.getElementById('inp-meaning');
       const lblMean = document.getElementById('lbl-meaning');
@@ -985,7 +1149,6 @@
         setTimeout(() => inpMean.focus(), 40);
       }
 
-      // Reset hint & result boxes
       document.getElementById('hint-box').classList.add('hidden');
       document.getElementById('pre-submit-actions').classList.remove('hidden');
       document.getElementById('result-box').classList.add('hidden');
@@ -997,26 +1160,23 @@
         loadNextQuestion();
         return;
       }
-
       const inpRead = document.getElementById('inp-reading');
       const inpMean = document.getElementById('inp-meaning');
-
-      // In 'both' mode, if user presses Enter on field 1 while field 2 is empty, jump focus to field 2
       if (state.typingMode === 'both' && document.activeElement === inpRead && !inpMean.value.trim()) {
         inpMean.focus();
         return;
       }
-
       evaluateAnswer(false);
     }
 
-    function giveUpAndReveal() {
+    function skipAsWeak() {
       if (state.answered) return;
       evaluateAnswer(true);
     }
 
-    function evaluateAnswer(isGiveUp) {
+    function evaluateAnswer(isSkipped) {
       const item = state.currentItem;
+      if (!item) return;
       state.answered = true;
 
       const inpRead = document.getElementById('inp-reading');
@@ -1024,52 +1184,75 @@
       inpRead.disabled = true;
       inpMean.disabled = true;
 
-      const readOk = isGiveUp ? false : checkReading(inpRead.value, item);
-      const meanOk = isGiveUp ? false : checkMeaning(inpMean.value, item);
+      const readOk = isSkipped ? false : checkReading(inpRead.value, item);
+      const meanOk = isSkipped ? false : checkMeaning(inpMean.value, item);
 
-      let overallCorrect = false;
-      if (state.typingMode === 'both') overallCorrect = readOk && meanOk;
-      else if (state.typingMode === 'reading') overallCorrect = readOk;
-      else overallCorrect = meanOk;
+      let isCorrect = false;
+      if (state.typingMode === 'both') isCorrect = readOk && meanOk;
+      else if (state.typingMode === 'reading') isCorrect = readOk;
+      else isCorrect = meanOk;
 
-      state.lastCheckWasCorrect = overallCorrect;
+      if (state.typingMode !== 'meaning') inpRead.classList.add(readOk ? 'border-emerald-500' : 'border-rose-500');
+      if (state.typingMode !== 'reading') inpMean.classList.add(meanOk ? 'border-emerald-500' : 'border-rose-500');
 
-      // Style inputs
-      if (state.typingMode !== 'meaning') {
-        inpRead.classList.add(readOk ? 'border-emerald-500' : 'border-rose-500');
-      }
-      if (state.typingMode !== 'reading') {
-        inpMean.classList.add(meanOk ? 'border-emerald-500' : 'border-rose-500');
-      }
-
-      // Reveal furigana
+      // Show furigana
       if (item.word !== item.reading) {
         document.getElementById('q-furi-text').textContent = item.reading;
       }
 
-      // Update pile state
+      // Update progress state
+      const now = Date.now();
+      const prev = state.progress[item.id];
       const prevStatus = getItemStatus(item.id);
-      let pileMsg = '';
-      if (overallCorrect) {
+      let pileChangeText = '';
+
+      if (isCorrect) {
+        playSFX('correct');
         if (prevStatus === 'weak') {
-          const left = (state.progress[item.id].needCorrect || 1) - 1;
+          const left = (prev?.needCorrect || 1) - 1;
           if (left <= 0) {
-            state.progress[item.id] = { status: 'mastered', needCorrect: 0, mistakes: state.progress[item.id].mistakes || 0 };
-            pileMsg = '🎉 หลุดจากกองต้องซ้ำ → ผ่านแล้ว!';
+            state.progress[item.id] = {
+              status: 'mastered',
+              needCorrect: 0,
+              passCount: (prev?.passCount || 0) + 1,
+              mistakes: prev?.mistakes || 0,
+              lastSeenAt: now
+            };
+            pileChangeText = '🎉 หลุดคำอ่อน → ผ่านแล้ว!';
           } else {
-            state.progress[item.id].needCorrect = left;
-            pileMsg = `🔥 เหลือแก้ตัวอีก ${left} ครั้ง`;
+            state.progress[item.id] = {
+              ...prev,
+              needCorrect: left,
+              lastSeenAt: now
+            };
+            pileChangeText = `🔥 เหลือแก้ตัวอีก ${left} ครั้ง`;
           }
         } else {
-          state.progress[item.id] = { status: 'mastered', needCorrect: 0, mistakes: (state.progress[item.id]?.mistakes || 0) };
-          pileMsg = '✅ ย้ายเข้ากองผ่านแล้ว';
+          const newPasses = (prev?.passCount || 0) + 1;
+          state.progress[item.id] = {
+            status: 'mastered',
+            needCorrect: 0,
+            passCount: newPasses,
+            mistakes: prev?.mistakes || 0,
+            lastSeenAt: now
+          };
+          pileChangeText = prevStatus === 'mastered'
+            ? `♻️ ทวนผ่านรอบที่ ${newPasses}`
+            : '✅ ย้ายเข้ากองผ่านแล้ว';
         }
       } else {
-        const prevMistakes = state.progress[item.id]?.mistakes || 0;
-        state.progress[item.id] = { status: 'weak', needCorrect: WEAK_CLEAR_TARGET, mistakes: prevMistakes + 1 };
-        pileMsg = `🔥 เก็บเข้ากองต้องซ้ำ (แก้ตัว ${WEAK_CLEAR_TARGET} ครั้ง)`;
+        playSFX('wrong');
+        state.progress[item.id] = {
+          status: 'weak',
+          needCorrect: WEAK_CLEAR_NEED,
+          passCount: prev?.passCount || 0,
+          mistakes: (prev?.mistakes || 0) + 1,
+          lastSeenAt: now
+        };
+        pileChangeText = prevStatus === 'mastered'
+          ? '🔥 ลืมคำเก่า → เด้งกลับกองคำอ่อน!'
+          : `🔥 เก็บเข้ากองคำอ่อน (ซ้ำ ${WEAK_CLEAR_NEED} ครั้ง)`;
 
-        // Shake card on mistake
         const card = document.getElementById('arena-card');
         card.classList.remove('animate-shake');
         void card.offsetWidth;
@@ -1077,7 +1260,7 @@
       }
 
       saveState();
-      updatePileCounters();
+      updatePileCounts();
 
       // Render Result Box
       document.getElementById('pre-submit-actions').classList.add('hidden');
@@ -1085,86 +1268,89 @@
       resBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/40', 'bg-rose-500/10', 'border-rose-500/40');
 
       const resHeader = document.getElementById('res-header');
-      if (overallCorrect) {
+      if (isCorrect) {
         resBox.classList.add('bg-emerald-500/10', 'border-emerald-500/40');
-        resHeader.innerHTML = '<span class="text-emerald-400">✅ ถูกต้องครบถ้วน!</span>';
+        resHeader.innerHTML = '<span class="text-emerald-400">✅ ถูกต้องครับ!</span>';
       } else {
         resBox.classList.add('bg-rose-500/10', 'border-rose-500/40');
-        resHeader.innerHTML = isGiveUp
-          ? '<span class="text-rose-400">🏳️ ดูเฉลย (เก็บเข้ากองต้องซ้ำแล้ว)</span>'
+        resHeader.innerHTML = isSkipped
+          ? '<span class="text-rose-400">⏭️ ข้าม — เก็บเข้ากองคำอ่อนแล้ว</span>'
           : '<span class="text-rose-400">❌ ยังไม่ถูก — เก็บไว้ย้ำต่อ!</span>';
       }
 
-      document.getElementById('res-pile-change').textContent = pileMsg;
+      document.getElementById('res-pile-change').textContent = pileChangeText;
 
-      // Per-field details
       const details = [];
       if (state.typingMode !== 'meaning') {
-        details.push(`<div>คำอ่าน: ${readOk ? '<span class="text-emerald-400 font-bold">✅ ถูก</span>' : '<span class="text-rose-400 font-bold">❌ ผิด</span>'} <span class="text-slate-400">(คุณพิมพ์: ${escapeHtml(inpRead.value || '-')})</span></div>`);
+        details.push(`<div>คำอ่าน: ${readOk ? '<span class="text-emerald-400 font-bold">✅ ถูก</span>' : '<span class="text-rose-400 font-bold">❌ ผิด</span>'} <span class="text-slate-400">(พิมพ์: ${escapeHtml(inpRead.value || '-')})</span></div>`);
       }
       if (state.typingMode !== 'reading') {
-        details.push(`<div>คำแปล: ${meanOk ? '<span class="text-emerald-400 font-bold">✅ ถูก</span>' : '<span class="text-rose-400 font-bold">❌ ผิด</span>'} <span class="text-slate-400">(คุณพิมพ์: ${escapeHtml(inpMean.value || '-')})</span></div>`);
+        details.push(`<div>คำแปล: ${meanOk ? '<span class="text-emerald-400 font-bold">✅ ถูก</span>' : '<span class="text-rose-400 font-bold">❌ ผิด</span>'} <span class="text-slate-400">(พิมพ์: ${escapeHtml(inpMean.value || '-')})</span></div>`);
       }
       document.getElementById('res-details').innerHTML = details.join('');
 
-      // Full answer & tip
-      document.getElementById('res-full-word').textContent = item.word;
-      document.getElementById('res-full-reading').textContent = `(${item.reading})`;
-      document.getElementById('res-full-romaji').textContent = `[${item.romaji[0]}]`;
-      document.getElementById('res-full-meaning').textContent = item.meaning;
-      document.getElementById('res-full-tip').textContent = `💡 ทริคจำ: ${item.tip}`;
+      document.getElementById('res-word').textContent = item.word;
+      document.getElementById('res-reading').textContent = `(${item.reading})`;
+      document.getElementById('res-romaji').textContent = `[${item.romaji}]`;
+      document.getElementById('res-meaning').textContent = item.meaning;
+      document.getElementById('res-tip').textContent = `💡 ${item.tip}`;
 
-      // Show override or keep-weak buttons
-      const btnOverride = document.getElementById('btn-override-correct');
-      const btnKeepWeak = document.getElementById('btn-keep-weak');
-      if (!overallCorrect && !isGiveUp) {
-        btnOverride.classList.remove('hidden');
-        btnKeepWeak.classList.add('hidden');
-      } else if (overallCorrect) {
-        btnOverride.classList.add('hidden');
-        btnKeepWeak.classList.remove('hidden');
-      } else {
-        btnOverride.classList.add('hidden');
-        btnKeepWeak.classList.add('hidden');
-      }
+      // Post-submit buttons
+      document.getElementById('btn-override-pass').classList.toggle('hidden', isCorrect || isSkipped);
+      document.getElementById('btn-keep-weak').classList.toggle('hidden', !isCorrect);
 
-      if (state.autoSpeak) {
-        speakCurrentWord();
-      }
+      if (state.autoSpeak) speakCurrentWord();
     }
 
-    function overrideAsCorrect() {
+    function overrideAsPass() {
       const item = state.currentItem;
       if (!item) return;
-      state.progress[item.id] = { status: 'mastered', needCorrect: 0, mistakes: Math.max(0, (state.progress[item.id]?.mistakes || 1) - 1) };
+      const prev = state.progress[item.id];
+      state.progress[item.id] = {
+        status: 'mastered',
+        needCorrect: 0,
+        passCount: (prev?.passCount || 0) + 1,
+        mistakes: Math.max(0, (prev?.mistakes || 1) - 1),
+        lastSeenAt: Date.now()
+      };
       saveState();
-      updatePileCounters();
-      showToast(`✅ อนุโลม "${item.word}" ว่าถูกแล้ว!`);
+      playSFX('correct');
+      showToast(`✅ อนุโลม "${item.word}" ว่าผ่านแล้ว!`);
       loadNextQuestion();
     }
 
-    function keepInWeakPile() {
+    function keepAsWeak() {
       const item = state.currentItem;
       if (!item) return;
-      state.progress[item.id] = { status: 'weak', needCorrect: WEAK_CLEAR_TARGET, mistakes: (state.progress[item.id]?.mistakes || 0) + 1 };
+      const prev = state.progress[item.id];
+      state.progress[item.id] = {
+        status: 'weak',
+        needCorrect: WEAK_CLEAR_NEED,
+        passCount: prev?.passCount || 0,
+        mistakes: (prev?.mistakes || 0) + 1,
+        lastSeenAt: Date.now()
+      };
       saveState();
-      updatePileCounters();
-      showToast(`⚡ เก็บ "${item.word}" ไว้ในกองต้องซ้ำแล้ว`);
+      playSFX('boost');
+      showToast(`🔥 เก็บ "${item.word}" ไว้ในกองคำอ่อนเพื่อย้ำต่อ`);
       loadNextQuestion();
     }
 
     function showHint() {
       const item = state.currentItem;
       if (!item) return;
-      const firstChar = item.reading.charAt(0);
-      const firstRomaji = item.romaji[0].slice(0, 2);
-      document.getElementById('hint-text').textContent =
-        `ขึ้นต้นคำอ่าน: "${firstChar}..." (${firstRomaji}...) • ทริคจำ: ${item.tip}`;
+      let hintStr = '';
+      if (state.typingMode === 'reading') {
+        hintStr = `ความหมาย: "${item.meaning}" • ขึ้นต้นเสียง: "${item.reading.charAt(0)}..." • ทริค: ${item.tip}`;
+      } else {
+        hintStr = `ขึ้นต้นเสียง: "${item.reading.charAt(0)}..." (${item.romaji.slice(0, 2)}...) • ทริค: ${item.tip}`;
+      }
+      document.getElementById('hint-text').textContent = hintStr;
       document.getElementById('hint-box').classList.remove('hidden');
     }
 
     // =========================================================================
-    // 6. MODE & SETTINGS HANDLERS
+    // 6. SETTINGS & MODE CONTROLS
     // =========================================================================
     function changeCategory(cat) {
       state.category = cat;
@@ -1173,13 +1359,39 @@
       loadNextQuestion();
     }
 
+    function setQueueMode(mode) {
+      state.queueMode = mode;
+      state.lastId = null;
+      ['smart_mix', 'weak_new', 'old_only', 'random_all'].forEach(m => {
+        const btn = document.getElementById(`qmode-${m}`);
+        btn.className = (m === mode)
+          ? 'qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-indigo-600 text-white shadow-sm text-left transition'
+          : 'qmode-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition';
+      });
+      document.getElementById('mix-ratio-wrap').classList.toggle('hidden', mode !== 'smart_mix');
+      saveState();
+      loadNextQuestion();
+    }
+
+    function setOldMixRatio(pct) {
+      state.oldMixRatio = pct;
+      [20, 35, 50].forEach(r => {
+        const btn = document.getElementById(`ratio-${r}`);
+        btn.className = (r === pct)
+          ? 'ratio-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white'
+          : 'ratio-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-400 hover:text-white';
+      });
+      saveState();
+      showToast(`♻️ ปรับสัดส่วนแทรกคำเก่าเป็น ${pct}%`);
+    }
+
     function setTypingMode(mode) {
       state.typingMode = mode;
       ['both', 'reading', 'meaning'].forEach(m => {
-        const btn = document.getElementById(`mode-btn-${m}`);
+        const btn = document.getElementById(`tmode-${m}`);
         btn.className = (m === mode)
-          ? 'py-2 px-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow transition'
-          : 'py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+          ? 'tmode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white transition'
+          : 'tmode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
       });
       saveState();
       renderCurrentQuestion();
@@ -1191,16 +1403,36 @@
     }
 
     function toggleAutoSpeak() {
-      state.autoSpeak = document.getElementById('auto-speak-toggle').checked;
+      state.autoSpeak = !state.autoSpeak;
+      updateHeaderAudioUI();
       saveState();
     }
 
-    // Global Enter key to advance to next question after answering
+    function toggleSpeed() {
+      state.audioSpeed = state.audioSpeed === 1.0 ? 0.8 : 1.0;
+      updateHeaderAudioUI();
+      saveState();
+      showToast(`🔊 ความเร็วเสียง: ${state.audioSpeed}x`);
+    }
+
+    function updateHeaderAudioUI() {
+      const aBtn = document.getElementById('btn-autospeak');
+      if (state.autoSpeak) {
+        aBtn.textContent = '🔊 อัตโนมัติ';
+        aBtn.className = 'px-2.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-semibold transition active:scale-95';
+      } else {
+        aBtn.textContent = '🔇 ปิดเสียง';
+        aBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 text-xs font-semibold transition active:scale-95';
+      }
+      document.getElementById('btn-speed').textContent = `${state.audioSpeed}x`;
+    }
+
+    // Global Enter key to go to next question after answering
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && state.answered) {
-        const weakOpen = !document.getElementById('weak-modal').classList.contains('hidden');
+        const pileOpen = !document.getElementById('pile-modal').classList.contains('hidden');
         const resetOpen = !document.getElementById('reset-modal').classList.contains('hidden');
-        if (!weakOpen && !resetOpen) {
+        if (!pileOpen && !resetOpen) {
           e.preventDefault();
           loadNextQuestion();
         }
@@ -1208,7 +1440,7 @@
     });
 
     // =========================================================================
-    // 7. WEB SPEECH API (iOS SAFARI FRIENDLY)
+    // 7. AUDIO ENGINE (iOS SAFARI FIXED TTS + TONE.JS SFX)
     // =========================================================================
     let jpVoice = null;
     function loadVoices() {
@@ -1229,14 +1461,14 @@
 
     function speakJP(text) {
       if (!('speechSynthesis' in window) || !text) return;
-      const primaryText = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
+      const primary = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
       const play = () => {
         try {
-          const utter = new SpeechSynthesisUtterance(primaryText);
+          const utter = new SpeechSynthesisUtterance(primary);
           utter.lang = 'ja-JP';
           if (!jpVoice) loadVoices();
           if (jpVoice) utter.voice = jpVoice;
-          utter.rate = 0.9;
+          utter.rate = state.audioSpeed;
           window.speechSynthesis.speak(utter);
         } catch (e) {}
       };
@@ -1252,56 +1484,122 @@
       if (state.currentItem) speakJP(state.currentItem.reading);
     }
 
-    // =========================================================================
-    // 8. WEAK LIST & RESET MODALS + TOAST
-    // =========================================================================
-    function openWeakModal() {
-      renderWeakList();
-      document.getElementById('weak-modal').classList.remove('hidden');
+    let synth = null;
+    function playSFX(type) {
+      if (typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.14, sustain: 0.05, release: 0.2 }
+          }).toDestination();
+          synth.volume.value = -12;
+        }
+        const now = Tone.now();
+        if (type === 'correct') synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+        else if (type === 'wrong') synth.triggerAttackRelease(['E3', 'Bb2'], '8n', now);
+        else if (type === 'boost') synth.triggerAttackRelease(['A4', 'D5'], '16n', now);
+      } catch (e) {}
     }
 
-    function closeWeakModal() {
-      document.getElementById('weak-modal').classList.add('hidden');
+    // =========================================================================
+    // 8. CLICKABLE 3-PILE MODAL & RESET MODAL
+    // =========================================================================
+    function openPileModal(pileType) {
+      state.currentPileModalType = pileType;
+      renderPileModal();
+      document.getElementById('pile-modal').classList.remove('hidden');
     }
 
-    function renderWeakList() {
-      const body = document.getElementById('weak-list-body');
-      const weakItems = VOCAB_BANK.filter(x => getItemStatus(x.id) === 'weak');
+    function closePileModal() {
+      document.getElementById('pile-modal').classList.add('hidden');
+    }
+
+    function renderPileModal() {
+      const pileType = state.currentPileModalType;
+      const pool = getPool();
+      const list = pool.filter(item => getItemStatus(item.id) === pileType);
+
+      const titles = {
+        weak: '🔥 กองคำอ่อน / ยังไม่ได้',
+        new: '🆕 กองคำใหม่ (ยังไม่เคยเจอ)',
+        mastered: '✅ กองคำเก่า / ผ่านแล้ว'
+      };
+      document.getElementById('pile-modal-title').textContent = `${titles[pileType]} (${list.length} คำ)`;
+      document.getElementById('pile-modal-sub').textContent = `หมวด: ${CAT_LABELS[state.category]}`;
+
+      const body = document.getElementById('pile-modal-body');
       body.innerHTML = '';
 
-      if (weakItems.length === 0) {
-        body.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">🎉 ยอดเยี่ยม! ตอนนี้ไม่มีคำค้างในกองต้องซ้ำ</div>';
+      if (list.length === 0) {
+        body.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">ไม่มีคำศัพท์ในกองนี้ครับ</div>';
         return;
       }
 
-      weakItems.forEach(item => {
+      list.forEach(item => {
         const prog = state.progress[item.id];
         const row = document.createElement('div');
-        row.className = 'p-3 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2';
+        row.className = 'p-2.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2';
+
+        let subMeta = '';
+        if (pileType === 'weak') subMeta = `<div class="text-[10px] text-rose-300">ต้องแก้ตัวอีก ${prog?.needCorrect || WEAK_CLEAR_NEED} ครั้ง</div>`;
+        else if (pileType === 'mastered') subMeta = `<div class="text-[10px] text-emerald-300">เคยผ่านแล้ว ${prog?.passCount || 1} รอบ</div>`;
+
         row.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <button type="button" class="w-speak w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center shrink-0">🔊</button>
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" class="m-speak w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center shrink-0 text-xs">🔊</button>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="jp-font text-base font-bold text-white">${escapeHtml(item.word)}</span>
-                <span class="jp-font text-xs text-indigo-300">(${escapeHtml(item.reading)})</span>
+                <span class="jp-font text-sm font-bold text-white">${escapeHtml(item.word)}</span>
+                <span class="jp-font text-[11px] text-indigo-300">(${escapeHtml(item.reading)})</span>
               </div>
-              <div class="text-xs text-emerald-400 truncate">${escapeHtml(item.meaning)}</div>
-              <div class="text-[10px] text-rose-300">ต้องแก้ตัวอีก ${prog.needCorrect} ครั้ง</div>
+              <div class="text-[11px] text-slate-300 truncate">${escapeHtml(item.meaning)}</div>
+              ${subMeta}
             </div>
           </div>
-          <button type="button" class="w-remove px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/30 border border-slate-700 text-slate-300 hover:text-emerald-200 text-[11px] font-semibold shrink-0">
-            เอาออก
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            ${pileType !== 'weak' ? `<button type="button" class="m-to-weak px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[10px] font-bold">♻️ ดึงมาซ้ำ</button>` : ''}
+            ${pileType !== 'mastered' ? `<button type="button" class="m-to-pass px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-[10px] font-bold">✅ ผ่าน</button>` : ''}
+          </div>
         `;
-        row.querySelector('.w-speak').onclick = () => speakJP(item.reading);
-        row.querySelector('.w-remove').onclick = () => {
-          state.progress[item.id] = { status: 'mastered', needCorrect: 0, mistakes: prog.mistakes || 0 };
-          saveState();
-          updatePileCounters();
-          renderWeakList();
-          showToast(`✅ ย้าย "${item.word}" ออกจากกองต้องซ้ำแล้ว`);
-        };
+
+        row.querySelector('.m-speak').onclick = () => speakJP(item.reading);
+
+        const toWeakBtn = row.querySelector('.m-to-weak');
+        if (toWeakBtn) {
+          toWeakBtn.onclick = () => {
+            state.progress[item.id] = {
+              status: 'weak',
+              needCorrect: WEAK_CLEAR_NEED,
+              passCount: prog?.passCount || 0,
+              mistakes: (prog?.mistakes || 0) + 1,
+              lastSeenAt: Date.now()
+            };
+            saveState();
+            updatePileCounts();
+            renderPileModal();
+            showToast(`♻️ ดึง "${item.word}" กลับมาซ้ำในกองคำอ่อนแล้ว`);
+          };
+        }
+
+        const toPassBtn = row.querySelector('.m-to-pass');
+        if (toPassBtn) {
+          toPassBtn.onclick = () => {
+            state.progress[item.id] = {
+              status: 'mastered',
+              needCorrect: 0,
+              passCount: (prog?.passCount || 0) + 1,
+              mistakes: prog?.mistakes || 0,
+              lastSeenAt: Date.now()
+            };
+            saveState();
+            updatePileCounts();
+            renderPileModal();
+            showToast(`✅ มาร์ค "${item.word}" ว่าผ่านแล้ว`);
+          };
+        }
+
         body.appendChild(row);
       });
     }
@@ -1315,8 +1613,7 @@
     }
 
     function resetCurrentCategory() {
-      const pool = getPool();
-      pool.forEach(item => { delete state.progress[item.id]; });
+      getPool().forEach(item => { delete state.progress[item.id]; });
       state.lastId = null;
       saveState();
       closeResetModal();
@@ -1356,9 +1653,10 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       document.getElementById('cat-select').value = state.category;
-      document.getElementById('auto-speak-toggle').checked = state.autoSpeak;
+      updateHeaderAudioUI();
+      setOldMixRatio(state.oldMixRatio);
       setTypingMode(state.typingMode);
-      loadNextQuestion();
+      setQueueMode(state.queueMode);
     });
   </script>
 </body>
